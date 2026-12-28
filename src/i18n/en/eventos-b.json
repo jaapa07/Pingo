@@ -597,7 +597,7 @@
  },
  "Dona Lembrança": {
   "en": "Dona Lembrança",
-  "ctx": "src/data/eventos/b2-norte.ts:46 · campo nome | src/data/zonas/B8.ts:79 · gente()"
+  "ctx": "src/data/eventos/b2-norte.ts:46 · campo nome | src/data/zonas/B8.ts:80 · gente()"
  },
  "Lã-Grossa": {
   "en": "Lã-Grossa",
@@ -605,7 +605,7 @@
  },
  "Aprendiz Estrela-d'Alva": {
   "en": "Apprentice Estrela-d'Alva",
-  "ctx": "src/data/eventos/b2-norte.ts:65 · campo nome | src/data/zonas/B8.ts:78 · gente()"
+  "ctx": "src/data/eventos/b2-norte.ts:65 · campo nome | src/data/zonas/B8.ts:79 · gente()"
  },
  "Pescador Joca": {
   "en": "Fisher Joca",
@@ -617,15 +617,15 @@
  },
  "Seu Lã-Grossa": {
   "en": "Seu Lã-Grossa",
-  "ctx": "src/data/eventos/b2-norte.ts:68 · campo nome | src/data/trocas.ts:77 · campo morador | src/data/zonas/B-SG.ts:74 · gente()"
+  "ctx": "src/data/eventos/b2-norte.ts:68 · campo nome | src/data/trocas.ts:77 · campo morador | src/data/zonas/B-SG.ts:75 · gente()"
  },
  "Seu Floco-Velho": {
   "en": "Seu Floco-Velho",
-  "ctx": "src/data/eventos/b2-norte.ts:69 · campo nome | src/data/zonas/PP.ts:99 · gente()"
+  "ctx": "src/data/eventos/b2-norte.ts:69 · campo nome | src/data/zonas/PP.ts:100 · gente()"
  },
  "Andarilho do Cume": {
   "en": "Summit Wanderer",
-  "ctx": "src/data/eventos/b2-norte.ts:70 · campo nome | src/data/zonas/PP.ts:98 · gente()"
+  "ctx": "src/data/eventos/b2-norte.ts:70 · campo nome | src/data/zonas/PP.ts:99 · gente()"
  },
  "No {onde}, o capim se abre. Uma criatura enorme se ergue sobre os ovos e encara você, protegendo o ninho.": {
   "en": "At the {onde}, the grass parts. An enormous creature rises over the eggs and stares you down, guarding the nest.",
@@ -1489,7 +1489,7 @@
  },
  "Guardião Moacir": {
   "en": "Guardian Moacir",
-  "ctx": "src/data/eventos/conselho.ts:77 · campo nome | src/data/zonas/PP-conselho.ts:105 · gente()"
+  "ctx": "src/data/eventos/conselho.ts:77 · campo nome | src/data/zonas/PP-conselho.ts:127 · gente()"
  },
  "Garrote. A montanha avisou que você vinha. A montanha também avisou quem vinha atrás de você.": {
   "en": "Garrote. The mountain warned us you were coming. The mountain also warned us who was coming after you.",
@@ -1497,7 +1497,7 @@
  },
  "Guardiã Iara Costa": {
   "en": "Guardian Iara Costa",
-  "ctx": "src/data/eventos/conselho.ts:78 · campo nome | src/data/zonas/PP-conselho.ts:102 · gente()"
+  "ctx": "src/data/eventos/conselho.ts:78 · campo nome | src/data/zonas/PP-conselho.ts:124 · gente()"
  },
  "As criaturas que o Cartel prendeu nesses anos todos já voltaram para os rios, os ninhos e as matas. Só falta você voltar para a planície — e responder pelo que fez.": {
   "en": "The creatures the Cartel locked up all these years are already back in their rivers, nests and forests. All that's left is for you to go back down to the plains — and answer for what you did.",
@@ -1509,7 +1509,7 @@
  },
  "Guardiã Jandaia": {
   "en": "Guardian Jandaia",
-  "ctx": "src/data/eventos/conselho.ts:83 · campo nome | src/data/zonas/PP-conselho.ts:104 · gente()"
+  "ctx": "src/data/eventos/conselho.ts:83 · campo nome | src/data/zonas/PP-conselho.ts:126 · gente()"
  },
  "Os Guardiões da planície levaram o Coronel. As correntes ficaram no chão, onde é o lugar delas.\fNós voltamos para as nossas salas, {JOGADOR}. Quando estiver pronto, a porta está aberta. Lá dentro não se volta atrás.": {
   "en": "The Guardians of the plains took the Colonel. The chains stayed on the ground, where they belong.\fWe're going back to our rooms, {JOGADOR}. When you're ready, the door is open. Once inside, there's no turning back.",
@@ -5663,237 +5663,237 @@
   "en": "It costs an arm and a leg. But against the Champion, an arm and a leg is pocket change.",
   "ctx": "src/data/zonas/A-LG-venda.ts:6 · campo fala"
  },
+ "Estátua de um Campeão antigo. A placa diz só: \"Chegou aqui. Você também pode.\"": {
+  "en": "Statue of a Champion of old. The plaque just says: \"Made it here. So can you.\"",
+  "ctx": "src/data/zonas/A-LG.ts:89"
+ },
  "PLATÔ DA LIGA DOS GUARDIÕES\nQuatro Mestres e um Campeão. Oito insígnias para entrar; coragem para ficar.": {
   "en": "LEAGUE OF GUARDIANS PLATÔ\nFour Masters and a Champion. Eight badges to get in; courage to stay.",
-  "ctx": "src/data/zonas/A-LG.ts:89 · placa()"
+  "ctx": "src/data/zonas/A-LG.ts:95 · placa()"
  },
  "POSTO GUARDIÃO DO PLATÔ\nCure-se AQUI. Lá dentro, só o que couber na mochila.": {
   "en": "PLATÔ GUARDIAN POST\nHeal up HERE. Inside, only what fits in your bag.",
-  "ctx": "src/data/zonas/A-LG.ts:90 · placa()"
+  "ctx": "src/data/zonas/A-LG.ts:96 · placa()"
  },
  "VENDA DO PLATÔ\nPreço de altitude. Reclamações: desça a serra.": {
   "en": "PLATÔ SHOP\nHigh-altitude prices. Complaints: go down the mountain.",
-  "ctx": "src/data/zonas/A-LG.ts:91 · placa()"
+  "ctx": "src/data/zonas/A-LG.ts:97 · placa()"
  },
  "REGRAS DA LIGA\n1. Entrou, não volta.  2. Cinco lutas seguidas.  3. Cura só por itens.\n4. Perdeu, recomeça do primeiro Mestre.  5. É proibido chorar no tapete.": {
   "en": "LEAGUE RULES\n1. Once in, no going back.  2. Five battles in a row.  3. Healing by items only.\n4. Lose, and start over from the first Master.  5. No crying on the carpet.",
-  "ctx": "src/data/zonas/A-LG.ts:92 · placa()"
- },
- "Estátua de um Campeão antigo. A placa diz só: \"Chegou aqui. Você também pode.\"": {
-  "en": "Statue of a Champion of old. The plaque just says: \"Made it here. So can you.\"",
-  "ctx": "src/data/zonas/A-LG.ts:102 · campo texto"
+  "ctx": "src/data/zonas/A-LG.ts:98 · placa()"
  },
  "O Marco do Hall da Fama. Os nomes dos Campeões da Costa do Sol estão entalhados de cima a baixo.": {
   "en": "The Hall of Fame Marker. The names of the Champions of Costa do Sol are carved from top to bottom.",
-  "ctx": "src/data/zonas/A-LG.ts:103 · campo texto"
+  "ctx": "src/data/zonas/A-LG.ts:110 · campo texto"
  },
  "Alto! Sou o Guardião da Entrada. Daqui para cima é o Platô da Liga.\fMostre o estojo… Faltam insígnias aí. São OITO, criatura: uma de cada ginásio da Costa do Sol. Volte quando o estojo estiver cheio.": {
   "en": "Halt! I'm the Guardian of the Entrance. From here up is the League Platô.\fShow me your case… You're missing badges. It's EIGHT, buddy: one from each gym in Costa do Sol. Come back when your case is full.",
-  "ctx": "src/data/zonas/A-LG.ts:116 · campo fala"
+  "ctx": "src/data/zonas/A-LG.ts:151 · campo fala"
  },
  "A porta da sala de espera trancou atrás de você. Na Liga só se anda para a frente.": {
   "en": "The waiting room door locked behind you. In the League you only move forward.",
-  "ctx": "src/data/zonas/A-LG.ts:117 · porta()"
+  "ctx": "src/data/zonas/A-LG.ts:152 · porta()"
  },
  "A porta só abre para quem vencer a Mestra Maré.": {
   "en": "The door only opens for those who beat Master Maré.",
-  "ctx": "src/data/zonas/A-LG.ts:118 · porta()"
+  "ctx": "src/data/zonas/A-LG.ts:153 · porta()"
  },
  "A porta só abre para quem vencer o Ferreiro Brasa-Viva.": {
   "en": "The door only opens for those who beat Smith Brasa-Viva.",
-  "ctx": "src/data/zonas/A-LG.ts:119 · porta()"
+  "ctx": "src/data/zonas/A-LG.ts:154 · porta()"
  },
  "A porta só abre para quem vencer o Pajé Neblina.": {
   "en": "The door only opens for those who beat Shaman Neblina.",
-  "ctx": "src/data/zonas/A-LG.ts:120 · porta()"
+  "ctx": "src/data/zonas/A-LG.ts:155 · porta()"
  },
  "A porta do Hall da Fama só se abre pelas mãos do Campeão.": {
   "en": "The Hall of Fame door only opens by the Champion's hand.",
-  "ctx": "src/data/zonas/A-LG.ts:121 · porta()"
+  "ctx": "src/data/zonas/A-LG.ts:156 · porta()"
  },
  "A porta só abre para quem vencer a Domadora Pampa. Do outro lado espera o Campeão.": {
   "en": "The door only opens for those who beat Tamer Pampa. On the other side waits the Champion.",
-  "ctx": "src/data/zonas/A-LG.ts:122 · porta()"
+  "ctx": "src/data/zonas/A-LG.ts:157 · porta()"
  },
  "Mestra Maré": {
   "en": "Master Maré",
-  "ctx": "src/data/zonas/A-LG.ts:130 · gente()"
+  "ctx": "src/data/zonas/A-LG.ts:165 · gente()"
  },
  "Ferreiro Brasa-Viva": {
   "en": "Smith Brasa-Viva",
-  "ctx": "src/data/zonas/A-LG.ts:131 · gente()"
+  "ctx": "src/data/zonas/A-LG.ts:166 · gente()"
  },
  "Pajé Neblina": {
   "en": "Shaman Neblina",
-  "ctx": "src/data/zonas/A-LG.ts:132 · gente()"
+  "ctx": "src/data/zonas/A-LG.ts:167 · gente()"
  },
  "Domadora Pampa": {
   "en": "Tamer Pampa",
-  "ctx": "src/data/zonas/A-LG.ts:133 · gente()"
+  "ctx": "src/data/zonas/A-LG.ts:168 · gente()"
  },
  "Veterana Cumeeira": {
   "en": "Veteran Cumeeira",
-  "ctx": "src/data/zonas/A-LG.ts:135 · gente()"
+  "ctx": "src/data/zonas/A-LG.ts:170 · gente()"
  },
  "Maré mistura Rio com Veneno; Brasa-Viva, Brasa com Ferro; Neblina, Mente com Assombro; Pampa, Comum com Ginga.": {
   "en": "Maré mixes River with Poison; Brasa-Viva, Ember with Iron; Neblina, Mind with Spook; Pampa, Normal with Brawl.",
-  "ctx": "src/data/zonas/A-LG.ts:135 · campo fala"
+  "ctx": "src/data/zonas/A-LG.ts:170 · campo fala"
  },
  "O Cacique Aracê usa de tudo um pouco, e guarda para o fim uma criatura do tipo Lenda. Encanto e Geada assustam Lenda.": {
   "en": "Chief Aracê uses a bit of everything, and saves a Legend-type creature for last. Charm and Frost scare Legend.",
-  "ctx": "src/data/zonas/A-LG.ts:135 · campo fala"
+  "ctx": "src/data/zonas/A-LG.ts:170 · campo fala"
  },
  "Torcedor Pequi": {
   "en": "Fan Pequi",
-  "ctx": "src/data/zonas/A-LG.ts:136 · gente()"
+  "ctx": "src/data/zonas/A-LG.ts:171 · gente()"
  },
  "Eu venho todo dia ver quem entra. Sair pela porta da frente, vi poucos.": {
   "en": "I come every day to see who goes in. I've seen few come out the front door.",
-  "ctx": "src/data/zonas/A-LG.ts:136 · campo fala"
+  "ctx": "src/data/zonas/A-LG.ts:171 · campo fala"
  },
  "Você tem cara de quem sai. Ou de quem volta rápido. Uma das duas.": {
   "en": "You look like someone who'll come out. Or come back fast. One of the two.",
-  "ctx": "src/data/zonas/A-LG.ts:136 · campo fala"
+  "ctx": "src/data/zonas/A-LG.ts:171 · campo fala"
  },
  "CERRADO ABERTO\nA estrada dá a volta no capinzal e volta para cá. Não tem como se perder. (Já se perderam.)": {
   "en": "CERRADO ABERTO\nThe road loops around the tall grass and comes back here. You can't get lost. (People have.)",
-  "ctx": "src/data/zonas/B-CE.ts:56 · campo texto"
+  "ctx": "src/data/zonas/B-CE.ts:57 · campo texto"
  },
  "MESA DE PEDRA\nSubida só para quem tem o Amuleto de Escalar.": {
   "en": "STONE MESA\nClimb only with the Climb Charm.",
-  "ctx": "src/data/zonas/B-CE.ts:57 · campo texto"
+  "ctx": "src/data/zonas/B-CE.ts:58 · campo texto"
  },
  "CLAREIRA DA DONA RAIZEIRA\nO cipó cresceu de novo. Traga um facão e boa vontade.": {
   "en": "DONA RAIZEIRA'S CLEARING\nThe vines grew back. Bring a machete and goodwill.",
-  "ctx": "src/data/zonas/B-CE.ts:58 · campo texto"
+  "ctx": "src/data/zonas/B-CE.ts:59 · campo texto"
  },
  "GROTÃO DO PEDREGULHO\nA pedra rolou na última chuva. Empurre com Força (e com jeito).": {
   "en": "BOULDER HOLLOW\nThe rock rolled down in the last rain. Push it with Strength (and finesse).",
-  "ctx": "src/data/zonas/B-CE.ts:59 · campo texto"
+  "ctx": "src/data/zonas/B-CE.ts:60 · campo texto"
  },
  "LAGOA DO CERRADO\nBebedouro das emas. Favor não competir com elas.": {
   "en": "CERRADO LAGOON\nThe rheas' watering hole. Please don't compete with them.",
-  "ctx": "src/data/zonas/B-CE.ts:60 · campo texto"
+  "ctx": "src/data/zonas/B-CE.ts:61 · campo texto"
  },
  "Um totem antigo, com um tamanduá entalhado. Alguém deixou flores de ipê no pé dele.": {
   "en": "An ancient totem with a carved anteater. Someone left ipê flowers at its base.",
-  "ctx": "src/data/zonas/B-CE.ts:69 · campo texto"
+  "ctx": "src/data/zonas/B-CE.ts:70 · campo texto"
  },
  "O Emaçu corre mais que o trem!": {
   "en": "Emaçu runs faster than the train!",
-  "ctx": "src/data/zonas/B-CE.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:87 · campo fala"
  },
  "Eu apostei corrida com um. Ele nem percebeu que era corrida. A leste fica a descida para o Pantanal.": {
   "en": "I raced one once. It didn't even notice it was a race. To the east is the way down to the Pantanal.",
-  "ctx": "src/data/zonas/B-CE.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:87 · campo fala"
  },
  "Tá vendo essas rochas rachadas e os cupinzeiros velhos? Tem bicho morando dentro.": {
   "en": "See these cracked rocks and old termite mounds? There are critters living inside.",
-  "ctx": "src/data/zonas/B-CE.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:88 · campo fala"
  },
  "Com o Amuleto Quebra-pedra da Dona Benta Sombra você abre. Lá dentro mora Cupinzeiro-Vivo, Saúva-Rainha e, se der sorte, um Minhocão.": {
   "en": "With Dona Benta Sombra's Rock Smash Charm you can open them. Inside live Cupinzeiro-Vivo, Saúva-Rainha and, if you're lucky, a Minhocão.",
-  "ctx": "src/data/zonas/B-CE.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:88 · campo fala"
  },
  "De noite o cerrado acende: Vagalampo, Grilão-Elétrico, Bruxaluz…": {
   "en": "At night the cerrado lights up: Vagalampo, Grilão-Elétrico, Bruxaluz…",
-  "ctx": "src/data/zonas/B-CE.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:89 · campo fala"
  },
  "E o Urutau-Fantasma finge que é galho. Sacuda as árvores de tronco grosso depois do pôr do sol.": {
   "en": "And the Urutau-Fantasma pretends to be a branch. Shake the thick-trunked trees after sunset.",
-  "ctx": "src/data/zonas/B-CE.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:89 · campo fala"
  },
  "Naquela ilhota tem coisa brilhando. Brilha desde que eu era moça.": {
   "en": "Something's been shining on that islet. It's shone since I was a girl.",
-  "ctx": "src/data/zonas/B-CE.ts:89 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:90 · campo fala"
  },
  "Nunca fui ver. Cada um tem o mistério que merece.": {
   "en": "I never went to look. Everyone gets the mystery they deserve.",
-  "ctx": "src/data/zonas/B-CE.ts:89 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:90 · campo fala"
  },
  "(O Emaçu encara você, pisca devagar e volta a ciscar o capim.)": {
   "en": "(The Emaçu stares at you, blinks slowly and goes back to pecking at the grass.)",
-  "ctx": "src/data/zonas/B-CE.ts:90 · campo fala"
+  "ctx": "src/data/zonas/B-CE.ts:91 · campo fala"
  },
  "CHAPADA DOS PAREDÕES\nCinco degraus de pedra até Arraial Brasa. Suba pela trepadeira; desça pela saliência.": {
   "en": "CHAPADA DOS PAREDÕES\nFive stone steps up to Arraial Brasa. Go up by the creepers; come down by the ledges.",
-  "ctx": "src/data/zonas/B-CH.ts:43 · placa()"
+  "ctx": "src/data/zonas/B-CH.ts:44 · placa()"
  },
  "CAVERNA VULCÂNICA\nEscuridão total. Chão quente. Sem Lampião, nem pense.\n\"Aqui dorme a serpente de fogo.\" — os antigos": {
   "en": "CAVERNA VULCÂNICA\nTotal darkness. Hot ground. Without a Lantern, don't even think about it.\n\"Here sleeps the fire serpent.\" — the ancients",
-  "ctx": "src/data/zonas/B-CH.ts:44 · placa()"
+  "ctx": "src/data/zonas/B-CH.ts:45 · placa()"
  },
  "ARRAIAL BRASA logo ao norte.\nForjas, fogueira de São João e o Ginásio da Ferreira Labareda.": {
   "en": "ARRAIAL BRASA just to the north.\nForges, the São João bonfire and Smith Labareda's Gym.",
-  "ctx": "src/data/zonas/B-CH.ts:45 · placa()"
+  "ctx": "src/data/zonas/B-CH.ts:46 · placa()"
  },
  "Escaladora Jandaíra": {
   "en": "Climber Jandaíra",
-  "ctx": "src/data/zonas/B-CH.ts:65 · gente()"
+  "ctx": "src/data/zonas/B-CH.ts:66 · gente()"
  },
  "Cada paredão tem um pé de trepadeira. Suba por ele. Para descer, pule a saliência da beira: é mais rápido e mais divertido.": {
   "en": "Every cliff has creepers at its foot. Climb up those. To get down, hop off the ledge at the edge: it's faster and more fun.",
-  "ctx": "src/data/zonas/B-CH.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B-CH.ts:66 · campo fala"
  },
  "A cascata do oeste? Aquilo só se sobe com o Amuleto da Cachoeira, do Mestre Gingado. Eu tentei de corda. A corda desceu primeiro.": {
   "en": "The west waterfall? That one only goes up with Master Gingado's Waterfall Charm. I tried with a rope. The rope came down first.",
-  "ctx": "src/data/zonas/B-CH.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B-CH.ts:66 · campo fala"
  },
  "Vulcanóloga Brasilina": {
   "en": "Volcanologist Brasilina",
-  "ctx": "src/data/zonas/B-CH.ts:66 · gente()"
+  "ctx": "src/data/zonas/B-CH.ts:67 · gente()"
  },
  "Medi o chão da Caverna Vulcânica: quarenta graus. E subindo quando uma coisa grande passa lá dentro.": {
   "en": "I measured the Caverna Vulcânica floor: forty degrees. And rising whenever something big passes through in there.",
-  "ctx": "src/data/zonas/B-CH.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B-CH.ts:67 · campo fala"
  },
  "Os antigos chamam de Boitatá. Ele só acorda para quem traz a Insígnia do Cristal. Ainda bem que eu trouxe só o termômetro.": {
   "en": "The ancients call it Boitatá. It only wakes for those who carry the Crystal Badge. Good thing I only brought a thermometer.",
-  "ctx": "src/data/zonas/B-CH.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B-CH.ts:67 · campo fala"
  },
  "CAVERNA VULCÂNICA\nO chão esquenta a cada passo para o norte. Lá no fundo, o calor tem respiração.": {
   "en": "CAVERNA VULCÂNICA\nThe ground gets hotter with every step north. Deep down, the heat breathes.",
-  "ctx": "src/data/zonas/B-CV.ts:30 · campo texto"
+  "ctx": "src/data/zonas/B-CV.ts:70 · campo texto"
  },
  "FLORESTA ANCESTRAL\n\"Ande devagar: aqui cada árvore é mais velha que o seu bisavô.\"\nNinhos Raros a oeste, a leste e a nordeste.": {
   "en": "FLORESTA ANCESTRAL\n\"Walk slowly: every tree here is older than your great-grandpa.\"\nRare Nests to the west, east and northeast.",
-  "ctx": "src/data/zonas/B-FA.ts:43 · placa()"
+  "ctx": "src/data/zonas/B-FA.ts:44 · placa()"
  },
  "LAGOA ESCURA\nÁgua parada, fundo de lama. Jacaré do tamanho de canoa. Não estique a mão.": {
   "en": "DARK LAGOON\nStill water, muddy bottom. Canoe-sized caimans. Don't reach out your hand.",
-  "ctx": "src/data/zonas/B-FA.ts:44 · placa()"
+  "ctx": "src/data/zonas/B-FA.ts:45 · placa()"
  },
  "CORAÇÃO DA FLORESTA\nAqui os antigos ouviam o grito do Mapinguari. Respeite o silêncio.": {
   "en": "HEART OF THE FOREST\nHere the ancients heard the Mapinguari's cry. Respect the silence.",
-  "ctx": "src/data/zonas/B-FA.ts:45 · placa()"
+  "ctx": "src/data/zonas/B-FA.ts:46 · placa()"
  },
  "Um tronco caído há séculos, coberto de musgo, com marcas de garras do tamanho de um braço. Alguma coisa muito grande se coça aqui.": {
   "en": "A trunk fallen centuries ago, covered in moss, with claw marks as long as an arm. Something very big scratches itself here.",
-  "ctx": "src/data/zonas/B-FA.ts:53 · campo texto"
+  "ctx": "src/data/zonas/B-FA.ts:54 · campo texto"
  },
  "Seu Jequitibá": {
   "en": "Seu Jequitibá",
-  "ctx": "src/data/zonas/B-FA.ts:66 · gente()"
+  "ctx": "src/data/zonas/B-FA.ts:67 · gente()"
  },
  "Os Ninhos Raros são dos filhos dos primeiros parceiros: Tamanduá-Copa, Guaraflama, Botorosa. Cada ninho recebe uma visita por dia — mais que isso, a mãe estranha.": {
   "en": "The Rare Nests belong to the offspring of the first partners: Tamanduá-Copa, Guaraflama, Botorosa. Each nest takes one visit a day — any more and the mother gets suspicious.",
-  "ctx": "src/data/zonas/B-FA.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B-FA.ts:67 · campo fala"
  },
  "De manhãzinha, às vezes, quem está no ninho é o bicho crescido: Bandeirão, Lobo-Fornalha, Iaraboto. Esses são raríssimos. Leve Cuia de Ouro.": {
   "en": "Early in the morning, sometimes, the one in the nest is the grown critter: Bandeirão, Lobo-Fornalha, Iaraboto. Those are super rare. Bring a Gold Gourd.",
-  "ctx": "src/data/zonas/B-FA.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B-FA.ts:67 · campo fala"
  },
  "Guardiã-Mirim Jurema": {
   "en": "Junior Guardian Jurema",
-  "ctx": "src/data/zonas/B-FA.ts:67 · gente()"
+  "ctx": "src/data/zonas/B-FA.ts:68 · gente()"
  },
  "A Guardiã da Floresta me deixou aqui para cuidar da entrada. Eu cuido. Principalmente dos cogumelos.": {
   "en": "The Forest Warden left me here to watch the entrance. I do. Mostly the mushrooms.",
-  "ctx": "src/data/zonas/B-FA.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B-FA.ts:68 · campo fala"
  },
  "Lá no Coração da Floresta mora o Mapinguari. Ele só se mostra para quem o Conselho reconheceu. Você foi reconhecido? Então vai lá. Eu fico aqui.": {
   "en": "In the Heart of the Forest lives the Mapinguari. It only shows itself to those the Council has recognized. Have you been recognized? Then go on. I'll stay here.",
-  "ctx": "src/data/zonas/B-FA.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B-FA.ts:68 · campo fala"
  },
  "Barraco do Joca": {
   "en": "Joca's Shack",
@@ -6013,431 +6013,431 @@
  },
  "VEREDA DOS BURITIS\nNorte: Cerrado Aberto. Sul: Vila Cascavel.\nOnde tem buriti, tem água. Onde tem água, tem bicho.": {
   "en": "VEREDA DOS BURITIS\nNorth: Cerrado Aberto. South: Vila Cascavel.\nWhere there are buritis, there's water. Where there's water, there are critters.",
-  "ctx": "src/data/zonas/B-R1.ts:97 · campo texto"
+  "ctx": "src/data/zonas/B-R1.ts:98 · campo texto"
  },
  "LAGOA DO CHAPÉU PERDIDO\nA ilhota só se alcança de canoa.": {
   "en": "LOST HAT LAGOON\nThe islet can only be reached by canoe.",
-  "ctx": "src/data/zonas/B-R1.ts:98 · campo texto"
+  "ctx": "src/data/zonas/B-R1.ts:99 · campo texto"
  },
  "CERCADO DO SEU NICO\nNa ida, siga as porteiras. Na volta, pule as saliências.": {
   "en": "SEU NICO'S CORRAL\nGoing: follow the gates. Coming back: hop the ledges.",
-  "ctx": "src/data/zonas/B-R1.ts:99 · campo texto"
+  "ctx": "src/data/zonas/B-R1.ts:100 · campo texto"
  },
  "Rocha rachada. Dá para ouvir o vento passando pelas frestas.": {
   "en": "A cracked rock. You can hear the wind whistling through the cracks.",
-  "ctx": "src/data/zonas/B-R1.ts:100 · campo texto"
+  "ctx": "src/data/zonas/B-R1.ts:101 · campo texto"
  },
  "TABULEIRO DE PEDRA\nSó sobe quem escala.": {
   "en": "STONE TABLELAND\nClimbers only.",
-  "ctx": "src/data/zonas/B-R1.ts:101 · campo texto"
+  "ctx": "src/data/zonas/B-R1.ts:102 · campo texto"
  },
  "CERRADO ABERTO logo ao norte.\nCuidado com os cupinzeiros: alguns andam.": {
   "en": "CERRADO ABERTO just to the north.\nWatch out for the termite mounds: some of them walk.",
-  "ctx": "src/data/zonas/B-R1.ts:102 · campo texto"
+  "ctx": "src/data/zonas/B-R1.ts:103 · campo texto"
  },
  "Vento levou o chapéu de um moço de Vila Cascavel para aquela ilhota.": {
   "en": "The wind blew a Vila Cascavel guy's hat onto that islet.",
-  "ctx": "src/data/zonas/B-R1.ts:125 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:126 · campo fala"
  },
  "Eu ia buscar, mas minha canoa só anda com criatura de Rio puxando. E a minha tirou folga.": {
   "en": "I'd go get it, but my canoe only moves with a River creature pulling it. And mine took the day off.",
-  "ctx": "src/data/zonas/B-R1.ts:125 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:126 · campo fala"
  },
  "Fiz o cercado em zigue-zague para as emas não fugirem.": {
   "en": "I built the corral in a zigzag so the rheas wouldn't escape.",
-  "ctx": "src/data/zonas/B-R1.ts:126 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:127 · campo fala"
  },
  "As emas pulam por cima. Quem fica dando volta sou eu.": {
   "en": "The rheas just jump over it. I'm the one going around in circles.",
-  "ctx": "src/data/zonas/B-R1.ts:126 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:127 · campo fala"
  },
  "Plantei pitanga nos canteiros. Se você plantar um fruto, ele cresce com o relógio.": {
   "en": "I planted pitanga in the beds. If you plant a fruit, it grows with the clock.",
-  "ctx": "src/data/zonas/B-R1.ts:127 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:128 · campo fala"
  },
  "Tem que regar? Tem. Eu rego? Às vezes.": {
   "en": "Does it need watering? It does. Do I water it? Sometimes.",
-  "ctx": "src/data/zonas/B-R1.ts:127 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:128 · campo fala"
  },
  "De noite o Graxaim-da-Névoa sai para caçar por aqui, e os Tucanuçus vão dormir.": {
   "en": "At night the Graxaim-da-Névoa comes out to hunt around here, and the Tucanuçus go to sleep.",
-  "ctx": "src/data/zonas/B-R1.ts:128 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:129 · campo fala"
  },
  "Já a Pintada… essa aparece quando quer. Vi uma vez. Chorei de emoção e ela foi embora sem olhar para trás.": {
   "en": "Now the Pintada… that one shows up when it feels like it. I saw one once. I cried with joy and it left without looking back.",
-  "ctx": "src/data/zonas/B-R1.ts:128 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:129 · campo fala"
  },
  "As árvores de tronco grosso escondem Jataí-Rainha. É só sacudir.": {
   "en": "The thick-trunked trees hide Jataí-Rainha. Just give them a shake.",
-  "ctx": "src/data/zonas/B-R1.ts:129 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:130 · campo fala"
  },
  "Sacudi uma e caiu uma manga na minha cabeça. Também vale.": {
   "en": "I shook one and a mango fell on my head. That counts too.",
-  "ctx": "src/data/zonas/B-R1.ts:129 · campo fala"
+  "ctx": "src/data/zonas/B-R1.ts:130 · campo fala"
  },
  "ESTRADA VERMELHA\nOeste: Porto Pantaneiro. Leste: Chapada Rubra.\nTerra roxa mancha a bota. A bota que se acostume.": {
   "en": "ESTRADA VERMELHA\nWest: Porto Pantaneiro. East: Chapada Rubra.\nThe red dirt stains your boots. The boots will get used to it.",
-  "ctx": "src/data/zonas/B-R2.ts:38 · placa()"
+  "ctx": "src/data/zonas/B-R2.ts:39 · placa()"
  },
  "CHAPADA RUBRA logo adiante.\nCidade do garimpo, da mina velha e do Ginásio da Pedra.": {
   "en": "CHAPADA RUBRA just ahead.\nTown of prospectors, the old mine and the Stone Gym.",
-  "ctx": "src/data/zonas/B-R2.ts:39 · placa()"
+  "ctx": "src/data/zonas/B-R2.ts:40 · placa()"
  },
  "MESA DO GAVIÃO\nNinho de Gaviãozão no alto. Escalada só com o Amuleto de Escalar.": {
   "en": "MESA DO GAVIÃO\nGaviãozão nest up top. Climbing only with the Climb Charm.",
-  "ctx": "src/data/zonas/B-R2.ts:40 · placa()"
+  "ctx": "src/data/zonas/B-R2.ts:41 · placa()"
  },
  "Tropeiro Bené": {
   "en": "Drover Bené",
-  "ctx": "src/data/zonas/B-R2.ts:56 · gente()"
+  "ctx": "src/data/zonas/B-R2.ts:57 · gente()"
  },
  "Pedra rachada fecha a estrada em três lugares. Quem passa com Quebra-pedra deixa aberto, mas na volta a pedra cresce de novo.": {
   "en": "Cracked rocks block the road in three places. Whoever passes with Rock Smash leaves them open, but on the way back the rock grows again.",
-  "ctx": "src/data/zonas/B-R2.ts:56 · campo fala"
+  "ctx": "src/data/zonas/B-R2.ts:57 · campo fala"
  },
  "Pedra que cresce? É o Minhocão por baixo, empurrando. Ou é história de tropeiro. Escolha.": {
   "en": "Rocks that grow? It's the Minhocão underneath, pushing. Or it's a drover's tale. Your pick.",
-  "ctx": "src/data/zonas/B-R2.ts:56 · campo fala"
+  "ctx": "src/data/zonas/B-R2.ts:57 · campo fala"
  },
  "Benzedeira Dona Arnica": {
   "en": "Folk Healer Dona Arnica",
-  "ctx": "src/data/zonas/B-R2.ts:57 · gente()"
+  "ctx": "src/data/zonas/B-R2.ts:58 · gente()"
  },
  "Lá no fundo, aquele poço seco tem uma cascata que só corre para cima na lua cheia. Mentira: corre para baixo, que nem toda cascata.": {
   "en": "Way back, that dry well has a waterfall that only flows upward on a full moon. Fibbing: it flows down, like every waterfall.",
-  "ctx": "src/data/zonas/B-R2.ts:57 · campo fala"
+  "ctx": "src/data/zonas/B-R2.ts:58 · campo fala"
  },
  "Para subir aquilo você precisa do Amuleto da Cachoeira. Para ter paciência, precisa de chá de camomila.": {
   "en": "To climb that you need the Waterfall Charm. To have patience, you need chamomile tea.",
-  "ctx": "src/data/zonas/B-R2.ts:57 · campo fala"
+  "ctx": "src/data/zonas/B-R2.ts:58 · campo fala"
  },
  "TRILHA DA RODA\nOeste: Arraial Brasa · Leste: Cidade Ginga.\nQuem passa sem gingar paga prenda!": {
   "en": "TRILHA DA RODA\nWest: Arraial Brasa · East: Cidade Ginga.\nWhoever passes without a ginga pays a forfeit!",
-  "ctx": "src/data/zonas/B-R3.ts:56 · placa()"
+  "ctx": "src/data/zonas/B-R3.ts:57 · placa()"
  },
  "CIDADE GINGA logo adiante.\n\"Aqui o chão é tambor e o pé é baqueta.\"": {
   "en": "CIDADE GINGA just ahead.\n\"Here the ground is a drum and your feet are the sticks.\"",
-  "ctx": "src/data/zonas/B-R3.ts:57 · placa()"
+  "ctx": "src/data/zonas/B-R3.ts:58 · placa()"
  },
  "O TABULEIRO\nSubida só para quem sabe Escalar.\nLá em cima venta poesia.": {
   "en": "THE TABLELAND\nClimb only if you know how to Climb.\nUp top the wind blows poetry.",
-  "ctx": "src/data/zonas/B-R3.ts:58 · placa()"
+  "ctx": "src/data/zonas/B-R3.ts:59 · placa()"
  },
  "RIACHO DO ATABAQUE\nA Lagoa de Cima fica depois da cascata.\nDizem que só o berimbau do Mestre Gingado ensina a subir.": {
   "en": "RIACHO DO ATABAQUE\nLagoa de Cima is past the waterfall.\nThey say only Master Gingado's berimbau teaches you to go up.",
-  "ctx": "src/data/zonas/B-R3.ts:59 · placa()"
+  "ctx": "src/data/zonas/B-R3.ts:60 · placa()"
  },
  "Aluno Bimba": {
   "en": "Student Bimba",
-  "ctx": "src/data/zonas/B-R3.ts:83 · gente()"
+  "ctx": "src/data/zonas/B-R3.ts:84 · gente()"
  },
  "Aluna Dandara": {
   "en": "Student Dandara",
-  "ctx": "src/data/zonas/B-R3.ts:84 · gente()"
+  "ctx": "src/data/zonas/B-R3.ts:85 · gente()"
  },
  "Aluno Pastinha": {
   "en": "Student Pastinha",
-  "ctx": "src/data/zonas/B-R3.ts:85 · gente()"
+  "ctx": "src/data/zonas/B-R3.ts:86 · gente()"
  },
  "Tropeiro Juvêncio": {
   "en": "Drover Juvêncio",
-  "ctx": "src/data/zonas/B-R3.ts:86 · gente()"
+  "ctx": "src/data/zonas/B-R3.ts:87 · gente()"
  },
  "Vim do Arraial com a tropa de mulas, mas elas empacaram ouvindo o berimbau.": {
   "en": "I came from the Arraial with my mule train, but they balked when they heard the berimbau.",
-  "ctx": "src/data/zonas/B-R3.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:87 · campo fala"
  },
  "Mula com suingue. Só nesta trilha mesmo.": {
   "en": "Mules with swing. Only on this trail.",
-  "ctx": "src/data/zonas/B-R3.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:87 · campo fala"
  },
  "Dica de tropeiro: sacuda as árvores de tronco grosso. Herculão adora cochilar lá em cima.": {
   "en": "Drover's tip: shake the thick-trunked trees. Herculão loves to nap up there.",
-  "ctx": "src/data/zonas/B-R3.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:87 · campo fala"
  },
  "Dona Zefinha": {
   "en": "Dona Zefinha",
-  "ctx": "src/data/zonas/B-R3.ts:87 · gente()"
+  "ctx": "src/data/zonas/B-R3.ts:88 · gente()"
  },
  "Tá vendo aquela cascata? Lá em cima tem uma lagoa com uma ilhota.": {
   "en": "See that waterfall? Up top there's a lagoon with an islet.",
-  "ctx": "src/data/zonas/B-R3.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:88 · campo fala"
  },
  "Meu finado subia aquilo no braço. Hoje em dia a mocidade precisa do Amuleto da Cachoeira.": {
   "en": "My late husband climbed that with his bare arms. Nowadays young folks need the Waterfall Charm.",
-  "ctx": "src/data/zonas/B-R3.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:88 · campo fala"
  },
  "O Mestre Gingado dá um para quem ganha dele. Só isso. Moleza, né?": {
   "en": "Master Gingado gives one to whoever beats him. That's all. Easy, right?",
-  "ctx": "src/data/zonas/B-R3.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:88 · campo fala"
  },
  "Violeiro Tião": {
   "en": "Fiddler Tião",
-  "ctx": "src/data/zonas/B-R3.ts:88 · gente()"
+  "ctx": "src/data/zonas/B-R3.ts:89 · gente()"
  },
  "♪ Quem tem pressa come cru,\nquem tem Cuia come assado… ♪": {
   "en": "♪ The hasty eat it raw,\nwith a Gourd you eat it roasted… ♪",
-  "ctx": "src/data/zonas/B-R3.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:89 · campo fala"
  },
  "Não faz sentido? Rima também cansa, criatura.": {
   "en": "Doesn't make sense? Rhyming gets tiring too, friend.",
-  "ctx": "src/data/zonas/B-R3.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:89 · campo fala"
  },
  "À noite a trilha muda de gente: some o Papagaiozim, aparece Quatizão revirando a fogueira.": {
   "en": "At night the trail changes crowds: the Papagaiozim vanish and Quatizão show up rummaging through the campfire.",
-  "ctx": "src/data/zonas/B-R3.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B-R3.ts:89 · campo fala"
  },
  "SUBIDA DA SERRA\nNorte: Serra da Geada. Paredões com trepadeira e fendas de pedregulho.\nSuba devagar; desça pelas saliências.": {
   "en": "SUBIDA DA SERRA\nNorth: Serra da Geada. Creeper cliffs and boulder cracks.\nClimb slowly; come down by the ledges.",
-  "ctx": "src/data/zonas/B-R4.ts:48 · placa()"
+  "ctx": "src/data/zonas/B-R4.ts:49 · placa()"
  },
  "TRILHA DO PICO PINGORAMA ↑\nA oeste, depois da trepadeira grande.\nO Guia do Pico leva só quem tem as dezesseis insígnias.": {
   "en": "PICO PINGORAMA TRAIL ↑\nTo the west, past the big creeper.\nThe Peak Guide only takes those with all sixteen badges.",
-  "ctx": "src/data/zonas/B-R4.ts:49 · placa()"
+  "ctx": "src/data/zonas/B-R4.ts:50 · placa()"
  },
  "Um vento gelado desce do Pico e empurra {JOGADOR} de volta. Lá em cima, o Portão dos Guardiões só se abre para quem tem as dezesseis insígnias.": {
   "en": "An icy wind comes down from the Peak and pushes {JOGADOR} back. Up there, the Guardians' Gate only opens for those with all sixteen badges.",
-  "ctx": "src/data/zonas/B-R4.ts:59 · campo recusa"
+  "ctx": "src/data/zonas/B-R4.ts:60 · campo recusa"
  },
  "Guia do Pico Carijó: \"A trilha do Pico Pingorama começa nesta trepadeira. Lá em cima o vento derruba até Gavião.\"\f\"O Portão dos Guardiões só abre para quem tem as dezesseis insígnias. Antes disso, a serra é que leva você.\"": {
   "en": "Peak Guide Carijó: \"The Pico Pingorama trail starts at this creeper. Up there the wind knocks down even hawks.\"\f\"The Guardians' Gate only opens for those with all sixteen badges. Before that, the mountain takes you instead.\"",
-  "ctx": "src/data/zonas/B-R4.ts:61 · campo fala"
+  "ctx": "src/data/zonas/B-R4.ts:62 · campo fala"
  },
  "Tropeira Graúna": {
   "en": "Drover Graúna",
-  "ctx": "src/data/zonas/B-R4.ts:72 · gente()"
+  "ctx": "src/data/zonas/B-R4.ts:73 · gente()"
  },
  "Subo esta serra toda semana levando erva-mate. As mulas sobem pela trilha; eu subo reclamando.": {
   "en": "I climb these hills every week carrying yerba mate. The mules go up the trail; I go up complaining.",
-  "ctx": "src/data/zonas/B-R4.ts:72 · campo fala"
+  "ctx": "src/data/zonas/B-R4.ts:73 · campo fala"
  },
  "Pedregulho na fenda? Peça para uma criatura de Terra, Pedra ou Ginga empurrar. Trepadeira? Ginga, Comum ou Inseto sobe.": {
   "en": "Boulder in a crack? Ask an Earth, Stone or Brawl creature to push it. Creepers? Brawl, Normal or Bug can climb.",
-  "ctx": "src/data/zonas/B-R4.ts:72 · campo fala"
+  "ctx": "src/data/zonas/B-R4.ts:73 · campo fala"
  },
  "Seu Pinhão-Manso": {
   "en": "Seu Pinhão-Manso",
-  "ctx": "src/data/zonas/B-R4.ts:73 · gente()"
+  "ctx": "src/data/zonas/B-R4.ts:74 · gente()"
  },
  "Guia do Pico Carijó": {
   "en": "Peak Guide Carijó",
-  "ctx": "src/data/zonas/B-R4.ts:74 · gente()"
+  "ctx": "src/data/zonas/B-R4.ts:75 · gente()"
  },
  "O Pico Pingorama fica entre os dois mapas, em cima de tudo. No topo, os Guardiões esperam quem junta as dezesseis insígnias.": {
   "en": "Pico Pingorama sits between the two maps, above everything. At the top, the Guardians wait for whoever gathers all sixteen badges.",
-  "ctx": "src/data/zonas/B-R4.ts:74 · campo fala"
+  "ctx": "src/data/zonas/B-R4.ts:75 · campo fala"
  },
  "Pelo lado da Costa, a subida é pelo Monte Tupã. Por aqui, é pela trepadeira grande.": {
   "en": "From the Coast side, the climb is via Monte Tupã. From here, it's via the big creeper.",
-  "ctx": "src/data/zonas/B-R4.ts:74 · campo fala"
+  "ctx": "src/data/zonas/B-R4.ts:75 · campo fala"
  },
  "CAMINHO DAS NÉVOAS\nOeste: Serra da Geada · Leste: Planalto Lume.\nNa névoa, ande com o Lampião aceso e o pé na trilha.": {
   "en": "CAMINHO DAS NÉVOAS\nWest: Serra da Geada · East: Planalto Lume.\nIn the fog, keep your Lantern lit and your feet on the trail.",
-  "ctx": "src/data/zonas/B-R5.ts:54 · placa()"
+  "ctx": "src/data/zonas/B-R5.ts:55 · placa()"
  },
  "PLANALTO LUME logo adiante.\nObservatório, cânions e o Ginásio da Astrônoma Jaci.": {
   "en": "PLANALTO LUME just ahead.\nObservatory, canyons and Astronomer Jaci's Gym.",
-  "ctx": "src/data/zonas/B-R5.ts:55 · placa()"
+  "ctx": "src/data/zonas/B-R5.ts:56 · placa()"
  },
  "MIRANTE DO PINHEIRAL\nDaqui se vê o cânion inteiro — quando a névoa deixa. Quase nunca deixa.": {
   "en": "PINE GROVE LOOKOUT\nFrom here you can see the whole canyon — when the fog allows. It almost never does.",
-  "ctx": "src/data/zonas/B-R5.ts:56 · placa()"
+  "ctx": "src/data/zonas/B-R5.ts:57 · placa()"
  },
  "Um totem antigo de madeira de lei, coberto de líquen. Olha para o Pico Pingorama como quem espera alguém.": {
   "en": "An ancient hardwood totem, covered in lichen. It faces Pico Pingorama like someone waiting.",
-  "ctx": "src/data/zonas/B-R5.ts:64 · campo texto"
+  "ctx": "src/data/zonas/B-R5.ts:65 · campo texto"
  },
  "O Guarda da Névoa finca o cajado no meio da trilha:\n— Daqui para leste a névoa não tem fim, e o cânion não perdoa passo errado.\f— Só passa quem traz a Insígnia do Floco, da Gaúcha Pinhão, e um Lampião para abrir a névoa. Volte quando tiver os dois.": {
   "en": "The Fog Guard plants his staff in the middle of the trail:\n\"East of here the fog never ends, and the canyon doesn't forgive a wrong step.\"\f\"Only those carrying Gaúcha Pinhão's Flake Badge and a Lantern to part the fog get through. Come back when you have both.\"",
-  "ctx": "src/data/zonas/B-R5.ts:73 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:74 · campo fala"
  },
  "Um velho vigia de poncho guarda a porteira do mirante:\n— Este é o Mirante do Guardião Velho. Só sobe quem já se sentou à mesa do Conselho no Pico.\f— Não é desfeita, criança. É costume: o mirante mostra coisas que só servem a quem terminou a viagem.": {
   "en": "An old watchman in a poncho guards the lookout gate:\n\"This is the Old Guardian's Lookout. Only those who've sat at the Council's table on the Peak go up.\"\f\"No offense, child. It's tradition: the lookout shows things that only matter to those who finished the journey.\"",
-  "ctx": "src/data/zonas/B-R5.ts:74 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:75 · campo fala"
  },
  "Guarda da Névoa": {
   "en": "Fog Guard",
-  "ctx": "src/data/zonas/B-R5.ts:85 · gente()"
+  "ctx": "src/data/zonas/B-R5.ts:86 · gente()"
  },
  "Insígnia do Floco e Lampião aceso: pode seguir. Mantenha a luz na trilha e o ouvido no vento.": {
   "en": "Flake Badge and a lit Lantern: go on ahead. Keep the light on the trail and your ear on the wind.",
-  "ctx": "src/data/zonas/B-R5.ts:85 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:86 · campo fala"
  },
  "Os bichos da névoa enxergam melhor que a gente. O Graxaim-da-Névoa, então, nem precisa de olho: ele É a névoa.": {
   "en": "Fog critters see better than we do. The Graxaim-da-Névoa doesn't even need eyes: it IS the fog.",
-  "ctx": "src/data/zonas/B-R5.ts:85 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:86 · campo fala"
  },
  "Seu Neblino": {
   "en": "Seu Neblino",
-  "ctx": "src/data/zonas/B-R5.ts:86 · gente()"
+  "ctx": "src/data/zonas/B-R5.ts:87 · gente()"
  },
  "A névoa daqui não é água no ar, menino. É o hálito do cânion. Ele respira de manhã e de noite.": {
   "en": "The fog here isn't water in the air, kid. It's the canyon's breath. It breathes in the morning and at night.",
-  "ctx": "src/data/zonas/B-R5.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:87 · campo fala"
  },
  "Quem anda com Lampião vê a trilha. Quem anda sem, vê fantasma. Às vezes o fantasma é um Urutau-Fantasma mesmo, pousado no pinheiro.": {
   "en": "Whoever walks with a Lantern sees the trail. Whoever walks without one sees ghosts. Sometimes the ghost really is an Urutau-Fantasma, perched on a pine.",
-  "ctx": "src/data/zonas/B-R5.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:87 · campo fala"
  },
  "Andarilha Cerração": {
   "en": "Wanderer Cerração",
-  "ctx": "src/data/zonas/B-R5.ts:87 · gente()"
+  "ctx": "src/data/zonas/B-R5.ts:88 · gente()"
  },
  "Lá do outro lado da ponte tem um campo de capim tão alto que a névoa fica presa nele. É onde a Jaguatiricão caça, de noite.": {
   "en": "On the other side of the bridge there's a field of grass so tall the fog gets stuck in it. That's where the Jaguatiricão hunts at night.",
-  "ctx": "src/data/zonas/B-R5.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:88 · campo fala"
  },
  "Do mirante cercado, lá no nordeste, dizem que dá para ver o Pico Pingorama inteiro. Mas o vigia não deixa ninguém subir.": {
   "en": "From the fenced lookout, up northeast, they say you can see all of Pico Pingorama. But the watchman won't let anyone up.",
-  "ctx": "src/data/zonas/B-R5.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:88 · campo fala"
  },
  "Tiquinho": {
   "en": "Tiquinho",
-  "ctx": "src/data/zonas/B-R5.ts:88 · gente()"
+  "ctx": "src/data/zonas/B-R5.ts:89 · gente()"
  },
  "Eu pulei o degrau de pedra e agora não consigo voltar por ele! Tenho que dar a volta toda.": {
   "en": "I jumped down the stone step and now I can't go back up it! I have to go all the way around.",
-  "ctx": "src/data/zonas/B-R5.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:89 · campo fala"
  },
  "Pelo menos o capim lá embaixo é macio.": {
   "en": "At least the grass down there is soft.",
-  "ctx": "src/data/zonas/B-R5.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B-R5.ts:89 · campo fala"
  },
  "CAMPOS DE ALTITUDE\nSul: Serra da Geada. Oeste: Lagoa Gelada.\nCuidado: a geada da manhã escorrega.": {
   "en": "CAMPOS DE ALTITUDE\nSouth: Serra da Geada. West: Lagoa Gelada.\nCareful: the morning frost is slippery.",
-  "ctx": "src/data/zonas/B-SG.ts:44 · placa()"
+  "ctx": "src/data/zonas/B-SG.ts:45 · placa()"
  },
  "LAGOA GELADA ←\nPelo pinheiral. Canoa só para quem sabe remar.": {
   "en": "LAGOA GELADA ←\nThrough the pines. Canoes only for those who can paddle.",
-  "ctx": "src/data/zonas/B-SG.ts:45 · placa()"
+  "ctx": "src/data/zonas/B-SG.ts:46 · placa()"
  },
  "MIRANTE DO UIRAPURU\nSubida pela trepadeira. Os antigos dizem: \"quem ouve o Uirapuru ao amanhecer, ouve a mata inteira calar\".": {
   "en": "UIRAPURU LOOKOUT\nClimb up by the creepers. The ancients say: \"whoever hears the Uirapuru at dawn hears the whole forest fall silent\".",
-  "ctx": "src/data/zonas/B-SG.ts:46 · placa()"
+  "ctx": "src/data/zonas/B-SG.ts:47 · placa()"
  },
  "TRILHA VELHA DOS GUARDIÕES\nCercada por ordem do Conselho. Só para quem já foi recebido no Pico.": {
   "en": "OLD GUARDIANS' TRAIL\nFenced off by order of the Council. Only for those already received at the Peak.",
-  "ctx": "src/data/zonas/B-SG.ts:47 · placa()"
+  "ctx": "src/data/zonas/B-SG.ts:48 · placa()"
  },
  "O Guardião do Campo, de poncho e chimarrão, fecha a porteira com o pé:\n— Trilha Velha, tchê. Por aqui os Guardiões desciam do Pico para benzer o campo.\f— Só passa quem já foi recebido pelo Conselho. Volte com essa honra no peito que eu mesmo abro.": {
   "en": "The Field Guardian, in poncho and with chimarrão, shuts the gate with his foot:\n\"The Old Trail, tchê. The Guardians used to come down from the Peak this way to bless the fields.\"\f\"Only those already received by the Council get through. Come back with that honor on your chest and I'll open it myself.\"",
-  "ctx": "src/data/zonas/B-SG.ts:64 · campo fala"
+  "ctx": "src/data/zonas/B-SG.ts:65 · campo fala"
  },
  "Gaiteira Rosa-dos-Ventos": {
   "en": "Accordionist Rosa-dos-Ventos",
-  "ctx": "src/data/zonas/B-SG.ts:75 · gente()"
+  "ctx": "src/data/zonas/B-SG.ts:76 · gente()"
  },
  "Aqui em cima a geada cai de madrugada e o sol derrete antes do almoço. O capim fica dourado de tanto apanhar de frio.": {
   "en": "Up here the frost falls before dawn and the sun melts it before lunch. The grass turns golden from all the cold it takes.",
-  "ctx": "src/data/zonas/B-SG.ts:75 · campo fala"
+  "ctx": "src/data/zonas/B-SG.ts:76 · campo fala"
  },
  "O beija-flor dos campos só sai de dia. De noite quem manda é o Maracajá-Nevado, que caça no capim.": {
   "en": "The field hummingbird only comes out by day. At night the boss is the Maracajá-Nevado, hunting in the grass.",
-  "ctx": "src/data/zonas/B-SG.ts:75 · campo fala"
+  "ctx": "src/data/zonas/B-SG.ts:76 · campo fala"
  },
  "Piá Tchico": {
   "en": "Kid Tchico",
-  "ctx": "src/data/zonas/B-SG.ts:76 · gente()"
+  "ctx": "src/data/zonas/B-SG.ts:77 · gente()"
  },
  "Eu subi o paredão do mirante pela trepadeira! Lá em cima tem um totem de passarinho.": {
   "en": "I climbed the lookout cliff by the creepers! Up top there's a bird totem.",
-  "ctx": "src/data/zonas/B-SG.ts:76 · campo fala"
+  "ctx": "src/data/zonas/B-SG.ts:77 · campo fala"
  },
  "Meu avô diz que o Uirapuru canta lá ao amanhecer, mas só para quem conhece MUITO bicho. Tipo cento e cinquenta. Eu conheço onze.": {
   "en": "My grandpa says the Uirapuru sings up there at dawn, but only for those who know LOTS of critters. Like a hundred and fifty. I know eleven.",
-  "ctx": "src/data/zonas/B-SG.ts:76 · campo fala"
+  "ctx": "src/data/zonas/B-SG.ts:77 · campo fala"
  },
  "Guardião do Campo": {
   "en": "Field Guardian",
-  "ctx": "src/data/zonas/B-SG.ts:78 · gente()"
+  "ctx": "src/data/zonas/B-SG.ts:79 · gente()"
  },
  "Tchê! O Conselho mandou avisar: a Trilha Velha é sua. Lá dentro o capim é alto e a geada é antiga.": {
   "en": "Tchê! The Council sent word: the Old Trail is yours. Inside, the grass is tall and the frost is ancient.",
-  "ctx": "src/data/zonas/B-SG.ts:78 · campo fala"
+  "ctx": "src/data/zonas/B-SG.ts:79 · campo fala"
  },
  "Diz que os pesquisadores do estrangeiro andam atrás de bicho do frio por estes campos. Não sei de bicho nenhum. Sei de chimarrão.": {
   "en": "They say researchers from abroad are after cold-weather critters in these fields. I don't know about any critters. I know about chimarrão.",
-  "ctx": "src/data/zonas/B-SG.ts:78 · campo fala"
+  "ctx": "src/data/zonas/B-SG.ts:79 · campo fala"
  },
  "GRUTA DO FÔLEGO\nRespire. Conte até dez. Empurre o pedregulho.\n— Clube de Mergulho de Cidade Ginga": {
   "en": "BREATH CAVE\nBreathe. Count to ten. Push the boulder.\n— Cidade Ginga Diving Club",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:31 · placa()"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:32 · placa()"
  },
  "Gruta do Fôlego": {
   "en": "Breath Cave",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:33 · campo nome"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:34 · campo nome"
  },
  "Eremita Bolha": {
   "en": "Hermit Bolha",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:44 · gente()"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:45 · gente()"
  },
  "Moro aqui desde que perdi a hora de subir. Faz uns trinta anos.": {
   "en": "I've lived here since I missed my time to surface. About thirty years ago.",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:45 · campo fala"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:46 · campo fala"
  },
  "No lago mora um Jaú do tamanho de uma canoa. Com Vara Velha ele nem se mexe; com Vara Mestra, ele pensa no assunto.": {
   "en": "In the lake lives a Jaú the size of a canoe. With an Old Rod it doesn't even budge; with a Master Rod, it gives it some thought.",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:46 · campo fala"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:47 · campo fala"
  },
  "A cascata do canto sobe para a piscina do leste. Quem tem o Amuleto da Cachoeira sobe remando. Quem não tem, me faz companhia.": {
   "en": "The waterfall in the corner goes up to the east pool. Whoever has the Waterfall Charm paddles up. Whoever doesn't keeps me company.",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:47 · campo fala"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:48 · campo fala"
  },
  "Mergulhadora Anêmona": {
   "en": "Diver Anêmona",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:49 · gente()"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:50 · gente()"
  },
  "A piscina de cá desce para o trecho do leste do túnel.": {
   "en": "The pool on this side goes down to the east stretch of the tunnel.",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:49 · campo fala"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:50 · campo fala"
  },
  "Siga as clareiras de luz no fundo: é nelas que dá para subir. A última sai no charco do Brejo Roxo.": {
   "en": "Follow the patches of light at the bottom: that's where you can surface. The last one comes out in the Brejo Roxo marsh.",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:49 · campo fala"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:50 · campo fala"
  },
  "Se vir gente de macacão ferrugem do outro lado, não dê bom-dia. Eles levaram os sapos do brejo em jaulas.": {
   "en": "If you see folks in rust-colored overalls on the other side, don't say good morning. They took the swamp's frogs away in cages.",
-  "ctx": "src/data/zonas/B-TA-gruta.ts:49 · campo fala"
+  "ctx": "src/data/zonas/B-TA-gruta.ts:50 · campo fala"
  },
  "VALE DO VENENO\nPassarela de tábuas: siga as tábuas, não a vontade de nadar.\n— Associação dos Moradores do Brejo Roxo": {
   "en": "VALE DO VENENO\nPlank boardwalk: follow the planks, not your urge to swim.\n— Brejo Roxo Residents' Association",
-  "ctx": "src/data/zonas/B-VV.ts:47 · placa()"
+  "ctx": "src/data/zonas/B-VV.ts:48 · placa()"
  },
  "HORTO DO DOUTOR PEÇONHA\nPlantas que curam picada de cobra. E plantas que picam como cobra.\nProibida a entrada sem autorização do Doutor.": {
   "en": "DOCTOR PEÇONHA'S GROVE\nPlants that cure snakebites. And plants that bite like snakes.\nNo entry without the Doctor's permission.",
-  "ctx": "src/data/zonas/B-VV.ts:48 · placa()"
+  "ctx": "src/data/zonas/B-VV.ts:49 · placa()"
  },
  "Jardineiro Timbó: \"O Horto é do Doutor Peçonha. Sem a palavra dele, ninguém entra.\"\f\"Ele só dá a palavra para quem ganha a Insígnia Espinho. Volte com ela no peito.\"": {
   "en": "Gardener Timbó: \"The Grove belongs to Doctor Peçonha. Without his word, nobody gets in.\"\f\"He only gives his word to those who earn the Thorn Badge. Come back with it on your chest.\"",
-  "ctx": "src/data/zonas/B-VV.ts:56 · campo fala"
+  "ctx": "src/data/zonas/B-VV.ts:57 · campo fala"
  },
  "Jardineiro Timbó": {
   "en": "Gardener Timbó",
-  "ctx": "src/data/zonas/B-VV.ts:68 · gente()"
+  "ctx": "src/data/zonas/B-VV.ts:69 · gente()"
  },
  "Seu Jiboião": {
   "en": "Seu Jiboião",
-  "ctx": "src/data/zonas/B-VV.ts:69 · gente()"
+  "ctx": "src/data/zonas/B-VV.ts:70 · gente()"
  },
  "Vim morar no Covil para estudar as cobras de perto. Perto demais, às vezes.": {
   "en": "I moved to the Den to study snakes up close. Too close, sometimes.",
-  "ctx": "src/data/zonas/B-VV.ts:69 · campo fala"
+  "ctx": "src/data/zonas/B-VV.ts:70 · campo fala"
  },
  "A Coralzinha de anéis que brilham aparece pouco. Quem vê, faz pedido. Eu pedi para ela ir embora.": {
   "en": "The Coralzinha with glowing rings rarely shows up. Whoever sees one makes a wish. I wished for it to go away.",
-  "ctx": "src/data/zonas/B-VV.ts:69 · campo fala"
+  "ctx": "src/data/zonas/B-VV.ts:70 · campo fala"
  },
  "Guia Ingá": {
   "en": "Guide Ingá",
-  "ctx": "src/data/zonas/B-VV.ts:70 · gente()"
+  "ctx": "src/data/zonas/B-VV.ts:71 · gente()"
  },
  "O Vale é do tamanho de uma fazenda e tem mais cobra que gente.": {
   "en": "The Vale is the size of a ranch and has more snakes than people.",
-  "ctx": "src/data/zonas/B-VV.ts:70 · campo fala"
+  "ctx": "src/data/zonas/B-VV.ts:71 · campo fala"
  },
  "De canoa você chega nas ilhas da lagoa. A do norte tem uma Pererequinha fujona, e a do sul, um treinador que não sai de lá nem com chuva.": {
   "en": "By canoe you can reach the lagoon islands. The north one has a runaway Pererequinha, and the south one, a trainer who won't leave even in the rain.",
-  "ctx": "src/data/zonas/B-VV.ts:70 · campo fala"
+  "ctx": "src/data/zonas/B-VV.ts:71 · campo fala"
  },
  "Casa da Dona Mangaba": {
   "en": "Dona Mangaba's House",
@@ -6733,135 +6733,135 @@
  },
  "VILA CASCAVEL\nOnde o Trem Serra-Sol desce a serra e o Sertão começa.\nNorte: Vereda dos Buritis. Leste, pela lagoa: Pantanal Alagado.": {
   "en": "VILA CASCAVEL\nWhere the Serra-Sol Train comes down the mountain and the Sertão begins.\nNorth: Vereda dos Buritis. East, across the lagoon: Pantanal Alagado.",
-  "ctx": "src/data/zonas/B1.ts:53 · placa()"
+  "ctx": "src/data/zonas/B1.ts:54 · placa()"
  },
  "ESTAÇÃO DE VILA CASCAVEL\nLinha Serra-Sol: Porto Sereia – Vila Cascavel. Segure o chapéu no túnel.": {
   "en": "VILA CASCAVEL STATION\nSerra-Sol Line: Porto Sereia – Vila Cascavel. Hold on to your hat in the tunnel.",
-  "ctx": "src/data/zonas/B1.ts:54 · placa()"
+  "ctx": "src/data/zonas/B1.ts:55 · placa()"
  },
  "SALÃO DA RAIZEIRA\nAqui já foi ginásio. Hoje é chá, conselho e cura de raiz.\n\"Planta que cura não tem pressa.\"": {
   "en": "HERBALIST'S HALL\nThis used to be a gym. Now it's tea, advice and root cures.\n\"Healing plants are never in a hurry.\"",
-  "ctx": "src/data/zonas/B1.ts:55 · placa()"
+  "ctx": "src/data/zonas/B1.ts:56 · placa()"
  },
  "LAGOA DO CASCAVEL\nCanoa só com o Amuleto do Remo e uma criatura de Rio puxando.\nO Pantanal Alagado começa onde a lagoa acaba, a leste.": {
   "en": "LAGOA DO CASCAVEL\nCanoe only with the Paddle Charm and a River creature pulling.\nPantanal Alagado begins where the lagoon ends, to the east.",
-  "ctx": "src/data/zonas/B1.ts:56 · placa()"
+  "ctx": "src/data/zonas/B1.ts:57 · placa()"
  },
  "MIRANTE DO PEQUIZEIRO\nDaqui se vê a Chapada Rubra num dia limpo. Num dia de névoa, se vê névoa.": {
   "en": "PEQUI TREE LOOKOUT\nOn a clear day you can see Chapada Rubra from here. On a foggy day, you see fog.",
-  "ctx": "src/data/zonas/B1.ts:57 · placa()"
+  "ctx": "src/data/zonas/B1.ts:58 · placa()"
  },
  "Montanhista Ana Baru": {
   "en": "Hiker Ana Baru",
-  "ctx": "src/data/zonas/B1.ts:85 · gente()"
+  "ctx": "src/data/zonas/B1.ts:86 · gente()"
  },
  "Lá no alto do paredão fica o Mirante do Pequizeiro. Tem um pé de pequi carregado e coisa brilhando no chão.": {
   "en": "High up the cliff is the Pequi Tree Lookout. There's a pequi tree loaded with fruit and something shiny on the ground.",
-  "ctx": "src/data/zonas/B1.ts:85 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:86 · campo fala"
  },
  "Só sobe quem tem o Amuleto de Escalar. Dizem que o Garimpeiro Topázio, da Chapada Rubra, entrega um a quem vence o ginásio dele.": {
   "en": "Only those with the Climb Charm can go up. They say Prospector Topázio, from Chapada Rubra, gives one to whoever beats his gym.",
-  "ctx": "src/data/zonas/B1.ts:85 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:86 · campo fala"
  },
  "Jaci": {
   "en": "Jaci",
-  "ctx": "src/data/zonas/B1.ts:86 · gente()"
+  "ctx": "src/data/zonas/B1.ts:87 · gente()"
  },
  "A cidade tem nome de cobra, mas a cascavel daqui é educada: chocalha antes de chegar.": {
   "en": "The town is named after a snake, but our rattlesnakes are polite: they rattle before they arrive.",
-  "ctx": "src/data/zonas/B1.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:87 · campo fala"
  },
  "Meu avô diz que é para a gente respeitar o Sertão. Eu respeito. De longe.": {
   "en": "My grandpa says it's so we respect the Sertão. I do. From a distance.",
-  "ctx": "src/data/zonas/B1.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:87 · campo fala"
  },
  "Seu Juazeiro": {
   "en": "Seu Juazeiro",
-  "ctx": "src/data/zonas/B1.ts:87 · gente()"
+  "ctx": "src/data/zonas/B1.ts:88 · gente()"
  },
  "Do buriti a gente aproveita tudo: a palha, o doce, o óleo e a sombra.": {
   "en": "We use every part of the buriti: the straw, the preserves, the oil and the shade.",
-  "ctx": "src/data/zonas/B1.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:88 · campo fala"
  },
  "O prédio de pedra lá em cima foi ginásio no meu tempo. A líder foi embora para a Costa, e a raizeira ficou com o salão. Melhor assim: lá dentro agora se cura em vez de se bater.": {
   "en": "The stone building up there was a gym in my day. The leader moved to the Coast, and the herbalist kept the hall. Better that way: now folks get healed in there instead of beaten.",
-  "ctx": "src/data/zonas/B1.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:88 · campo fala"
  },
  "Vaqueira Inhuma": {
   "en": "Cowgirl Inhuma",
-  "ctx": "src/data/zonas/B1.ts:88 · gente()"
+  "ctx": "src/data/zonas/B1.ts:89 · gente()"
  },
  "Quer chegar em Pantanal Grande? Tem dois jeitos.": {
   "en": "Want to get to Pantanal Grande? There are two ways.",
-  "ctx": "src/data/zonas/B1.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:89 · campo fala"
  },
  "Por terra: sobe a Vereda, cruza o Cerrado Aberto e desce as passarelas do Pantanal. Pela água: canoa na lagoa daqui e rema para o leste.": {
   "en": "By land: up the Vereda, across Cerrado Aberto and down the Pantanal boardwalks. By water: canoe across the lagoon here and paddle east.",
-  "ctx": "src/data/zonas/B1.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:89 · campo fala"
  },
  "A Boiadeira Zefa é a líder de lá. Bicho de Terra que não sai do lugar nem com reza. Leve Rio, Mata ou Geada.": {
   "en": "Cowgirl Zefa is the leader there. Earth critters that won't budge even with prayer. Bring River, Grass or Frost.",
-  "ctx": "src/data/zonas/B1.ts:88 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:89 · campo fala"
  },
  "Zé Trilho": {
   "en": "Zé Trilho",
-  "ctx": "src/data/zonas/B1.ts:89 · gente()"
+  "ctx": "src/data/zonas/B1.ts:90 · gente()"
  },
  "Eu conto os vagões todo dia. Hoje deu sete.": {
   "en": "I count the train cars every day. Today there were seven.",
-  "ctx": "src/data/zonas/B1.ts:89 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:90 · campo fala"
  },
  "Agora o trem traz Campeão da Liga! Você é o terceiro que eu vejo. Os outros dois foram embora chorando para Porto Sereia.": {
   "en": "Now the train brings League Champions! You're the third one I've seen. The other two went back to Porto Sereia crying.",
-  "ctx": "src/data/zonas/B1.ts:89 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:90 · campo fala"
  },
  "Ajudante Caraíba": {
   "en": "Helper Caraíba",
-  "ctx": "src/data/zonas/B1.ts:90 · gente()"
+  "ctx": "src/data/zonas/B1.ts:91 · gente()"
  },
  "Trabalho no Salão da Raizeira. A Dona Sucupira cura qualquer criatura de graça e ainda ensina o nome da erva.": {
   "en": "I work at the Herbalist's Hall. Dona Sucupira heals any creature for free and even teaches you the herb's name.",
-  "ctx": "src/data/zonas/B1.ts:90 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:91 · campo fala"
  },
  "Atrás daquela rocha rachada, no canto oeste, fica o quintal de ervas dela. A rocha caiu na última chuva. Quem tiver o Quebra-pedra pode abrir.": {
   "en": "Behind that cracked rock, in the west corner, is her herb garden. The rock fell in the last rain. Anyone with Rock Smash can open it up.",
-  "ctx": "src/data/zonas/B1.ts:90 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:91 · campo fala"
  },
  "Bióloga Cagaita": {
   "en": "Biologist Cagaita",
-  "ctx": "src/data/zonas/B1.ts:91 · gente()"
+  "ctx": "src/data/zonas/B1.ts:92 · gente()"
  },
  "O laboratório é a Estação de Pesquisa do Sertão. A Drª Buriti mandou montar antes de se mudar para a Costa do Sol.": {
   "en": "The lab is the Sertão Research Station. Dr. Buriti had it built before moving to Costa do Sol.",
-  "ctx": "src/data/zonas/B1.ts:91 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:92 · campo fala"
  },
  "Estamos medindo as cheias do Pantanal. E as cheias estão medindo a nossa paciência.": {
   "en": "We're measuring the Pantanal floods. And the floods are measuring our patience.",
-  "ctx": "src/data/zonas/B1.ts:91 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:92 · campo fala"
  },
  "Seu Gravatá": {
   "en": "Seu Gravatá",
-  "ctx": "src/data/zonas/B1.ts:92 · gente()"
+  "ctx": "src/data/zonas/B1.ts:93 · gente()"
  },
  "Tá vendo aquela ilhota na lagoa? Meu chapéu voou para lá faz um ano.": {
   "en": "See that little island in the lagoon? My hat blew over there a year ago.",
-  "ctx": "src/data/zonas/B1.ts:92 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:93 · campo fala"
  },
  "Quem tiver canoa pode ficar com o que achar. Só não fique com o chapéu, que era do meu pai.": {
   "en": "Anyone with a canoe can keep whatever they find. Just don't keep the hat, it was my father's.",
-  "ctx": "src/data/zonas/B1.ts:92 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:93 · campo fala"
  },
  "Pescador Mandi": {
   "en": "Fisher Mandi",
-  "ctx": "src/data/zonas/B1.ts:93 · gente()"
+  "ctx": "src/data/zonas/B1.ts:94 · gente()"
  },
  "Na lagoa só dá Piabinha de Vara Velha. Peixe grande mesmo mora no Pantanal.": {
   "en": "In the lagoon there's only Piabinha on an Old Rod. The really big fish live in the Pantanal.",
-  "ctx": "src/data/zonas/B1.ts:93 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:94 · campo fala"
  },
  "Rema para o leste e você chega no Pantanal Alagado. Lá a Vara Boa pega Dourado-Rei, e a Mestra… a Mestra pega até história de pescador.": {
   "en": "Paddle east and you'll reach Pantanal Alagado. There a Good Rod catches Dourado-Rei, and the Master… the Master catches even fish stories.",
-  "ctx": "src/data/zonas/B1.ts:93 · campo fala"
+  "ctx": "src/data/zonas/B1.ts:94 · campo fala"
  },
  "Palafita da Dona Brejeira": {
   "en": "Dona Brejeira's Stilt House",
@@ -7069,95 +7069,95 @@
  },
  "GINÁSIO DE PANTANAL GRANDE\nLíder: Boiadeira Zefa, a peoa.\n\"Barro não tem pressa, mas não perdoa quem para.\"": {
   "en": "PANTANAL GRANDE GYM\nLeader: Cowgirl Zefa, the ranch hand.\n\"Mud's in no hurry, but it won't forgive whoever stops.\"",
-  "ctx": "src/data/zonas/B2.ts:32 · placa()"
+  "ctx": "src/data/zonas/B2.ts:33 · placa()"
  },
  "PANTANAL GRANDE\nCidade das palafitas. Oeste: Pantanal Alagado e Vila Cascavel.": {
   "en": "PANTANAL GRANDE\nTown of stilt houses. West: Pantanal Alagado and Vila Cascavel.",
-  "ctx": "src/data/zonas/B2.ts:33 · placa()"
+  "ctx": "src/data/zonas/B2.ts:34 · placa()"
  },
  "OLHO-D'ÁGUA\nA nascente fica no alto da cascata. Sobe quem a água deixar.": {
   "en": "OLHO-D'ÁGUA\nThe spring is at the top of the waterfall. You go up if the water lets you.",
-  "ctx": "src/data/zonas/B2.ts:34 · placa()"
+  "ctx": "src/data/zonas/B2.ts:35 · placa()"
  },
  "CENTRO DE REABILITAÇÃO DE FAUNA\nFilhote resgatado não é mercadoria: é responsabilidade.": {
   "en": "WILDLIFE REHAB CENTER\nA rescued chick isn't merchandise: it's a responsibility.",
-  "ctx": "src/data/zonas/B2.ts:35 · placa()"
+  "ctx": "src/data/zonas/B2.ts:36 · placa()"
  },
  "Iara Mirim": {
   "en": "Iara Mirim",
-  "ctx": "src/data/zonas/B2.ts:62 · gente()"
+  "ctx": "src/data/zonas/B2.ts:63 · gente()"
  },
  "A Boiadeira Zefa laça boi com uma mão e segura o chapéu com a outra!": {
   "en": "Cowgirl Zefa lassoes cattle with one hand and holds her hat with the other!",
-  "ctx": "src/data/zonas/B2.ts:62 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:63 · campo fala"
  },
  "No ginásio dela o chão é de lama. Se você parar, afunda. Se correr, escorrega. Eu fiquei na arquibancada.": {
   "en": "In her gym the floor is mud. If you stop, you sink. If you run, you slip. I stayed in the stands.",
-  "ctx": "src/data/zonas/B2.ts:62 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:63 · campo fala"
  },
  "Peão Zé Berrante": {
   "en": "Ranch Hand Zé Berrante",
-  "ctx": "src/data/zonas/B2.ts:63 · gente()"
+  "ctx": "src/data/zonas/B2.ts:64 · gente()"
  },
  "Esse Antão do curral pensa que é boi. A gente não teve coragem de contar.": {
   "en": "That Antão in the corral thinks it's a cow. We didn't have the heart to tell it.",
-  "ctx": "src/data/zonas/B2.ts:63 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:64 · campo fala"
  },
  "Depois que você vencer a Zefa, ela vai pedir ajuda com o ninhal. Tem gente do Cartel mexendo nos ovos, no sul do Pantanal.": {
   "en": "After you beat Zefa, she'll ask for help with the rookery. There are Cartel folks messing with the eggs, south of the Pantanal.",
-  "ctx": "src/data/zonas/B2.ts:63 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:64 · campo fala"
  },
  "Pescadora Dona Piraputanga": {
   "en": "Fisher Dona Piraputanga",
-  "ctx": "src/data/zonas/B2.ts:64 · gente()"
+  "ctx": "src/data/zonas/B2.ts:65 · gente()"
  },
  "Pirarucinho só morde Vara Velha, filhote que é. O Pirarucão de verdade, só na Vara Mestra, e no fundo.": {
   "en": "Pirarucinho only bites on an Old Rod, being a baby. The real Pirarucão, only with a Master Rod, and deep down.",
-  "ctx": "src/data/zonas/B2.ts:64 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:65 · campo fala"
  },
  "A Vara Mestra? Ganhei de um pescador que ganhou de outro pescador. Ninguém lembra onde começou.": {
   "en": "The Master Rod? I got it from a fisher who got it from another fisher. Nobody remembers where it started.",
-  "ctx": "src/data/zonas/B2.ts:64 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:65 · campo fala"
  },
  "Canoeiro Tuiú": {
   "en": "Canoeist Tuiú",
-  "ctx": "src/data/zonas/B2.ts:65 · gente()"
+  "ctx": "src/data/zonas/B2.ts:66 · gente()"
  },
  "Daqui a canoa sai para o sul, mas o canal do ninhal está fechado pelo peão da Zefa.": {
   "en": "From here canoes head south, but the rookery channel is blocked by Zefa's ranch hand.",
-  "ctx": "src/data/zonas/B2.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:66 · campo fala"
  },
  "E mais para baixo, perto de Porto Pantaneiro, o Cartel estendeu uma rede de margem a margem. Nem lambari passa.": {
   "en": "And further down, near Porto Pantaneiro, the Cartel stretched a net from bank to bank. Not even a minnow gets through.",
-  "ctx": "src/data/zonas/B2.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:66 · campo fala"
  },
  "Dona Taboa": {
   "en": "Dona Taboa",
-  "ctx": "src/data/zonas/B2.ts:66 · gente()"
+  "ctx": "src/data/zonas/B2.ts:67 · gente()"
  },
  "Capim alto no pasto: Sapo-Cururuí de noite, Tuiuiú de dia, Jacaretinga o tempo todo.": {
   "en": "Tall grass in the pasture: Sapo-Cururuí at night, Tuiuiú by day, Jacaretinga all the time.",
-  "ctx": "src/data/zonas/B2.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:67 · campo fala"
  },
  "E Pintada de vez em quando. Quando a Pintada aparece, o pasto inteiro fica em silêncio.": {
   "en": "And Pintada now and then. When the Pintada shows up, the whole pasture goes quiet.",
-  "ctx": "src/data/zonas/B2.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:67 · campo fala"
  },
  "Davizinho": {
   "en": "Davizinho",
-  "ctx": "src/data/zonas/B2.ts:67 · gente()"
+  "ctx": "src/data/zonas/B2.ts:68 · gente()"
  },
  "Lá em cima da cascata tem uma nascente e uma pedra que brilha de noite.": {
   "en": "Up above the waterfall there's a spring and a stone that glows at night.",
-  "ctx": "src/data/zonas/B2.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:68 · campo fala"
  },
  "Meu avô diz que só sobe a água quem tem o Amuleto da Cachoeira. Eu tentei a nado. Desci mais rápido do que subi.": {
   "en": "My grandpa says only those with the Waterfall Charm can go up the water. I tried swimming. I came down faster than I went up.",
-  "ctx": "src/data/zonas/B2.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:68 · campo fala"
  },
  "(O Antão do curral muge. Não é um som de anta. Ele está convencido.)": {
   "en": "(The Antão in the corral moos. That's not a tapir sound. It's convinced.)",
-  "ctx": "src/data/zonas/B2.ts:68 · campo fala"
+  "ctx": "src/data/zonas/B2.ts:69 · campo fala"
  },
  "Sobrado do Seu Cascalho": {
   "en": "Seu Cascalho's Townhouse",
@@ -7329,103 +7329,103 @@
  },
  "GINÁSIO DA CHAPADA RUBRA\nLíder: Garimpeiro Topázio.\n\"Pedra bruta também brilha. Só precisa de quem lapide.\"": {
   "en": "CHAPADA RUBRA GYM\nLeader: Prospector Topázio.\n\"Rough stone shines too. It just needs someone to cut it.\"",
-  "ctx": "src/data/zonas/B3.ts:30 · placa()"
+  "ctx": "src/data/zonas/B3.ts:31 · placa()"
  },
  "MINA VELHA DA CHAPADA\nDesativada desde a grande enchente. Entrada proibida.\n(Alguém riscou \"proibida\" e escreveu \"do Cartel\".)": {
   "en": "CHAPADA OLD MINE\nShut down since the great flood. No entry.\n(Someone crossed out \"No entry\" and wrote \"Cartel only\".)",
-  "ctx": "src/data/zonas/B3.ts:31 · placa()"
+  "ctx": "src/data/zonas/B3.ts:32 · placa()"
  },
  "CHAPADA RUBRA\nOeste: Estrada Vermelha. Norte, paredão acima: Chapada dos Paredões e Arraial Brasa.": {
   "en": "CHAPADA RUBRA\nWest: Estrada Vermelha. North, up the cliff: Chapada dos Paredões and Arraial Brasa.",
-  "ctx": "src/data/zonas/B3.ts:32 · placa()"
+  "ctx": "src/data/zonas/B3.ts:33 · placa()"
  },
  "LAJE DO GARIMPEIRO\nQuem subir a laje com trepadeira acha o que o garimpeiro esqueceu.": {
   "en": "PROSPECTOR'S LEDGE\nWhoever climbs the ledge by the creepers finds what the prospector forgot.",
-  "ctx": "src/data/zonas/B3.ts:33 · placa()"
+  "ctx": "src/data/zonas/B3.ts:34 · placa()"
  },
  "A porta do ginásio está trancada com um cadeado de minério. Um bilhete preso nela diz:\n\"Fui à Mina Velha botar o Cartel para correr. Volto quando a mina for do povo de novo. — Topázio\"": {
   "en": "The gym door is locked with an ore padlock. A note stuck to it says:\n\"Went to the Mina Velha to run the Cartel off. Back when the mine belongs to the people again. — Topázio\"",
-  "ctx": "src/data/zonas/B3.ts:50 · campo recusa"
+  "ctx": "src/data/zonas/B3.ts:51 · campo recusa"
  },
  "Aprendiz Quartzinho": {
   "en": "Apprentice Quartzinho",
-  "ctx": "src/data/zonas/B3.ts:58 · gente() | src/data/zonas/B3.ts:59 · gente()"
+  "ctx": "src/data/zonas/B3.ts:59 · gente() | src/data/zonas/B3.ts:60 · gente()"
  },
  "O mestre Topázio desceu na Mina Velha faz três dias. Disse que ia \"conversar\" com o Cartel.": {
   "en": "Master Topázio went down into the Mina Velha three days ago. He said he was going to \"have a chat\" with the Cartel.",
-  "ctx": "src/data/zonas/B3.ts:58 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:59 · campo fala"
  },
  "A boca da mina fica a leste, depois da fogueira. Se você for lá, leve Lampião… não, a mina tem luz. Leve coragem.": {
   "en": "The mine entrance is to the east, past the bonfire. If you go, bring a Lantern… no, the mine has lights. Bring courage.",
-  "ctx": "src/data/zonas/B3.ts:58 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:59 · campo fala"
  },
  "O mestre voltou e abriu o ginásio! Ele disse que você salvou a mina. E ele. Mas principalmente a mina.": {
   "en": "The master came back and opened the gym! He said you saved the mine. And him. But mostly the mine.",
-  "ctx": "src/data/zonas/B3.ts:59 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:60 · campo fala"
  },
  "Lá dentro os trilhos dos vagonetes mudam com as chaves de desvio. Pense antes de embarcar.": {
   "en": "Inside, the mine cart tracks change with the switch levers. Think before you hop in.",
-  "ctx": "src/data/zonas/B3.ts:59 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:60 · campo fala"
  },
  "Ágata": {
   "en": "Ágata",
-  "ctx": "src/data/zonas/B3.ts:62 · gente()"
+  "ctx": "src/data/zonas/B3.ts:63 · gente()"
  },
  "Meu pai achou uma pedra que muda de cor com o sol. Ele chama de \"pedra de humor\".": {
   "en": "My dad found a stone that changes color in the sun. He calls it a \"mood stone\".",
-  "ctx": "src/data/zonas/B3.ts:62 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:63 · campo fala"
  },
  "Hoje está cinza. Ele também.": {
   "en": "Today it's gray. So is he.",
-  "ctx": "src/data/zonas/B3.ts:62 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:63 · campo fala"
  },
  "Seu Feldspato": {
   "en": "Seu Feldspato",
-  "ctx": "src/data/zonas/B3.ts:63 · gente()"
+  "ctx": "src/data/zonas/B3.ts:64 · gente()"
  },
  "Aquele poço cercado é lava de verdade. A chapada fica em cima de um vulcão adormecido.": {
   "en": "That fenced pit is real lava. The chapada sits on top of a sleeping volcano.",
-  "ctx": "src/data/zonas/B3.ts:63 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:64 · campo fala"
  },
  "Mais ao norte, depois dos paredões, tem a Caverna Vulcânica. Os antigos dizem que ali dorme uma serpente de fogo. Eu digo que ali dorme o meu medo.": {
   "en": "Further north, past the cliffs, is the Caverna Vulcânica. The ancients say a fire serpent sleeps there. I say my fear sleeps there.",
-  "ctx": "src/data/zonas/B3.ts:63 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:64 · campo fala"
  },
  "Escoteira Turmalina": {
   "en": "Scout Turmalina",
-  "ctx": "src/data/zonas/B3.ts:64 · gente()"
+  "ctx": "src/data/zonas/B3.ts:65 · gente()"
  },
  "Paredão com trepadeira: quem tem o Amuleto de Escalar e uma criatura Ginga, Comum ou Inseto sobe na hora.": {
   "en": "A cliff with creepers: anyone with the Climb Charm and a Brawl, Normal or Bug creature climbs right up.",
-  "ctx": "src/data/zonas/B3.ts:64 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:65 · campo fala"
  },
  "É o Topázio que entrega o Amuleto. Por isso todo mundo aqui está torcendo para alguém salvar a mina.": {
   "en": "Topázio is the one who hands out the Charm. That's why everyone here is rooting for someone to save the mine.",
-  "ctx": "src/data/zonas/B3.ts:64 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:65 · campo fala"
  },
  "Tropeiro Calcita": {
   "en": "Drover Calcita",
-  "ctx": "src/data/zonas/B3.ts:65 · gente()"
+  "ctx": "src/data/zonas/B3.ts:66 · gente()"
  },
  "Desci a Estrada Vermelha com tropa de mula. Na metade, um Escorpião-Rei sentou no meu chapéu.": {
   "en": "I came down the Estrada Vermelha with a mule train. Halfway, an Escorpião-Rei sat on my hat.",
-  "ctx": "src/data/zonas/B3.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:66 · campo fala"
  },
  "Deixei o chapéu com ele. Tem coisa que não se discute.": {
   "en": "I left the hat with it. Some things you don't argue about.",
-  "ctx": "src/data/zonas/B3.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:66 · campo fala"
  },
  "Mineira Jaspe": {
   "en": "Miner Jaspe",
-  "ctx": "src/data/zonas/B3.ts:66 · gente()"
+  "ctx": "src/data/zonas/B3.ts:67 · gente()"
  },
  "Trabalhei vinte anos naquela mina. Agora o Cartel usa os túneis para esconder bicho roubado.": {
   "en": "I worked twenty years in that mine. Now the Cartel uses the tunnels to hide stolen critters.",
-  "ctx": "src/data/zonas/B3.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:67 · campo fala"
  },
  "Ouvi barulho de gaiola e de Tatucanastra raspando. Tatucanastra não gosta de gaiola. Ninguém gosta.": {
   "en": "I heard cages rattling and a Tatucanastra scratching. Tatucanastras don't like cages. Nobody does.",
-  "ctx": "src/data/zonas/B3.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B3.ts:67 · campo fala"
  },
  "Sobrado da Quadrilha": {
   "en": "Square Dance Townhouse",
@@ -7581,99 +7581,99 @@
  },
  "GINÁSIO DE ARRAIAL BRASA\nLíder: Ferreira Labareda.\n\"Ferro só aprende no fogo. Gente também.\"": {
   "en": "ARRAIAL BRASA GYM\nLeader: Smith Labareda.\n\"Iron only learns in the fire. So do people.\"",
-  "ctx": "src/data/zonas/B4.ts:32 · placa()"
+  "ctx": "src/data/zonas/B4.ts:33 · placa()"
  },
  "ARRAIAL BRASA\nSul: Chapada dos Paredões. Leste: Trilha da Roda, para Cidade Ginga.\nTerreiro da fogueira: festa de São João todo sábado.": {
   "en": "ARRAIAL BRASA\nSouth: Chapada dos Paredões. East: Trilha da Roda, to Cidade Ginga.\nBonfire yard: São João party every Saturday.",
-  "ctx": "src/data/zonas/B4.ts:33 · placa()"
+  "ctx": "src/data/zonas/B4.ts:34 · placa()"
  },
  "TRILHA DA RODA → CIDADE GINGA\nPorteira dos capoeiristas: só passa quem tem a Insígnia da Chama.": {
   "en": "TRILHA DA RODA → CIDADE GINGA\nCapoeiristas' gate: only those with the Flame Badge get through.",
-  "ctx": "src/data/zonas/B4.ts:34 · placa()"
+  "ctx": "src/data/zonas/B4.ts:35 · placa()"
  },
  "Lagoa da Cascata Velha. A prateleira lá em cima tem dono: quem subir a água.": {
   "en": "Old Waterfall Lagoon. The ledge up top belongs to whoever climbs the water.",
-  "ctx": "src/data/zonas/B4.ts:35 · placa()"
+  "ctx": "src/data/zonas/B4.ts:36 · placa()"
  },
  "Um capoeirista abre os braços na porteira da Trilha da Roda:\n— Ê, camarada! A roda da trilha é para quem já passou pelo fogo da Labareda.\f— Volte com a Insígnia da Chama que o berimbau toca para você passar.": {
   "en": "A capoeirista spreads his arms at the Trilha da Roda gate:\n\"Hey, comrade! The trail's roda is for those who've been through Labareda's fire.\"\f\"Come back with the Flame Badge and the berimbau will play you through.\"",
-  "ctx": "src/data/zonas/B4.ts:58 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:59 · campo fala"
  },
  "Festeira Dona Quentão": {
   "en": "Party Host Dona Quentão",
-  "ctx": "src/data/zonas/B4.ts:63 · gente()"
+  "ctx": "src/data/zonas/B4.ts:64 · gente()"
  },
  "Sanfoneiro Zé Fole": {
   "en": "Accordionist Zé Fole",
-  "ctx": "src/data/zonas/B4.ts:64 · gente()"
+  "ctx": "src/data/zonas/B4.ts:65 · gente()"
  },
  "Toda noite de sábado tem quadrilha no terreiro. A fogueira acende sozinha quando a sanfona puxa o baião.": {
   "en": "Every Saturday night there's a square dance in the yard. The bonfire lights itself when the accordion strikes up the baião.",
-  "ctx": "src/data/zonas/B4.ts:64 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:65 · campo fala"
  },
  "Sozinha não: é a Ferreira Labareda que acende com o Calangão dela. Mas a gente finge que é milagre.": {
   "en": "Not by itself: Smith Labareda lights it with her Calangão. But we pretend it's a miracle.",
-  "ctx": "src/data/zonas/B4.ts:64 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:65 · campo fala"
  },
  "Carvoeiro Tição": {
   "en": "Charcoal Maker Tição",
-  "ctx": "src/data/zonas/B4.ts:65 · gente()"
+  "ctx": "src/data/zonas/B4.ts:66 · gente()"
  },
  "Carvão daqui vai para as forjas e as forjas fazem ferradura, faca e sino.": {
   "en": "Charcoal from here goes to the forges, and the forges make horseshoes, knives and bells.",
-  "ctx": "src/data/zonas/B4.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:66 · campo fala"
  },
  "O Cartel queria comprar todo o ferro da vila para fazer gaiola. A Labareda pôs eles para correr com um martelo em cada mão.": {
   "en": "The Cartel wanted to buy all the town's iron to make cages. Labareda ran them off with a hammer in each hand.",
-  "ctx": "src/data/zonas/B4.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:66 · campo fala"
  },
  "Contramestre Arame-Liso": {
   "en": "Contramestre Arame-Liso",
-  "ctx": "src/data/zonas/B4.ts:66 · gente()"
+  "ctx": "src/data/zonas/B4.ts:67 · gente()"
  },
  "Insígnia da Chama no peito! Pode passar, camarada. A Trilha da Roda leva a Cidade Ginga.": {
   "en": "Flame Badge on your chest! Go on through, comrade. The Trilha da Roda leads to Cidade Ginga.",
-  "ctx": "src/data/zonas/B4.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
  },
  "Lá o Mestre Gingado espera. Treine a ginga: no ginásio dele, o berimbau manda.": {
   "en": "Master Gingado waits there. Practice your ginga: in his gym, the berimbau is the boss.",
-  "ctx": "src/data/zonas/B4.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
  },
  "Aprendiz Fagulha": {
   "en": "Apprentice Fagulha",
-  "ctx": "src/data/zonas/B4.ts:67 · gente()"
+  "ctx": "src/data/zonas/B4.ts:68 · gente()"
  },
  "A Ferreira Labareda acende as fogueiras do ginásio numa ordem de música. Errou a nota, apaga tudo.": {
   "en": "Smith Labareda lights the gym's bonfires in the order of a song. Miss a note and everything goes out.",
-  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
  },
  "Bicho de Brasa sofre com Rio, Terra e Pedra. Mas a Labareda tem Calangão de Pedra no meio para enganar.": {
   "en": "Ember critters suffer against River, Earth and Stone. But Labareda keeps a Stone Calangão in the middle to trick you.",
-  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
  },
  "Bandeirinha": {
   "en": "Bandeirinha",
-  "ctx": "src/data/zonas/B4.ts:68 · gente()"
+  "ctx": "src/data/zonas/B4.ts:69 · gente()"
  },
  "Eu recorto bandeirinha de papel para a festa. Já fiz quinhentas!": {
   "en": "I cut out paper bunting for the party. I've made five hundred!",
-  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
  },
  "O vento levou trezentas. Sobrou duzentas e um resfriado.": {
   "en": "The wind took three hundred. I've got two hundred left and a cold.",
-  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
  },
  "Seu Basalto": {
   "en": "Seu Basalto",
-  "ctx": "src/data/zonas/B4.ts:69 · gente()"
+  "ctx": "src/data/zonas/B4.ts:70 · gente()"
  },
  "A Caverna Vulcânica fica no terceiro degrau da Chapada dos Paredões, descendo daqui.": {
   "en": "The Caverna Vulcânica is on the third step of the Chapada dos Paredões, going down from here.",
-  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:70 · campo fala"
  },
  "O Boitatá de lá só aparece para quem tem a Insígnia do Cristal. E só fica com quem tem paciência e Cuia de Ouro.": {
   "en": "The Boitatá in there only shows up for those with the Crystal Badge. And it only stays with those with patience and a Gold Gourd.",
-  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:70 · campo fala"
  },
  "Sobrado dos Sapateado": {
   "en": "Sapateado Family Townhouse",
@@ -7965,211 +7965,211 @@
  },
  "CIDADE GINGA\n\"Quem não ginga, tropeça.\"\nOeste: Trilha da Roda, para Arraial Brasa.": {
   "en": "CIDADE GINGA\n\"Whoever doesn't sway, stumbles.\"\nWest: Trilha da Roda, to Arraial Brasa.",
-  "ctx": "src/data/zonas/B5.ts:56 · placa()"
+  "ctx": "src/data/zonas/B5.ts:57 · placa()"
  },
  "GINÁSIO DE CIDADE GINGA\nLíder: Mestre Gingado, o pé que canta.\nInsígnia Berimbau.": {
   "en": "CIDADE GINGA GYM\nLeader: Master Gingado, the singing foot.\nBerimbau Badge.",
-  "ctx": "src/data/zonas/B5.ts:57 · placa()"
+  "ctx": "src/data/zonas/B5.ts:58 · placa()"
  },
  "LAGOA DO BERIMBAU\nO poço fundo no meio é a boca do Túnel Alagado, que sai no Brejo Roxo.\nProibido mergulhar sem Amuleto. (O salva-vidas é uma capivara e ela está de folga.)": {
   "en": "BERIMBAU LAGOON\nThe deep pool in the middle is the mouth of the Túnel Alagado, which comes out in Brejo Roxo.\nNo diving without a Charm. (The lifeguard is a capybara and she's off today.)",
-  "ctx": "src/data/zonas/B5.ts:58 · placa()"
+  "ctx": "src/data/zonas/B5.ts:59 · placa()"
  },
  "FEIRA DA CIDADE GINGA\nFrutos, cuias de artesão e pergaminhos.\nÀs quintas: banca da Artesã Cabacinha com cuias de encomenda.": {
   "en": "CIDADE GINGA FAIR\nFruit, artisan gourds and scrolls.\nThursdays: Artisan Cabacinha's stall with custom gourds.",
-  "ctx": "src/data/zonas/B5.ts:59 · placa()"
+  "ctx": "src/data/zonas/B5.ts:60 · placa()"
  },
  "MIRANTE DA CASCATA\n\"Daqui de cima a cidade inteira parece uma roda.\" — gravado na pedra por um aluno do Mestre Cabaça": {
   "en": "WATERFALL LOOKOUT\n\"From up here the whole town looks like a roda.\" — carved in the stone by one of Master Cabaça's students",
-  "ctx": "src/data/zonas/B5.ts:60 · placa()"
+  "ctx": "src/data/zonas/B5.ts:61 · placa()"
  },
  "Estátua de bronze de um capoeirista no meio de um aú. Na base: \"Mestre Gingado, campeão da Roda Grande\".": {
   "en": "A bronze statue of a capoeirista mid-cartwheel. On the base: \"Master Gingado, Big Roda champion\".",
-  "ctx": "src/data/zonas/B5.ts:68 · campo texto"
+  "ctx": "src/data/zonas/B5.ts:69 · campo texto"
  },
  "Tocador Caxixi": {
   "en": "Musician Caxixi",
-  "ctx": "src/data/zonas/B5.ts:91 · gente()"
+  "ctx": "src/data/zonas/B5.ts:92 · gente()"
  },
  "♪ Tim, tim, tim, dom, dom… ♪": {
   "en": "♪ Ting, ting, ting, dong, dong… ♪",
-  "ctx": "src/data/zonas/B5.ts:91 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:92 · campo fala"
  },
  "Na roda só entra quem bate palma no tempo. Você bate palma igual a quem espanta mosquito, mas tudo bem.": {
   "en": "Only those who clap on the beat get into the roda. You clap like you're swatting mosquitoes, but that's okay.",
-  "ctx": "src/data/zonas/B5.ts:91 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:92 · campo fala"
  },
  "Capoeirista Besouro": {
   "en": "Capoeirista Besouro",
-  "ctx": "src/data/zonas/B5.ts:92 · gente()"
+  "ctx": "src/data/zonas/B5.ts:93 · gente()"
  },
  "Aqui a gente treina com as criaturas, não contra elas.": {
   "en": "Here we train with the creatures, not against them.",
-  "ctx": "src/data/zonas/B5.ts:92 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:93 · campo fala"
  },
  "Criatura do tipo Ginga derruba Comum, Pedra, Ferro e Geada. Mas se aparecer um passarinho… a gente perde o rebolado.": {
   "en": "Brawl creatures knock down Normal, Stone, Iron and Frost. But if a little bird shows up… we lose our groove.",
-  "ctx": "src/data/zonas/B5.ts:92 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:93 · campo fala"
  },
  "Contramestra Maré": {
   "en": "Contramestra Maré",
-  "ctx": "src/data/zonas/B5.ts:93 · gente()"
+  "ctx": "src/data/zonas/B5.ts:94 · gente()"
  },
  "Seu Dedé": {
   "en": "Seu Dedé",
-  "ctx": "src/data/zonas/B5.ts:94 · gente()"
+  "ctx": "src/data/zonas/B5.ts:95 · gente()"
  },
  "O ginásio é uma academia: cada duelo acontece no toque do berimbau.": {
   "en": "The gym is an academy: every duel happens to the berimbau's rhythm.",
-  "ctx": "src/data/zonas/B5.ts:94 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:95 · campo fala"
  },
  "Tipo Vento, Mente e Encanto fazem o povo do Mestre perder o passo.": {
   "en": "Wind, Mind and Charm types make the Master's crew lose their footing.",
-  "ctx": "src/data/zonas/B5.ts:94 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:95 · campo fala"
  },
  "Eu? Eu só guardo os chinelos da turma.": {
   "en": "Me? I just watch everybody's flip-flops.",
-  "ctx": "src/data/zonas/B5.ts:94 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:95 · campo fala"
  },
  "Pescador Tainha": {
   "en": "Fisher Tainha",
-  "ctx": "src/data/zonas/B5.ts:95 · gente()"
+  "ctx": "src/data/zonas/B5.ts:96 · gente()"
  },
  "Tá vendo a água escura lá no meio? É fundo que não acaba mais.": {
   "en": "See the dark water in the middle? It goes down forever.",
-  "ctx": "src/data/zonas/B5.ts:95 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:96 · campo fala"
  },
  "O túnel por baixo sai lá no Brejo Roxo. Meu avô atravessava prendendo o fôlego. Meu avô mentia muito.": {
   "en": "The tunnel underneath comes out in Brejo Roxo. My grandpa used to cross it holding his breath. My grandpa told a lot of fibs.",
-  "ctx": "src/data/zonas/B5.ts:95 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:96 · campo fala"
  },
  "No meio do túnel tem uma gruta com ar e uma cascata que sobe. Sem o Amuleto da Cachoeira, a gruta é o fim da linha.": {
   "en": "In the middle of the tunnel there's a cave with air and a waterfall that goes up. Without the Waterfall Charm, the cave is the end of the line.",
-  "ctx": "src/data/zonas/B5.ts:95 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:96 · campo fala"
  },
  "Ritinha": {
   "en": "Ritinha",
-  "ctx": "src/data/zonas/B5.ts:96 · gente()"
+  "ctx": "src/data/zonas/B5.ts:97 · gente()"
  },
  "Eu sei dar estrela, ponte e bananeira!": {
   "en": "I can do cartwheels, backbends and handstands!",
-  "ctx": "src/data/zonas/B5.ts:96 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:97 · campo fala"
  },
  "A minha Quatizão só sabe dar trabalho.": {
   "en": "My Quatizão only knows how to do trouble.",
-  "ctx": "src/data/zonas/B5.ts:96 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:97 · campo fala"
  },
  "Dona Marocas": {
   "en": "Dona Marocas",
-  "ctx": "src/data/zonas/B5.ts:97 · gente() | src/data/zonas/B5.ts:98 · gente()"
+  "ctx": "src/data/zonas/B5.ts:98 · gente() | src/data/zonas/B5.ts:99 · gente()"
  },
  "Menino, passou por aqui um povo de macacão cor de ferrugem comprando sacos e mais sacos de cal.": {
   "en": "Dear, some folks in rust-colored overalls came by buying sacks and sacks of lime.",
-  "ctx": "src/data/zonas/B5.ts:97 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:98 · campo fala"
  },
  "Disseram que iam \"limpar\" o Brejo Roxo. Desde quando brejo se limpa?": {
   "en": "They said they were going to \"clean up\" Brejo Roxo. Since when do you clean a swamp?",
-  "ctx": "src/data/zonas/B5.ts:97 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:98 · campo fala"
  },
  "Eu não sou de falar da vida alheia. Mas que é esquisito, é.": {
   "en": "I'm not one to gossip. But it sure is fishy.",
-  "ctx": "src/data/zonas/B5.ts:97 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:98 · campo fala"
  },
  "Soube? Derrubaram o esconderijo do Cartel no Brejo Roxo! Uma tal de Queixada saiu correndo de lá e brotou mato por onde passou.": {
   "en": "Heard? They brought down the Cartel hideout in Brejo Roxo! Some Queixada ran out of there and brush sprouted wherever it went.",
-  "ctx": "src/data/zonas/B5.ts:98 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:99 · campo fala"
  },
  "Eu não sou de espalhar notícia. Mas já contei para a cidade inteira.": {
   "en": "I'm not one to spread news. But I've already told the whole town.",
-  "ctx": "src/data/zonas/B5.ts:98 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:99 · campo fala"
  },
  "Seu Quiabo": {
   "en": "Seu Quiabo",
-  "ctx": "src/data/zonas/B5.ts:99 · gente()"
+  "ctx": "src/data/zonas/B5.ts:100 · gente()"
  },
  "Olha a garrafada! Levanta até defunto de criatura!": {
   "en": "Herbal tonic here! It'll raise a creature from the dead!",
-  "ctx": "src/data/zonas/B5.ts:99 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:100 · campo fala"
  },
  "Levanta nada. Mas cura que é uma beleza.": {
   "en": "It won't. But it heals like a charm.",
-  "ctx": "src/data/zonas/B5.ts:99 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:100 · campo fala"
  },
  "Dona Cocada": {
   "en": "Dona Cocada",
-  "ctx": "src/data/zonas/B5.ts:100 · gente()"
+  "ctx": "src/data/zonas/B5.ts:101 · gente()"
  },
  "Biscoito de polvilho, rapadura e fumaça de andiroba!": {
   "en": "Tapioca biscuits, rapadura and andiroba smoke!",
-  "ctx": "src/data/zonas/B5.ts:100 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:101 · campo fala"
  },
  "A rapadura é dura. O preço também.": {
   "en": "The rapadura is hard. So is the price.",
-  "ctx": "src/data/zonas/B5.ts:100 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:101 · campo fala"
  },
  "Turista Evaristo": {
   "en": "Tourist Evaristo",
-  "ctx": "src/data/zonas/B5.ts:101 · gente()"
+  "ctx": "src/data/zonas/B5.ts:102 · gente()"
  },
  "Vim de Porto Sereia só para a feira.": {
   "en": "I came from Porto Sereia just for the fair.",
-  "ctx": "src/data/zonas/B5.ts:101 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:102 · campo fala"
  },
  "Já comprei um berimbau, dois caxixis e uma dor nas costas tentando dar um aú.": {
   "en": "I've already bought a berimbau, two caxixis and a backache from trying a cartwheel.",
-  "ctx": "src/data/zonas/B5.ts:101 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:102 · campo fala"
  },
  "Mergulhador Baiacu": {
   "en": "Diver Baiacu",
-  "ctx": "src/data/zonas/B5.ts:102 · gente()"
+  "ctx": "src/data/zonas/B5.ts:103 · gente()"
  },
  "Eu treino apneia aqui. Meu recorde é dois minutos.": {
   "en": "I practice breath-holding here. My record is two minutes.",
-  "ctx": "src/data/zonas/B5.ts:102 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:103 · campo fala"
  },
  "A minha Poraquê aguenta vinte. E ainda acende a luz lá embaixo.": {
   "en": "My Poraquê can last twenty. And it lights things up down there.",
-  "ctx": "src/data/zonas/B5.ts:102 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:103 · campo fala"
  },
  "No Túnel Alagado, suba nas clareiras de luz: é por elas que se volta à tona.": {
   "en": "In the Túnel Alagado, surface at the patches of light: that's how you get back up.",
-  "ctx": "src/data/zonas/B5.ts:102 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:103 · campo fala"
  },
  "Homem de Macacão": {
   "en": "Man in Overalls",
-  "ctx": "src/data/zonas/B5.ts:103 · gente()"
+  "ctx": "src/data/zonas/B5.ts:104 · gente()"
  },
  "Tá olhando o quê? Estou só… contando mangas.": {
   "en": "What are you looking at? I'm just… counting mangoes.",
-  "ctx": "src/data/zonas/B5.ts:103 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:104 · campo fala"
  },
  "Circulando, circulando. Este quintal é particular. Do Cartel. Quer dizer, de ninguém.": {
   "en": "Move along, move along. This yard is private. The Cartel's. I mean, nobody's.",
-  "ctx": "src/data/zonas/B5.ts:103 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:104 · campo fala"
  },
  "Contramestre Zumbi": {
   "en": "Contramestre Zumbi",
-  "ctx": "src/data/zonas/B5.ts:104 · gente()"
+  "ctx": "src/data/zonas/B5.ts:105 · gente()"
  },
  "A casa de azulejo é a Academia do Mestre Cabaça, o mais velho da cidade.": {
   "en": "The tiled house is Master Cabaça's Academy, the oldest master in town.",
-  "ctx": "src/data/zonas/B5.ts:104 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:105 · campo fala"
  },
  "Ele anda procurando três alunos fujões. Se quiser ajudar, entre.": {
   "en": "He's been looking for three runaway students. If you want to help, go in.",
-  "ctx": "src/data/zonas/B5.ts:104 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:105 · campo fala"
  },
  "Moça do Posto": {
   "en": "Post Attendant",
-  "ctx": "src/data/zonas/B5.ts:105 · gente()"
+  "ctx": "src/data/zonas/B5.ts:106 · gente()"
  },
  "O Posto Guardião cura de graça e guarda as suas cuias no Viveiro.": {
   "en": "The Guardian Post heals for free and keeps your gourds in the Gourd Keep.",
-  "ctx": "src/data/zonas/B5.ts:105 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:106 · campo fala"
  },
  "Dica da casa: o Mestre Gingado luta com criaturas de Ginga. Vento, Mente e Encanto acertam em cheio.": {
   "en": "House tip: Master Gingado fights with Brawl creatures. Wind, Mind and Charm hit them hard.",
-  "ctx": "src/data/zonas/B5.ts:105 · campo fala"
+  "ctx": "src/data/zonas/B5.ts:106 · campo fala"
  },
  "Casa do Zelador Urtigão": {
   "en": "Caretaker Urtigão's House",
@@ -8409,155 +8409,155 @@
  },
  "PASSO DA SERRA\nNorte: Subida da Serra e Serra da Geada.\nSó sobe quem tem a Insígnia Espinho. E agasalho.": {
   "en": "SERRA PASS\nNorth: Subida da Serra and Serra da Geada.\nOnly those with the Thorn Badge go up. And a coat.",
-  "ctx": "src/data/zonas/B6.ts:50 · placa()"
+  "ctx": "src/data/zonas/B6.ts:51 · placa()"
  },
  "GINÁSIO DE BREJO ROXO\nLíder: Doutor Peçonha, o homem que abraça cobra.\nInsígnia Espinho.": {
   "en": "BREJO ROXO GYM\nLeader: Doctor Peçonha, the man who hugs snakes.\nThorn Badge.",
-  "ctx": "src/data/zonas/B6.ts:51 · placa()"
+  "ctx": "src/data/zonas/B6.ts:52 · placa()"
  },
  "VALE DO VENENO →\nNão beba a água. Não lamba os sapos. Não diga que não avisamos.": {
   "en": "VALE DO VENENO →\nDon't drink the water. Don't lick the frogs. Don't say we didn't warn you.",
-  "ctx": "src/data/zonas/B6.ts:52 · placa()"
+  "ctx": "src/data/zonas/B6.ts:53 · placa()"
  },
  "CHARCO DO TÚNEL\nFundo de lama, saída para Cidade Ginga por baixo d'água.": {
   "en": "TUNNEL MARSH\nMuddy bottom, exit to Cidade Ginga underwater.",
-  "ctx": "src/data/zonas/B6.ts:53 · placa()"
+  "ctx": "src/data/zonas/B6.ts:54 · placa()"
  },
  "CURTUME ABANDONADO\nFechado desde a última cheia.\n(Alguém rabiscou embaixo: \"então por que sai fumaça roxa da chaminé?\")": {
   "en": "ABANDONED TANNERY\nClosed since the last flood.\n(Someone scribbled underneath: \"then why is purple smoke coming out of the chimney?\")",
-  "ctx": "src/data/zonas/B6.ts:54 · placa()"
+  "ctx": "src/data/zonas/B6.ts:55 · placa()"
  },
  "BREJO ROXO\n\"Aqui até o sapo tem nome e sobrenome.\"": {
   "en": "BREJO ROXO\n\"Here even the frogs have a first and last name.\"",
-  "ctx": "src/data/zonas/B6.ts:55 · placa()"
+  "ctx": "src/data/zonas/B6.ts:56 · placa()"
  },
  "Um totem de madeira com uma cobra entalhada mordendo o próprio rabo. Na base: \"o veneno e a cura moram no mesmo dente\".": {
   "en": "A wooden totem with a carved snake biting its own tail. On the base: \"poison and cure live in the same fang\".",
-  "ctx": "src/data/zonas/B6.ts:66 · campo texto"
+  "ctx": "src/data/zonas/B6.ts:67 · campo texto"
  },
  "Guarda-serra Pinheiro: \"Daqui para cima é paredão, pedregulho e frio de rachar.\nSem a Insígnia Espinho do Doutor Peçonha eu não deixo subir. Ordem dos Guardiões.\"": {
   "en": "Mountain Ranger Pinheiro: \"From here up it's cliffs, boulders and bone-cracking cold.\nWithout Doctor Peçonha's Thorn Badge I'm not letting you up. Guardians' orders.\"",
-  "ctx": "src/data/zonas/B6.ts:83 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:84 · campo fala"
  },
  "Zelador Urtigão: \"O ginásio está fechado. O Doutor Peçonha saiu para investigar a fumaça roxa do curtume e não voltou.\nFaz três dias. As cobras estão com saudade. Eu também, mas não conta para ele.\"": {
   "en": "Caretaker Urtigão: \"The gym is closed. Doctor Peçonha went to look into the tannery's purple smoke and never came back.\nIt's been three days. The snakes miss him. So do I, but don't tell him.\"",
-  "ctx": "src/data/zonas/B6.ts:84 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:85 · campo fala"
  },
  "Dona Rã": {
   "en": "Dona Rã",
-  "ctx": "src/data/zonas/B6.ts:89 · gente()"
+  "ctx": "src/data/zonas/B6.ts:90 · gente()"
  },
  "Botânica Jurema": {
   "en": "Botanist Jurema",
-  "ctx": "src/data/zonas/B6.ts:93 · gente() | src/data/zonas/B6.ts:94 · gente()"
+  "ctx": "src/data/zonas/B6.ts:94 · gente() | src/data/zonas/B6.ts:95 · gente()"
  },
  "As flores roxas do brejo estão murchando. Tem cal e produto químico escorrendo do curtume.": {
   "en": "The swamp's purple flowers are wilting. Lime and chemicals are leaking out of the tannery.",
-  "ctx": "src/data/zonas/B6.ts:93 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:94 · campo fala"
  },
  "Os sapos sumiram, as pererecas sumiram… e toda noite passa carroça com jaula coberta de lona.": {
   "en": "The frogs are gone, the tree frogs are gone… and every night a cart goes by with cages under a tarp.",
-  "ctx": "src/data/zonas/B6.ts:93 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:94 · campo fala"
  },
  "Se você tem criatura que corta cipó, dê uma olhada lá atrás da cerca. Eu fico aqui… vigiando as flores.": {
   "en": "If you have a creature that cuts vines, take a look behind the fence. I'll stay here… watching the flowers.",
-  "ctx": "src/data/zonas/B6.ts:93 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:94 · campo fala"
  },
  "Os sapos voltaram para o brejo na mesma noite em que você derrubou o laboratório. Cantaram até de manhã.": {
   "en": "The frogs came back to the swamp the same night you took down the lab. They sang till morning.",
-  "ctx": "src/data/zonas/B6.ts:94 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:95 · campo fala"
  },
  "Brejo saudável é brejo barulhento. Ninguém dormiu, e todo mundo acordou feliz.": {
   "en": "A healthy swamp is a noisy swamp. Nobody slept, and everybody woke up happy.",
-  "ctx": "src/data/zonas/B6.ts:94 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:95 · campo fala"
  },
  "Seu Muçum": {
   "en": "Seu Muçum",
-  "ctx": "src/data/zonas/B6.ts:95 · gente()"
+  "ctx": "src/data/zonas/B6.ts:96 · gente()"
  },
  "Você saiu de dentro do charco?! Achei que fosse assombração.": {
   "en": "You came out of the marsh?! I thought you were a ghost.",
-  "ctx": "src/data/zonas/B6.ts:95 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:96 · campo fala"
  },
  "O túnel vai dar em Cidade Ginga. Mande um abraço para o meu primo Tainha. Diga que ele me deve vinte patacas.": {
   "en": "The tunnel comes out in Cidade Ginga. Say hi to my cousin Tainha. Tell him he owes me twenty patacas.",
-  "ctx": "src/data/zonas/B6.ts:95 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:96 · campo fala"
  },
  "Vó Arruda": {
   "en": "Grandma Arruda",
-  "ctx": "src/data/zonas/B6.ts:96 · gente()"
+  "ctx": "src/data/zonas/B6.ts:97 · gente()"
  },
  "Menino, aqui todo mundo tem um chazinho para veneno.": {
   "en": "Dear, everyone here has a little tea for poison.",
-  "ctx": "src/data/zonas/B6.ts:96 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:97 · campo fala"
  },
  "Mel Puro tira peçonha de bicho. Para peçonha de gente, só mudando de cidade.": {
   "en": "Pure Honey draws the venom out of critters. For people's venom, you have to move to another town.",
-  "ctx": "src/data/zonas/B6.ts:96 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:97 · campo fala"
  },
  "Girino": {
   "en": "Girino",
-  "ctx": "src/data/zonas/B6.ts:97 · gente()"
+  "ctx": "src/data/zonas/B6.ts:98 · gente()"
  },
  "Eu sei pular todas as poças de lama sem sujar o pé!": {
   "en": "I can jump over every mud puddle without getting my feet dirty!",
-  "ctx": "src/data/zonas/B6.ts:97 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:98 · campo fala"
  },
  "…Menos esta. E aquela. E a outra.": {
   "en": "…Except this one. And that one. And the other one.",
-  "ctx": "src/data/zonas/B6.ts:97 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:98 · campo fala"
  },
  "Aprendiz Ofídio": {
   "en": "Apprentice Ofídio",
-  "ctx": "src/data/zonas/B6.ts:98 · gente()"
+  "ctx": "src/data/zonas/B6.ts:99 · gente()"
  },
  "O Doutor diz que veneno é só remédio na dose errada.": {
   "en": "The Doctor says poison is just medicine at the wrong dose.",
-  "ctx": "src/data/zonas/B6.ts:98 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:99 · campo fala"
  },
  "Tipo Terra e tipo Mente dão dor de cabeça nas cobras dele. Tipo Mata, coitado, vira salada.": {
   "en": "Earth and Mind types give his snakes a headache. Grass types, poor things, turn into salad.",
-  "ctx": "src/data/zonas/B6.ts:98 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:99 · campo fala"
  },
  "Moradora Aliviada": {
   "en": "Relieved Resident",
-  "ctx": "src/data/zonas/B6.ts:99 · gente()"
+  "ctx": "src/data/zonas/B6.ts:100 · gente()"
  },
  "A fumaça parou! O brejo voltou a cheirar a… brejo.": {
   "en": "The smoke stopped! The swamp smells like… swamp again.",
-  "ctx": "src/data/zonas/B6.ts:99 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:100 · campo fala"
  },
  "Dizem que uma queixada enorme saiu correndo do curtume, com folhas nascendo onde pisava.": {
   "en": "They say a huge peccary came running out of the tannery, with leaves sprouting wherever it stepped.",
-  "ctx": "src/data/zonas/B6.ts:99 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:100 · campo fala"
  },
  "Carroceiro Assustado": {
   "en": "Scared Carter",
-  "ctx": "src/data/zonas/B6.ts:100 · gente()"
+  "ctx": "src/data/zonas/B6.ts:101 · gente()"
  },
  "Me pagaram para levar caixas até o curtume. Uma delas roncou.": {
   "en": "They paid me to haul boxes to the tannery. One of them snored.",
-  "ctx": "src/data/zonas/B6.ts:100 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:101 · campo fala"
  },
  "Caixa não ronca, criatura. Larguei tudo e vim tomar um chá.": {
   "en": "Boxes don't snore, friend. I dropped everything and came for some tea.",
-  "ctx": "src/data/zonas/B6.ts:100 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:101 · campo fala"
  },
  "Guarda-serra Pinheiro": {
   "en": "Mountain Ranger Pinheiro",
-  "ctx": "src/data/zonas/B6.ts:101 · gente()"
+  "ctx": "src/data/zonas/B6.ts:102 · gente()"
  },
  "Insígnia Espinho! Pode subir. A Subida da Serra tem paredão de trepadeira e pedregulho no caminho.": {
   "en": "Thorn Badge! You can go up. The Subida da Serra has creeper cliffs and boulders in the way.",
-  "ctx": "src/data/zonas/B6.ts:101 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:102 · campo fala"
  },
  "Lá no alto, à esquerda, tem a trilha do Pico Pingorama. O guia de lá só leva ao Pico quem tem as dezesseis insígnias: é onde ficam os Guardiões.": {
   "en": "Up top, to the left, is the Pico Pingorama trail. The guide there only takes those with all sixteen badges to the Peak: that's where the Guardians are.",
-  "ctx": "src/data/zonas/B6.ts:101 · campo fala"
+  "ctx": "src/data/zonas/B6.ts:102 · campo fala"
  },
  "Carteiro Sapé": {
   "en": "Mail Carrier Sapé",
-  "ctx": "src/data/zonas/B6.ts:104 · gente()"
+  "ctx": "src/data/zonas/B6.ts:105 · gente()"
  },
  "Casa da Vó Querência": {
   "en": "Grandma Querência's House",
@@ -8781,123 +8781,123 @@
  },
  "SERRA DA GEADA\n\"Aqui o frio é de lei e o chimarrão é de graça.\"\nSul: Subida da Serra · Oeste: Campos de Altitude · Leste: Lagoa Gelada · Norte: Caminho das Névoas.": {
   "en": "SERRA DA GEADA\n\"Here the cold is the law and the chimarrão is free.\"\nSouth: Subida da Serra · West: Campos de Altitude · East: Lagoa Gelada · North: Caminho das Névoas.",
-  "ctx": "src/data/zonas/B7.ts:46 · placa()"
+  "ctx": "src/data/zonas/B7.ts:47 · placa()"
  },
  "GINÁSIO DA SERRA DA GEADA\nLíder: Gaúcha Pinhão.\nInsígnia Floco. Piso de gelo: quem escorrega, recomeça.": {
   "en": "SERRA DA GEADA GYM\nLeader: Gaúcha Pinhão.\nFlake Badge. Ice floor: whoever slips starts over.",
-  "ctx": "src/data/zonas/B7.ts:47 · placa()"
+  "ctx": "src/data/zonas/B7.ts:48 · placa()"
  },
  "CAMPOS DE ALTITUDE ←\nCapim dourado, gralhas e serelepes.": {
   "en": "CAMPOS DE ALTITUDE ←\nGolden grass, jays and squirrels.",
-  "ctx": "src/data/zonas/B7.ts:48 · placa()"
+  "ctx": "src/data/zonas/B7.ts:49 · placa()"
  },
  "LAGOA GELADA →\nCanoa, pinguim e frio no osso.": {
   "en": "LAGOA GELADA →\nCanoes, penguins and bone-deep cold.",
-  "ctx": "src/data/zonas/B7.ts:49 · placa()"
+  "ctx": "src/data/zonas/B7.ts:50 · placa()"
  },
  "SUBIDA DA SERRA ↓\nDescida para o Brejo Roxo. Use as saliências: é mais rápido do que subir.": {
   "en": "SUBIDA DA SERRA ↓\nDown to Brejo Roxo. Use the ledges: it's faster than climbing.",
-  "ctx": "src/data/zonas/B7.ts:50 · placa()"
+  "ctx": "src/data/zonas/B7.ts:51 · placa()"
  },
  "CAMINHO DAS NÉVOAS ↑\nPara o Planalto Lume. A névoa engole quem anda sem Lampião.\nA Guarda da Serra só deixa passar quem tem a Insígnia Floco.": {
   "en": "CAMINHO DAS NÉVOAS ↑\nTo Planalto Lume. The fog swallows whoever walks without a Lantern.\nThe Serra Guard only lets through those with the Flake Badge.",
-  "ctx": "src/data/zonas/B7.ts:51 · placa()"
+  "ctx": "src/data/zonas/B7.ts:52 · placa()"
  },
  "O fogo de chão do CTG. Uma chaleira de ferro chia em cima da brasa: água para o chimarrão, nunca fervendo.": {
   "en": "The CTG hearth fire. An iron kettle hisses over the embers: water for chimarrão, never boiling.",
-  "ctx": "src/data/zonas/B7.ts:59 · campo texto"
+  "ctx": "src/data/zonas/B7.ts:60 · campo texto"
  },
  "Estátua de um tropeiro de poncho, com uma Gralha-Azul no ombro. Na base: \"aos que plantaram a serra, um pinhão de cada vez\".": {
   "en": "Statue of a drover in a poncho, with a Gralha-Azul on his shoulder. On the base: \"to those who planted the hills, one pine nut at a time\".",
-  "ctx": "src/data/zonas/B7.ts:61 · campo texto"
+  "ctx": "src/data/zonas/B7.ts:62 · campo texto"
  },
  "Guarda da Serra Minuano: \"Daqui para o norte é o Caminho das Névoas. A cerração é tanta que o sujeito perde a própria sombra.\"\f\"Só passa quem a Gaúcha Pinhão aprovou: volte com a Insígnia Floco.\"": {
   "en": "Serra Guard Minuano: \"North of here is the Caminho das Névoas. The fog's so thick a fella loses his own shadow.\"\f\"Only those Gaúcha Pinhão approved get through: come back with the Flake Badge.\"",
-  "ctx": "src/data/zonas/B7.ts:77 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:78 · campo fala"
  },
  "Guarda da Serra Minuano": {
   "en": "Serra Guard Minuano",
-  "ctx": "src/data/zonas/B7.ts:83 · gente()"
+  "ctx": "src/data/zonas/B7.ts:84 · gente()"
  },
  "Insígnia Floco! Pode seguir para o Caminho das Névoas, tchê.": {
   "en": "Flake Badge! You can go on to the Caminho das Névoas, tchê.",
-  "ctx": "src/data/zonas/B7.ts:83 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:84 · campo fala"
  },
  "Leve o Lampião aceso: a névoa de lá não tem fim nem começo.": {
   "en": "Keep your Lantern lit: the fog out there has no end and no beginning.",
-  "ctx": "src/data/zonas/B7.ts:83 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:84 · campo fala"
  },
  "Patrão Ernesto": {
   "en": "Boss Ernesto",
-  "ctx": "src/data/zonas/B7.ts:84 · gente()"
+  "ctx": "src/data/zonas/B7.ts:85 · gente()"
  },
  "Guria Neve": {
   "en": "Girl Neve",
-  "ctx": "src/data/zonas/B7.ts:85 · gente()"
+  "ctx": "src/data/zonas/B7.ts:86 · gente()"
  },
  "Na pista de gelo a gente não anda: escorrega até bater em alguma coisa!": {
   "en": "On the ice rink you don't walk: you slide until you hit something!",
-  "ctx": "src/data/zonas/B7.ts:85 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:86 · campo fala"
  },
  "Tem um pacotinho perdido na ilhota do meio. Eu nunca consigo parar lá. Você consegue?": {
   "en": "There's a little package lost on the middle islet. I can never stop there. Can you?",
-  "ctx": "src/data/zonas/B7.ts:85 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:86 · campo fala"
  },
  "Tropeiro Bento": {
   "en": "Drover Bento",
-  "ctx": "src/data/zonas/B7.ts:86 · gente()"
+  "ctx": "src/data/zonas/B7.ts:87 · gente()"
  },
  "Na mangueira do CTG a gente guarda as mulas. E a Seriemão do patrão, que se acha mula.": {
   "en": "In the CTG corral we keep the mules. And the boss's Seriemão, who thinks it's a mule.",
-  "ctx": "src/data/zonas/B7.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:87 · campo fala"
  },
  "Dizem que a Gaúcha Pinhão escorrega no gelo de propósito, só para mostrar que não cai.": {
   "en": "They say Gaúcha Pinhão slips on the ice on purpose, just to show she doesn't fall.",
-  "ctx": "src/data/zonas/B7.ts:86 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:87 · campo fala"
  },
  "Gaiteiro Chiru": {
   "en": "Accordionist Chiru",
-  "ctx": "src/data/zonas/B7.ts:87 · gente()"
+  "ctx": "src/data/zonas/B7.ts:88 · gente()"
  },
  "♪ Vem cá, minha prenda, que a gaita chorou… ♪": {
   "en": "♪ Come here, my prenda, the accordion cried… ♪",
-  "ctx": "src/data/zonas/B7.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:88 · campo fala"
  },
  "Tipo Geada sofre com Brasa, Pedra, Ferro e Ginga. A Gaúcha sabe disso e põe Ferro no meio para enganar.": {
   "en": "Frost types suffer against Ember, Stone, Iron and Brawl. The Gaúcha knows it and puts Iron in the middle to trick you.",
-  "ctx": "src/data/zonas/B7.ts:87 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:88 · campo fala"
  },
  "Prenda Dorinha": {
   "en": "Prenda Dorinha",
-  "ctx": "src/data/zonas/B7.ts:88 · gente()"
+  "ctx": "src/data/zonas/B7.ts:89 · gente()"
  },
  "Pescador Jundiá": {
   "en": "Fisher Jundiá",
-  "ctx": "src/data/zonas/B7.ts:89 · gente()"
+  "ctx": "src/data/zonas/B7.ts:90 · gente()"
  },
  "O riacho desce para a Lagoa Gelada. Lá tem pinguim, acredita? Pinguim na serra!": {
   "en": "The creek runs down to Lagoa Gelada. There are penguins there, believe it? Penguins in the hills!",
-  "ctx": "src/data/zonas/B7.ts:89 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:90 · campo fala"
  },
  "Vieram com o frio e ficaram. Igual a mim, que vim passar o fim de semana e estou aqui há trinta anos.": {
   "en": "They came with the cold and stayed. Like me: I came for a weekend and I've been here thirty years.",
-  "ctx": "src/data/zonas/B7.ts:89 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:90 · campo fala"
  },
  "Seu Tchê Barbosa": {
   "en": "Seu Tchê Barbosa",
-  "ctx": "src/data/zonas/B7.ts:90 · gente()"
+  "ctx": "src/data/zonas/B7.ts:91 · gente()"
  },
  "Viajante Querência": {
   "en": "Traveler Querência",
-  "ctx": "src/data/zonas/B7.ts:91 · gente()"
+  "ctx": "src/data/zonas/B7.ts:92 · gente()"
  },
  "Os Campos de Altitude, a oeste, são o lugar da Gralha-Azul e do Serelepe. Ao amanhecer, dizem, canta um pássaro que cala a mata.": {
   "en": "The Campos de Altitude, to the west, are home to the Gralha-Azul and the Serelepe. At dawn, they say, a bird sings that hushes the forest.",
-  "ctx": "src/data/zonas/B7.ts:91 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:92 · campo fala"
  },
  "Só canta para quem já registrou muita criatura no Diário. Tipo cento e cinquenta.": {
   "en": "It only sings for those who've recorded lots of creatures in the Journal. Like a hundred and fifty.",
-  "ctx": "src/data/zonas/B7.ts:91 · campo fala"
+  "ctx": "src/data/zonas/B7.ts:92 · campo fala"
  },
  "Sobrado da Família Alva": {
   "en": "Alva Family Townhouse",
@@ -9105,87 +9105,87 @@
  },
  "GINÁSIO DE PLANALTO LUME\nLíder: Astrônoma Jaci.\n\"O céu é um mapa. Quem sabe ler, nunca se perde.\"": {
   "en": "PLANALTO LUME GYM\nLeader: Astronomer Jaci.\n\"The sky is a map. Whoever can read it never gets lost.\"",
-  "ctx": "src/data/zonas/B8.ts:43 · placa()"
+  "ctx": "src/data/zonas/B8.ts:44 · placa()"
  },
  "PLANALTO LUME\nOeste: Caminho das Névoas. Nordeste: Floresta Ancestral (fechada).\nObservatório aberto toda noite.": {
   "en": "PLANALTO LUME\nWest: Caminho das Névoas. Northeast: Floresta Ancestral (closed).\nObservatory open every night.",
-  "ctx": "src/data/zonas/B8.ts:44 · placa()"
+  "ctx": "src/data/zonas/B8.ts:45 · placa()"
  },
  "ESTRADA DA FLORESTA ANCESTRAL\nPassagem guardada. Só entra quem já foi recebido pelo Conselho dos Guardiões.": {
   "en": "FLORESTA ANCESTRAL ROAD\nGuarded passage. Only those already received by the Guardians' Council may enter.",
-  "ctx": "src/data/zonas/B8.ts:45 · placa()"
+  "ctx": "src/data/zonas/B8.ts:46 · placa()"
  },
  "MIRANTE DO CÂNION\nLá embaixo corre o Rio Lume. À noite a água reflete tanta estrela que parece outro céu.": {
   "en": "CANYON LOOKOUT\nThe Rio Lume runs down below. At night the water reflects so many stars it looks like another sky.",
-  "ctx": "src/data/zonas/B8.ts:46 · placa()"
+  "ctx": "src/data/zonas/B8.ts:47 · placa()"
  },
  "Estátua de uma moça olhando pela luneta. A placa diz: \"Jaci, a primeira astrônoma do Lume. Ela contou as estrelas e as estrelas contaram com ela.\"": {
   "en": "Statue of a young woman looking through a telescope. The plaque says: \"Jaci, Lume's first astronomer. She counted the stars and the stars counted on her.\"",
-  "ctx": "src/data/zonas/B8.ts:57 · campo texto"
+  "ctx": "src/data/zonas/B8.ts:58 · campo texto"
  },
  "A Guardiã da Floresta cruza a lança de taquara na estrada:\n— A Floresta Ancestral é a casa mais velha do Sertão. Tem árvore que viu a serra nascer.\f— Ela só recebe quem já foi recebido pelo Conselho dos Guardiões, lá no Pico Pingorama. Vença o Conselho e eu mesma abro o caminho.": {
   "en": "The Forest Warden crosses her bamboo spear over the road:\n\"The Floresta Ancestral is the oldest home in the Sertão. There are trees that saw the hills being born.\"\f\"It only welcomes those already received by the Guardians' Council, up on Pico Pingorama. Beat the Council and I'll open the way myself.\"",
-  "ctx": "src/data/zonas/B8.ts:72 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:73 · campo fala"
  },
  "Luzinha": {
   "en": "Luzinha",
-  "ctx": "src/data/zonas/B8.ts:80 · gente()"
+  "ctx": "src/data/zonas/B8.ts:81 · gente()"
  },
  "De noite o céu daqui tem mais estrela que a areia do Pantanal. Eu contei até mil e dormi.": {
   "en": "At night the sky here has more stars than the Pantanal has sand. I counted to a thousand and fell asleep.",
-  "ctx": "src/data/zonas/B8.ts:80 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:81 · campo fala"
  },
  "A Astrônoma Jaci tem uma criatura que some e aparece em outro lugar do ginásio. Eu acho que é mágica. A Jaci diz que é Mente.": {
   "en": "Astronomer Jaci has a creature that vanishes and reappears somewhere else in the gym. I think it's magic. Jaci says it's Mind.",
-  "ctx": "src/data/zonas/B8.ts:80 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:81 · campo fala"
  },
  "Tropeiro Cerrito": {
   "en": "Drover Cerrito",
-  "ctx": "src/data/zonas/B8.ts:81 · gente()"
+  "ctx": "src/data/zonas/B8.ts:82 · gente()"
  },
  "Lá no Monte Tupã, do outro lado da serra, tem um guardião que não deixa ninguém subir. O Abaeté.": {
   "en": "On Monte Tupã, on the other side of the hills, there's a guardian who won't let anyone up. Abaeté.",
-  "ctx": "src/data/zonas/B8.ts:81 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:82 · campo fala"
  },
  "Ele só abre a trilha para quem traz quinze insígnias. Com a da Jaci, você chega lá. A Aldeia Tupã fica no topo, e o Ginásio da Lenda também.": {
   "en": "He only opens the trail for those with fifteen badges. With Jaci's, you'll get there. Aldeia Tupã is at the top, and so is the Legend Gym.",
-  "ctx": "src/data/zonas/B8.ts:81 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:82 · campo fala"
  },
  "Seu Luneta": {
   "en": "Seu Luneta",
-  "ctx": "src/data/zonas/B8.ts:82 · gente()"
+  "ctx": "src/data/zonas/B8.ts:83 · gente()"
  },
  "Bicho de Mente adora o Lume: Papagálio, Corujão-Orelha, Noitão. A Jaci joga com eles.": {
   "en": "Mind critters love Lume: Papagálio, Corujão-Orelha, Noitão. Jaci plays with them.",
-  "ctx": "src/data/zonas/B8.ts:82 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:83 · campo fala"
  },
  "Contra a Mente vale Assombro e Inseto. E paciência: a Jaci troca de criatura como quem troca de estrela.": {
   "en": "Against Mind, use Spook and Bug. And patience: Jaci switches creatures like switching stars.",
-  "ctx": "src/data/zonas/B8.ts:82 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:83 · campo fala"
  },
  "Guardiã da Floresta": {
   "en": "Forest Warden",
-  "ctx": "src/data/zonas/B8.ts:83 · gente()"
+  "ctx": "src/data/zonas/B8.ts:84 · gente()"
  },
  "O Conselho mandou avisar: o caminho está aberto. Pise de leve na Floresta Ancestral.": {
   "en": "The Council sent word: the way is open. Tread lightly in the Floresta Ancestral.",
-  "ctx": "src/data/zonas/B8.ts:83 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:84 · campo fala"
  },
  "Lá dentro tem ninho raro de criatura que a gente só via em livro: Tamanduá-Copa, Guaraflama, Botorosa… e coisa maior. Muito maior.": {
   "en": "Inside there are rare nests of creatures we'd only seen in books: Tamanduá-Copa, Guaraflama, Botorosa… and something bigger. Much bigger.",
-  "ctx": "src/data/zonas/B8.ts:83 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:84 · campo fala"
  },
  "Choro do Lume": {
   "en": "Lume Choro Band",
-  "ctx": "src/data/zonas/B8.ts:84 · gente()"
+  "ctx": "src/data/zonas/B8.ts:85 · gente()"
  },
  "Aqui a música da praça é choro: flauta, cavaquinho e pandeiro. O coreto foi feito para a lua ouvir.": {
   "en": "Here the square's music is choro: flute, cavaquinho and tambourine. The bandstand was built for the moon to listen.",
-  "ctx": "src/data/zonas/B8.ts:84 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:85 · campo fala"
  },
  "Volte de noite: o observatório abre e a praça inteira apaga a luz para ver o céu.": {
   "en": "Come back at night: the observatory opens and the whole square turns off the lights to see the sky.",
-  "ctx": "src/data/zonas/B8.ts:84 · campo fala"
+  "ctx": "src/data/zonas/B8.ts:85 · campo fala"
  },
  "Casa da Dona Açucena": {
   "en": "Dona Açucena's House",
@@ -9305,147 +9305,147 @@
  },
  "PORTO PANTANEIRO\nCais do Saveiro: Cidade Coral, na Costa do Sol, rio abaixo.\nNorte: canal do Pantanal. Leste: Estrada Vermelha.": {
   "en": "PORTO PANTANEIRO\nSaveiro Dock: Cidade Coral, on the Costa do Sol, downriver.\nNorth: Pantanal channel. East: Estrada Vermelha.",
-  "ctx": "src/data/zonas/B9.ts:26 · placa()"
+  "ctx": "src/data/zonas/B9.ts:27 · placa()"
  },
  "ESTRADA VERMELHA → CHAPADA RUBRA\nTerra roxa, rocha rachada e sol na cabeça. Leve água.": {
   "en": "ESTRADA VERMELHA → CHAPADA RUBRA\nRed dirt, cracked rocks and sun on your head. Bring water.",
-  "ctx": "src/data/zonas/B9.ts:27 · placa()"
+  "ctx": "src/data/zonas/B9.ts:28 · placa()"
  },
  "MIRANTE DO PORTO\nDaqui de cima se conta os barcos. Daí de baixo, se conta os degraus que faltam.": {
   "en": "PORT LOOKOUT\nFrom up here you count the boats. From down there, you count the steps left.",
-  "ctx": "src/data/zonas/B9.ts:28 · placa()"
+  "ctx": "src/data/zonas/B9.ts:29 · placa()"
  },
  "CAIS DO SAVEIRO\nEmbarque pela prancha. Bilhete na mão, criatura na cuia, chapéu amarrado.": {
   "en": "SAVEIRO DOCK\nBoard by the gangplank. Ticket in hand, creature in its gourd, hat tied on.",
-  "ctx": "src/data/zonas/B9.ts:29 · placa()"
+  "ctx": "src/data/zonas/B9.ts:30 · placa()"
  },
  "O mestre do Saveiro confere a mochila:\n— Sem o Bilhete do Saveiro não desço o rio, Campeão. O Cacique Aracê entrega um junto com o Passe do Trem.": {
   "en": "The Saveiro's skipper checks your bag:\n\"Without the Saveiro Ticket I'm not going downriver, Champ. Chief Aracê hands one out along with the Train Pass.\"",
-  "ctx": "src/data/zonas/B9.ts:47 · campo recusa"
+  "ctx": "src/data/zonas/B9.ts:48 · campo recusa"
  },
  "Um guarda da Polícia Ambiental fecha a porteira da Estrada Vermelha:\n— Estrada interditada! O Cartel Ferrugem está escoando bicho roubado do ninhal por aqui.\f— Enquanto aquele tenente de arame farpado mandar no ninhal, ninguém sobe para a Chapada. Se alguém der um jeito nele… aí eu abro.": {
   "en": "An Environmental Police officer shuts the Estrada Vermelha gate:\n\"Road closed! The Rust Cartel is smuggling stolen critters from the rookery through here.\"\f\"As long as that barbed-wire lieutenant runs the rookery, nobody goes up to the Chapada. If someone deals with him… then I'll open it.\"",
-  "ctx": "src/data/zonas/B9.ts:53 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:54 · campo fala"
  },
  "Mestre Arapuã": {
   "en": "Master Arapuã",
-  "ctx": "src/data/zonas/B9.ts:57 · gente()"
+  "ctx": "src/data/zonas/B9.ts:58 · gente()"
  },
  "Saveiro de volta para a água, Campeão! Tábua nova, vela nova, mestre velho.": {
   "en": "The Saveiro's back in the water, Champ! New planks, new sail, old skipper.",
-  "ctx": "src/data/zonas/B9.ts:57 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:58 · campo fala"
  },
  "Desce o rio até Cidade Coral quando quiser. É só subir a prancha, aí atrás de você.": {
   "en": "Go downriver to Cidade Coral whenever you like. Just step up the gangplank, right behind you.",
-  "ctx": "src/data/zonas/B9.ts:57 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:58 · campo fala"
  },
  "Pedrinho Bagre": {
   "en": "Pedrinho Bagre",
-  "ctx": "src/data/zonas/B9.ts:58 · gente()"
+  "ctx": "src/data/zonas/B9.ts:59 · gente()"
  },
  "Meu pai diz que a Estrada Vermelha é só pedra rachada. Quem não tem Quebra-pedra volta de ré.": {
   "en": "My dad says the Estrada Vermelha is nothing but cracked rocks. Whoever doesn't have Rock Smash goes back in reverse.",
-  "ctx": "src/data/zonas/B9.ts:58 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:59 · campo fala"
  },
  "Eu tenho um Quebra-pedra. É o meu dente da frente. Quebrou numa rapadura.": {
   "en": "I've got a rock smasher. It's my front tooth. It broke on a rapadura.",
-  "ctx": "src/data/zonas/B9.ts:58 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:59 · campo fala"
  },
  "Seu Capim-Açu": {
   "en": "Seu Capim-Açu",
-  "ctx": "src/data/zonas/B9.ts:59 · gente()"
+  "ctx": "src/data/zonas/B9.ts:60 · gente()"
  },
  "O mirante lá no alto do paredão tem a melhor vista do porto e uma pedra que brilha.": {
   "en": "The lookout up on the cliff has the best view of the port and a stone that shines.",
-  "ctx": "src/data/zonas/B9.ts:59 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:60 · campo fala"
  },
  "Só sobe quem escala. O Garimpeiro Topázio, da Chapada Rubra, dá o Amuleto de Escalar para quem o vence.": {
   "en": "Only climbers go up. Prospector Topázio, from Chapada Rubra, gives the Climb Charm to whoever beats him.",
-  "ctx": "src/data/zonas/B9.ts:59 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:60 · campo fala"
  },
  "Estivadora Cida": {
   "en": "Dockworker Cida",
-  "ctx": "src/data/zonas/B9.ts:60 · gente()"
+  "ctx": "src/data/zonas/B9.ts:61 · gente()"
  },
  "Carreguei caixote do Cartel sem saber o que tinha dentro. Um caixote miou. Outro grasnou.": {
   "en": "I hauled Cartel crates without knowing what was inside. One crate meowed. Another squawked.",
-  "ctx": "src/data/zonas/B9.ts:60 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:61 · campo fala"
  },
  "Larguei o serviço no mesmo dia. Agora só carrego peixe. Peixe não reclama.": {
   "en": "I quit the same day. Now I only haul fish. Fish don't complain.",
-  "ctx": "src/data/zonas/B9.ts:60 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:61 · campo fala"
  },
  "Guarda Ambiental Sebastião": {
   "en": "Ranger Sebastião",
-  "ctx": "src/data/zonas/B9.ts:61 · gente()"
+  "ctx": "src/data/zonas/B9.ts:62 · gente()"
  },
  "Porteira aberta! O tenente Arame saiu do ninhal correndo, e o Cartel com ele.": {
   "en": "Gate's open! Lieutenant Arame ran out of the rookery, and the Cartel with him.",
-  "ctx": "src/data/zonas/B9.ts:61 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:62 · campo fala"
  },
  "Mas ouvi no rádio que levaram as gaiolas para a Chapada Rubra, para a mina velha. Cuidado na estrada.": {
   "en": "But I heard on the radio they took the cages to Chapada Rubra, to the old mine. Careful on the road.",
-  "ctx": "src/data/zonas/B9.ts:61 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:62 · campo fala"
  },
  "Pescadora Lambari": {
   "en": "Fisher Lambari",
-  "ctx": "src/data/zonas/B9.ts:62 · gente()"
+  "ctx": "src/data/zonas/B9.ts:63 · gente()"
  },
  "Do cais dá Piranhão e Dourado-Rei na Vara Boa. No canal, de noite, até Arraião.": {
   "en": "From the dock you get Piranhão and Dourado-Rei on a Good Rod. In the channel, at night, even Arraião.",
-  "ctx": "src/data/zonas/B9.ts:62 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:63 · campo fala"
  },
  "Água boa de pesca é água calma. Água calma do Pantanal é aquela que tem jacaré dormindo em cima.": {
   "en": "Good fishing water is calm water. Calm water in the Pantanal is the kind with a caiman sleeping on top.",
-  "ctx": "src/data/zonas/B9.ts:62 · campo fala"
+  "ctx": "src/data/zonas/B9.ts:63 · campo fala"
  },
  "SALÃO DO CONSELHO DOS GUARDIÕES\n1. Entrou, não volta.  2. Cinco lutas seguidas.  3. Cura só pela mochila.\n4. Perdeu, desce ao Portão.  5. Ganhou, sobe à Memória.": {
   "en": "COUNCIL OF GUARDIANS HALL\n1. Once in, no going back.  2. Five battles in a row.  3. Healing from your bag only.\n4. Lose, and back down to the Gate.  5. Win, and up to Memory.",
-  "ctx": "src/data/zonas/PP-conselho.ts:78 · placa()"
+  "ctx": "src/data/zonas/PP-conselho.ts:83 · placa()"
  },
  "Salão do Conselho": {
   "en": "Council Hall",
-  "ctx": "src/data/zonas/PP-conselho.ts:80 · campo nome"
+  "ctx": "src/data/zonas/PP-conselho.ts:85 · campo nome"
  },
  "Uma estátua de Guardião com os olhos fechados. Na base, o nome de quem venceu o Conselho há cem anos.": {
   "en": "A statue of a Guardian with closed eyes. On the base, the name of whoever beat the Council a hundred years ago.",
-  "ctx": "src/data/zonas/PP-conselho.ts:83 · campo texto"
+  "ctx": "src/data/zonas/PP-conselho.ts:89 · campo texto"
  },
  "O Marco da Memória: um tronco de pau-brasil entalhado com os nomes de todos que já subiram até aqui. Há espaço para mais um.": {
   "en": "The Memory Marker: a brazilwood trunk carved with the names of everyone who has climbed up here. There's room for one more.",
-  "ctx": "src/data/zonas/PP-conselho.ts:84 · campo texto"
+  "ctx": "src/data/zonas/PP-conselho.ts:90 · campo texto"
  },
  "A porta da sala de espera fechou atrás de você. No Conselho só se anda para a frente.": {
   "en": "The waiting room door closed behind you. In the Council you only move forward.",
-  "ctx": "src/data/zonas/PP-conselho.ts:93 · porta()"
+  "ctx": "src/data/zonas/PP-conselho.ts:115 · porta()"
  },
  "A porta só abre para quem vencer a Guardiã do Mar.": {
   "en": "The door only opens for those who beat the Sea Guardian.",
-  "ctx": "src/data/zonas/PP-conselho.ts:94 · porta()"
+  "ctx": "src/data/zonas/PP-conselho.ts:116 · porta()"
  },
  "A porta só abre para quem vencer o Guardião da Mata.": {
   "en": "The door only opens for those who beat the Forest Guardian.",
-  "ctx": "src/data/zonas/PP-conselho.ts:95 · porta()"
+  "ctx": "src/data/zonas/PP-conselho.ts:117 · porta()"
  },
  "A porta só abre para quem vencer a Guardiã do Céu.": {
   "en": "The door only opens for those who beat the Sky Guardian.",
-  "ctx": "src/data/zonas/PP-conselho.ts:96 · porta()"
+  "ctx": "src/data/zonas/PP-conselho.ts:118 · porta()"
  },
  "A porta só abre para quem vencer o Guardião da Terra. Do outro lado espera o Guardião-Mor.": {
   "en": "The door only opens for those who beat the Earth Guardian. On the other side waits the High Guardian.",
-  "ctx": "src/data/zonas/PP-conselho.ts:97 · porta()"
+  "ctx": "src/data/zonas/PP-conselho.ts:119 · porta()"
  },
  "A porta da Sala da Memória só se abre pelas mãos do Guardião-Mor.": {
   "en": "The Memory Room door only opens by the High Guardian's hand.",
-  "ctx": "src/data/zonas/PP-conselho.ts:98 · porta()"
+  "ctx": "src/data/zonas/PP-conselho.ts:120 · porta()"
  },
  "Guardião Cauã": {
   "en": "Guardian Cauã",
-  "ctx": "src/data/zonas/PP-conselho.ts:103 · gente()"
+  "ctx": "src/data/zonas/PP-conselho.ts:125 · gente()"
  },
  "Gruta do Pico": {
   "en": "Peak Cave",
-  "ctx": "src/data/zonas/PP-gruta.ts:28 · campo nome"
+  "ctx": "src/data/zonas/PP-gruta.ts:29 · campo nome"
  },
  "MURAL — ACAMPAMENTO DA FRONTEIRA": {
   "en": "BOARD — FRONTIER CAMP",
@@ -9509,95 +9509,95 @@
  },
  "PICO PINGORAMA — ACAMPAMENTO DA FRONTEIRA\nSul: Monte Tupã (Costa do Sol). Posto e Venda no acampamento.": {
   "en": "PICO PINGORAMA — FRONTIER CAMP\nSouth: Monte Tupã (Costa do Sol). Post and Shop at the camp.",
-  "ctx": "src/data/zonas/PP.ts:52 · placa()"
+  "ctx": "src/data/zonas/PP.ts:53 · placa()"
  },
  "PICO PINGORAMA — ACAMPAMENTO DA FRONTEIRA\nSul: Subida da Serra (Sertão das Névoas). Posto e Venda no acampamento.": {
   "en": "PICO PINGORAMA — FRONTIER CAMP\nSouth: Subida da Serra (Sertão das Névoas). Post and Shop at the camp.",
-  "ctx": "src/data/zonas/PP.ts:53 · placa()"
+  "ctx": "src/data/zonas/PP.ts:54 · placa()"
  },
  "PORTÃO DOS GUARDIÕES\n\"Dezesseis insígnias abrem o portão. Uma equipe inteira abre o Conselho.\"": {
   "en": "GUARDIANS' GATE\n\"Sixteen badges open the gate. A whole team opens the Council.\"",
-  "ctx": "src/data/zonas/PP.ts:54 · placa()"
+  "ctx": "src/data/zonas/PP.ts:55 · placa()"
  },
  "O CUME\nAdiante, o Salão do Conselho dos Guardiões. Lá dentro: cinco lutas, nenhuma volta.": {
   "en": "THE SUMMIT\nAhead, the Council of Guardians Hall. Inside: five battles, no way back.",
-  "ctx": "src/data/zonas/PP.ts:55 · placa()"
+  "ctx": "src/data/zonas/PP.ts:56 · placa()"
  },
  "MIRANTE DO CUME\nA oeste, a Costa do Sol inteira até o mar. A leste, o Sertão até onde a névoa deixa.": {
   "en": "SUMMIT LOOKOUT\nTo the west, all of Costa do Sol down to the sea. To the east, the Sertão as far as the mist allows.",
-  "ctx": "src/data/zonas/PP.ts:56 · placa()"
+  "ctx": "src/data/zonas/PP.ts:57 · placa()"
  },
  "Um Guardião antigo, de pedra, com o cajado apontado para o cume. Na base: \"Quem sobe, sobe por todos.\"": {
   "en": "An ancient stone Guardian, staff pointed at the summit. On the base: \"Who climbs, climbs for all.\"",
-  "ctx": "src/data/zonas/PP.ts:64 · campo texto"
+  "ctx": "src/data/zonas/PP.ts:65 · campo texto"
  },
  "A trilha do Monte Tupã desce para a Costa do Sol. O guardião Abaeté só deixa passar, lá embaixo, quem já tem quinze insígnias.\nSem as dezesseis, o Pico não leva ninguém para o outro lado.": {
   "en": "The Monte Tupã trail goes down to Costa do Sol. Guardian Abaeté, down below, only lets through those who already have fifteen badges.\nWithout all sixteen, the Peak takes no one to the other side.",
-  "ctx": "src/data/zonas/PP.ts:71 · campo recusa"
+  "ctx": "src/data/zonas/PP.ts:72 · campo recusa"
  },
  "A porta de pedra do Salão do Conselho não se mexe.\nAlguém do Cartel acorrentou as argolas de bronze.": {
   "en": "The stone door of the Council Hall won't budge.\nSomeone from the Cartel chained the bronze rings.",
-  "ctx": "src/data/zonas/PP.ts:75 · campo recusa"
+  "ctx": "src/data/zonas/PP.ts:76 · campo recusa"
  },
  "O guardião Tibiriçá, de cocar de penas de gavião, ergue a mão aberta:\n— Este é o Portão dos Guardiões. Daqui para cima, só quem venceu os dezesseis ginásios de Pingorama.\f— Não há desonra em voltar. A serra espera. Quando o estojo estiver cheio, o portão se abre sozinho.": {
   "en": "Guardian Tibiriçá, in a headdress of hawk feathers, raises an open hand:\n— This is the Guardians' Gate. From here up, only those who beat the sixteen gyms of Pingorama.\f— There's no shame in turning back. The mountains will wait. When your case is full, the gate opens by itself.",
-  "ctx": "src/data/zonas/PP.ts:81 · campo fala"
+  "ctx": "src/data/zonas/PP.ts:82 · campo fala"
  },
  "Guardião Tibiriçá": {
   "en": "Guardian Tibiriçá",
-  "ctx": "src/data/zonas/PP.ts:92 · gente()"
+  "ctx": "src/data/zonas/PP.ts:93 · gente()"
  },
  "Tropeira Neve-Mansa": {
   "en": "Drover Neve-Mansa",
-  "ctx": "src/data/zonas/PP.ts:93 · gente()"
+  "ctx": "src/data/zonas/PP.ts:94 · gente()"
  },
  "Esta trilha liga a Costa do Sol ao Sertão desde antes das estradas. Os tropeiros subiam com mula e desciam com histórias.": {
   "en": "This trail has linked Costa do Sol to the Sertão since before there were roads. Drovers went up with mules and came down with stories.",
-  "ctx": "src/data/zonas/PP.ts:93 · campo fala"
+  "ctx": "src/data/zonas/PP.ts:94 · campo fala"
  },
  "Lá no Cume fica o Salão do Conselho. Cinco Guardiões, um atrás do outro. Ninguém que eu conheço passou do segundo.": {
   "en": "Up on the Summit is the Council Hall. Five Guardians, one after another. Nobody I know got past the second.",
-  "ctx": "src/data/zonas/PP.ts:93 · campo fala"
+  "ctx": "src/data/zonas/PP.ts:94 · campo fala"
  },
  "Cozinheiro Pinhão": {
   "en": "Cook Pinhão",
-  "ctx": "src/data/zonas/PP.ts:94 · gente()"
+  "ctx": "src/data/zonas/PP.ts:95 · gente()"
  },
  "Pinhão cozido na fogueira, quentão sem álcool e chá de guaraná. É o cardápio do acampamento.": {
   "en": "Pine nuts roasted on the fire, alcohol-free mulled cider and guaraná tea. That's the camp menu.",
-  "ctx": "src/data/zonas/PP.ts:94 · campo fala"
+  "ctx": "src/data/zonas/PP.ts:95 · campo fala"
  },
  "Os capangas do Cartel subiram ontem com caixote e corrente. Não pagaram o pinhão. Isso eu não perdoo.": {
   "en": "The Cartel goons came up yesterday with crates and chains. Didn't pay for their pine nuts. That I don't forgive.",
-  "ctx": "src/data/zonas/PP.ts:94 · campo fala"
+  "ctx": "src/data/zonas/PP.ts:95 · campo fala"
  },
  "Doutora Altitude": {
   "en": "Doctor Altitude",
-  "ctx": "src/data/zonas/PP.ts:95 · gente()"
+  "ctx": "src/data/zonas/PP.ts:96 · gente()"
  },
  "No Pico o ar é fino. Respire fundo antes de cada luta e leve remédio na mochila: lá em cima ninguém cura de graça.": {
   "en": "On the Peak the air is thin. Breathe deep before each battle and bring medicine in your bag: up there nobody heals you for free.",
-  "ctx": "src/data/zonas/PP.ts:95 · campo fala"
+  "ctx": "src/data/zonas/PP.ts:96 · campo fala"
  },
  "O Posto daqui é o último antes do Conselho. Se perder lá dentro, os Guardiões trazem você até o Portão — e o Posto está logo abaixo.": {
   "en": "This Post is the last one before the Council. If you lose in there, the Guardians bring you to the Gate — and the Post is just below.",
-  "ctx": "src/data/zonas/PP.ts:95 · campo fala"
+  "ctx": "src/data/zonas/PP.ts:96 · campo fala"
  },
  "Encontro das Águas": {
   "en": "Encontro das Águas",
-  "ctx": "src/data/zonas/X-EA.ts:59 · campo nome"
+  "ctx": "src/data/zonas/X-EA.ts:78 · campo nome"
  },
  "ENCONTRO DAS ÁGUAS\nÁgua escura de um lado, barrenta do outro. Elas correm juntas por léguas e não se misturam.\nQuem rema na linha do encontro chega à ilhota. Quem se distrai, volta para a praia.": {
   "en": "ENCONTRO DAS ÁGUAS\nDark water on one side, muddy on the other. They run side by side for leagues and never mix.\nWhoever paddles along the meeting line reaches the islet. Whoever gets distracted ends up back on the beach.",
-  "ctx": "src/data/zonas/X-EA.ts:65 · campo texto"
+  "ctx": "src/data/zonas/X-EA.ts:91 · campo texto"
  },
  "Prateleiras cheias: cuias, chás, rapadura e um vidro de pequi em conserva que ninguém tem coragem de abrir.": {
   "en": "Full shelves: gourds, teas, brown sugar and a jar of pickled pequi nobody has the nerve to open.",
-  "ctx": "src/data/zonas/_b1-lib.ts:200 · campo texto | src/data/zonas/_b2n-lib.ts:201 · campo texto"
+  "ctx": "src/data/zonas/_b1-lib.ts:162 · campo prateleira | src/data/zonas/_b2n-lib.ts:163 · campo prateleira"
  },
  "Água fresca do filtro de barro. No Sertão, água fresca é tesouro.": {
   "en": "Fresh water from the clay filter. In the Sertão, fresh water is treasure.",
-  "ctx": "src/data/zonas/_b1-lib.ts:243 · campo texto | src/data/zonas/_b2n-lib.ts:244 · campo texto"
+  "ctx": "src/data/zonas/_b1-lib.ts:206 · campo texto | src/data/zonas/_b2n-lib.ts:207 · campo texto"
  },
  "Atendente": {
   "en": "Clerk",
@@ -9609,15 +9609,15 @@
  },
  "[zonas B2-norte] ": {
   "en": "[zonas B2-norte]",
-  "ctx": "src/data/zonas/_b2n-lib.ts:18 · console.error()"
+  "ctx": "src/data/zonas/_b2n-lib.ts:19 · console.error()"
  },
  "[zonas B2-sul] ": {
   "en": "[zonas B2-sul]",
-  "ctx": "src/data/zonas/_b2s-lib.ts:16 · console.error()"
+  "ctx": "src/data/zonas/_b2s-lib.ts:17 · console.error()"
  },
  "Prateleiras cheias: cuias, garrafadas, rapadura e um vidro de pimenta que ninguém tem coragem de abrir.": {
   "en": "Full shelves: gourds, root tonics, brown sugar and a jar of hot peppers nobody has the nerve to open.",
-  "ctx": "src/data/zonas/_b2s-lib.ts:202 · campo texto"
+  "ctx": "src/data/zonas/_b2s-lib.ts:164 · campo prateleira"
  },
  "primeiro": {
   "en": "first",
@@ -10089,58 +10089,58 @@
  },
  "A água escura puxou a canoa para o lado dela, rápida e fria!\nA correnteza devolveu você ao último remanso.": {
   "en": "The dark water pulled the canoe over to its side, fast and cold!\nThe current brought you back to the last still pool.",
-  "ctx": "src/world/mecanicas/x-ea.ts:123 · falar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:97 · falar()"
  },
  "Longe da linha do encontro, a água barrenta arrastou a canoa rio abaixo!\nA correnteza devolveu você ao último remanso.": {
   "en": "Away from the meeting line, the muddy water dragged the canoe downriver!\nThe current brought you back to the last still pool.",
-  "ctx": "src/world/mecanicas/x-ea.ts:124 · falar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:98 · falar()"
  },
  "Reme sempre colado à linha onde as duas águas se encontram.": {
   "en": "Always paddle right along the line where the two waters meet.",
-  "ctx": "src/world/mecanicas/x-ea.ts:125 · avisar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:99 · avisar()"
  },
  "O Galo-Manaó se assustou com o seu movimento e voou para o alto das árvores!\nSaia da arena e volte devagar. Para ver a dança, é preciso ficar imóvel até o fim.": {
   "en": "The Galo-Manaó got startled by your movement and flew up into the trees!\nLeave the arena and come back slowly. To see the dance, you have to stay still until the end.",
-  "ctx": "src/world/mecanicas/x-ea.ts:173 · falar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:147 · falar()"
  },
  "O Galo-Manaó abre a crista em leque, metade escura, metade cor de areia, e encara você.\nA dança terminou: ele aceitou o desafio!": {
   "en": "The Galo-Manaó fans out its crest, half dark, half sand-colored, and stares at you.\nThe dance is over: it accepted the challenge!",
-  "ctx": "src/world/mecanicas/x-ea.ts:177 · falar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:151 · falar()"
  },
  "Remanso: a correnteza volta para cá.": {
   "en": "Still pool: the current will bring you back here.",
-  "ctx": "src/world/mecanicas/x-ea.ts:202 · avisar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:176 · avisar()"
  },
  "O Galo-Manaó salta para o meio da arena e arrepia a crista.\nÉ a dança de corte! Fique PARADO e assista: um passo, um giro, e ele vai embora.": {
   "en": "The Galo-Manaó leaps into the middle of the arena and ruffles its crest.\nIt's the courtship dance! Stay STILL and watch: one step, one spin, and it'll fly off.",
-  "ctx": "src/world/mecanicas/x-ea.ts:212 · falar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:186 · falar()"
  },
  "No Poço do Breu a água é preta como café e funda que não se vê o fim.\nMergulhar até o fundo para encher o frasco?": {
   "en": "In the Poço do Breu the water is black as coffee and so deep you can't see the bottom.\nDive to the bottom to fill the flask?",
-  "ctx": "src/world/mecanicas/x-ea.ts:266 · pedirAmuleto()"
+  "ctx": "src/world/mecanicas/x-ea.ts:240 · pedirAmuleto()"
  },
  "Mergulho!": {
   "en": "Dive!",
-  "ctx": "src/world/mecanicas/x-ea.ts:268 · avisar()"
+  "ctx": "src/world/mecanicas/x-ea.ts:242 · avisar()"
  },
  "Lá no fundo, onde a luz da lua não chega, {JOGADOR} encheu o frasco de água escura, preta como café.\nA rolha de cortiça fecha bem: não vaza uma gota.": {
   "en": "Down at the bottom, where the moonlight doesn't reach, {JOGADOR} filled the flask with dark water, black as coffee.\nThe cork stopper seals tight: not a drop leaks.",
-  "ctx": "src/world/mecanicas/x-ea.ts:274 · colheu()"
+  "ctx": "src/world/mecanicas/x-ea.ts:248 · colheu()"
  },
  "O Poço do Breu. De dia o sol bate no fundo e a água fica só esverdeada.\nO Seu Tarumã disse: a água escura de verdade só aparece à noite.": {
   "en": "The Poço do Breu. By day the sun hits the bottom and the water just looks greenish.\nSeu Tarumã said: the truly dark water only shows up at night.",
-  "ctx": "src/world/mecanicas/x-ea.ts:275 · pontoDeColheita()"
+  "ctx": "src/world/mecanicas/x-ea.ts:249 · pontoDeColheita()"
  },
  "A água deste poço é grossa, cor de barro vermelho, de tanta terra da chapada.\nEncher um frasco aqui?": {
   "en": "The water in this pool is thick, the color of red clay, from all the chapada's earth.\nFill a flask here?",
-  "ctx": "src/world/mecanicas/x-ea.ts:277 · simNao()"
+  "ctx": "src/world/mecanicas/x-ea.ts:251 · simNao()"
  },
  "{JOGADOR} encheu o frasco com a água barrenta, cor de café com leite.\nAté a rolha ficou vermelha de terra.": {
   "en": "{JOGADOR} filled the flask with the muddy water, the color of milky coffee.\nEven the cork turned red with earth.",
-  "ctx": "src/world/mecanicas/x-ea.ts:278 · colheu()"
+  "ctx": "src/world/mecanicas/x-ea.ts:252 · colheu()"
  },
  "À noite o poço fica escuro e não dá para ver a cor da água.\nMelhor voltar de dia para colher a água barrenta.": {
   "en": "At night the pool goes dark and you can't see the water's color.\nBetter come back by day to collect the muddy water.",
-  "ctx": "src/world/mecanicas/x-ea.ts:279 · pontoDeColheita()"
+  "ctx": "src/world/mecanicas/x-ea.ts:253 · pontoDeColheita()"
  }
 }

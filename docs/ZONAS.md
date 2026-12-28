@@ -44,6 +44,23 @@ Obstáculos cortados/quebrados/empurrados voltam ao trocar de zona (como no gên
 Prédios, móveis e props com mais de 1 tile vêm do **catálogo** `src/data/catalogo-objetos.ts` (gerado pelo time de cenário): cada entrada tem `w`, `h` (tiles ocupados no chão), `alto` (linhas extras acima, desenhadas por cima do jogador), `colisao` (máscara) e `porta` (deslocamento do tile da porta, se houver). (x, y) = canto inferior esquerdo do rodapé. A porta de um prédio precisa de um `warp` no tile da porta.
 Nomes do catálogo (mínimo): `casa-a..f`, `casa-palafita`, `casa-colonial-a..c`, `posto`, `venda`, `ginasio`, `laboratorio`, `estacao`, `cais`, `saveiro`, `trem`, `farol`, `igreja`, `coreto`, `mercado`, `oficina`, `observatorio`, `forja`, `usina-fachada`, `mina-entrada`, `caverna-entrada`, `placa`, `poste`, `banco`, `fonte`, `barco`, `jangada`, `canoa`, `fogueira`, `cupinzeiro`, `ipe-amarelo`, `ipe-roxo`, `coqueiro`, `araucaria`, `buriti`, `cacto`, `bromelia`, `tronco-caido`, `pedra-grande`, `estatua`, `ninho`, `totem`, e de interior: `cama`, `mesa`, `cadeira`, `estante`, `pc`, `tv`, `fogao-lenha`, `rede`, `filtro-barro`, `oratorio`, `maquina-costura`, `planta`, `tapete-a..c`, `balcao`, `maquina-cura`, `prateleira`, `mesa-lab`, `mesa-cuias`, `radio`, `escada-sobe`, `escada-desce`.
 
+## Enfeites automáticos (`src/data/zonas/_enfeites.ts`)
+`export default enfeitar(zona)` decora a zona sem sorteio (mesma posição = mesmo enfeite; bake, jogo e verificador veem o mesmo mapa):
+quintais, postes, praça, coisas de praia, bosquetes, orla da mata; em `caverna` e `submerso`, cristais, cogumelos que brilham,
+estalagmites, poças, algas e corais. A conta só é feita quando alguém lê `mapaChars`/`objetos` (`ORIGINAIS` guarda a zona crua).
+Para pôr peças à mão: `...vida(['varal', x, y], …)` nos `objetos`. Garantias, conferidas por `npx tsx tools/testes/enfeites.ts`
+(entra no `npm run check`): nenhuma passagem se fecha, nada cobre porta, pessoa, item, placa, canteiro ou obstáculo de amuleto, e
+nenhum destino de passagem, voo ou evento cai em cima de peça. Save antigo parado onde há peça nova: `ZonaViva.livrePerto`.
+
+## Tempo, luz e vida (só visual; `src/world/`)
+- **Clima do dia** (`src/data/climas.ts`): zona aberta sem `clima` fixo ganha sol, nuvens, chuva, garoa (neve nos lugares frios),
+  neblina ou poeira conforme região, dia e meia hora. Vizinhas compartilham o céu. **Não vale na batalha**: só o `clima` da zona
+  mexe em dano. Desenho em `ceu.ts`; `?clima=chuva` força um para teste.
+- **Vida miúda** (`vida.ts`, desenhos em `vida-desenhos.ts`): bichos por tileset (`MORADAS`), pétalas dos ipês, vaga-lumes à noite,
+  morcegos e pingos na caverna, cardumes no fundo do mar. Não ocupa tile e usa `cosmetico()` (não mexe no rng do save).
+- **Escuridão** (`trevas.ts`): em zona `escuro`, lava, cristal, braseiro, cogumelo-luz etc. (`LUZES`) abrem clarões próprios.
+- Opção "Qualidade: Celular": menos bichos por vez, só a camada da frente da chuva e metade dos pingos.
+
 ## Tilesets (`src/data/tilesets/<nome>.ts` + `public/assets/tiles/<nome>.png`)
 Exteriores: `costa` (vila litorânea, restinga, praia), `mata`, `serra`, `ferrugem`, `cerrado`, `pantanal`, `chapada` (inclui vulcão), `brejo`, `geada`, `planalto`, `pico`. Subsolo/água: `caverna`, `submerso`. Interiores: `casa`, `predio` (posto, venda, laboratório, estação), `ginasio` (16 temas por `tema: 1..16` na zona via `objetos`/paleta), `industrial` (usina, mina, laboratório do Cartel).
 Cada tileset desenha TODOS os caracteres da legenda no seu estilo, com autotile de bordas (caminho/grama, margem de água, penhasco), tiles animados (água 4–8 q, grama alta, flores, cascata, lava) e **4 paletas de período** (manhã, dia, tarde, noite) + versões de janelas/postes acesos à noite.

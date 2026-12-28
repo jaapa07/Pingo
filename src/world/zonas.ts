@@ -1,6 +1,7 @@
 /** Carregador de zonas, grade viva (mutável durante a visita) e colisão pela legenda global de docs/ZONAS.md. */
 import type { ZonaDef, ObjetoSpawn, Dir, Warp, Portao } from '../core/tipos';
 import { cond } from '../core/estado';
+import { ORIGINAIS } from '../data/zonas/_enfeites';
 import { catalogoBruto } from './deps';
 
 const mods = import.meta.glob('../data/zonas/*.ts', { eager: true }) as Record<string, { default?: ZonaDef }>;
@@ -9,8 +10,10 @@ function zonas() {
   if (_zonas) return _zonas;
   _zonas = new Map();
   for (const [arquivo, m] of Object.entries(mods)) for (const v of Object.values(m)) {
-    if (!v || typeof v !== 'object' || !Array.isArray((v as ZonaDef).mapaChars)) continue;
-    const z = v as ZonaDef, erro = erroDeZona(z);
+    if (!v || typeof v !== 'object' || !('mapaChars' in v)) continue;
+    // a grade sem enfeites tem o mesmo tamanho e já está pronta: conferir por ela não obriga a decorar todos os mapas na abertura
+    const z = v as ZonaDef, crua = ORIGINAIS.get(z.id) ?? z; if (!Array.isArray(crua.mapaChars)) continue;
+    const erro = erroDeZona(crua);
     // uma zona com defeito é pulada (e avisada), em vez de derrubar o carregamento do mundo inteiro
     if (erro) { console.error(`[mundo] zona "${z.id ?? '?'}" (${arquivo}) IGNORADA: ${erro}. Os caminhos que levam a ela mostram "caminho em obras".`); continue; }
     _zonas.set(z.id, z);
@@ -119,6 +122,14 @@ export class ZonaViva {
     if (!this.dentro(x, y) || this.portao(x, y)) return false;
     const o = this.ob[this.i(x, y)];
     return o === 2 || (o === 0 && ehLivre(this.ch(x, y)));
+  }
+  /** o próprio tile, ou o livre mais próximo: save antigo parado onde o cenário novo pôs uma peça (nenhum mapa novo prende ninguém) */
+  livrePerto(x: number, y: number): [number, number] {
+    const serve = (a: number, b: number) => this.chao(a, b) || this.agua(a, b);
+    if (serve(x, y) || this.warp(x, y)) return [x, y];
+    let melhor: [number, number] = [x, y], dist = 99;
+    for (let j = -8; j <= 8; j++) for (let i = -8; i <= 8; i++) { const d = Math.hypot(i, j * 1.01); if (d < dist && serve(x + i, y + j) && !this.warp(x + i, y + j)) { dist = d; melhor = [x + i, y + j]; } }
+    return melhor;
   }
   agua(x: number, y: number) { return this.dentro(x, y) && ehAgua(this.ch(x, y)) && this.ob[this.i(x, y)] === 0; }
   correnteza(x: number, y: number): Dir | undefined { return this.def.correnteza?.find((c) => x >= c.x && y >= c.y && x < c.x + c.w && y < c.y + c.h)?.dir; }

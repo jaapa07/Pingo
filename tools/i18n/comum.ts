@@ -21,7 +21,7 @@ const num = (s: string) => Number(/(\d+)/.exec(s)?.[1] ?? 0);
 /** área de um arquivo de src/ (caminho relativo à raiz, com "/") ou null se o arquivo não tem texto de jogo */
 export function areaDe(rel: string): Area | null {
   const f = rel.replace(/^src\//, '');
-  if (/^(audio|render)\//.test(f) || /^data\/(music|tilesets)\//.test(f) || /^data\/(sfx|gritos|catalogo-objetos|catalogo-interiores)\.ts$/.test(f)) return null;
+  if (/^(audio|render)\//.test(f) || /^data\/(music|tilesets)\//.test(f) || /^data\/(sfx|gritos|catalogo-objetos|catalogo-props|catalogo-interiores|climas|zonas\/_enfeites)\.ts$/.test(f)) return null;
   if (/^data\/zonas\/_(demo|teste)-/.test(f) || /vitrine\.ts$/.test(f) || /^i18n\//.test(f) || /\.d\.ts$/.test(f)) return null;
   if (/^data\/criaturas/.test(f)) return 'diario';
   if (/^battle\//.test(f) || /^data\/(golpes|tabela-tipos|personalidades)\.ts$/.test(f)) return 'batalha';

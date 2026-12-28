@@ -265,7 +265,7 @@
  },
  "Campos de Altitude": {
   "en": "Campos de Altitude",
-  "ctx": "src/data/eventos/b2-norte.ts:55 · campo localCaptura | src/data/zonas/B-SG.ts:51 · campo nome | src/ui/telas/mapa-dados.ts:125 · L()"
+  "ctx": "src/data/eventos/b2-norte.ts:55 · campo localCaptura | src/data/zonas/B-SG.ts:52 · campo nome | src/ui/telas/mapa-dados.ts:125 · L()"
  },
  "Doutor Peçonha": {
   "en": "Doctor Peçonha",
@@ -285,15 +285,15 @@
  },
  "Gruta Breu": {
   "en": "Gruta Breu",
-  "ctx": "src/data/eventos/captura.ts:186 · campo localCaptura | src/data/zonas/A-GB-1.ts:40 · campo nome | src/ui/telas/mapa-dados.ts:96 · L()"
+  "ctx": "src/data/eventos/captura.ts:186 · campo localCaptura | src/data/zonas/A-GB-1.ts:41 · campo nome | src/ui/telas/mapa-dados.ts:96 · L()"
  },
  "Coronel Garrote": {
   "en": "Colonel Garrote",
-  "ctx": "src/data/eventos/conselho.ts:17 · campo nome | src/data/textos-ui.ts:102 · campo de | src/data/zonas/PP.ts:96 · gente()"
+  "ctx": "src/data/eventos/conselho.ts:17 · campo nome | src/data/textos-ui.ts:102 · campo de | src/data/zonas/PP.ts:97 · gente()"
  },
  "Guardião-Mor Arandu": {
   "en": "High Guardian Arandu",
-  "ctx": "src/data/eventos/conselho.ts:18 · campo nome | src/data/textos-ui.ts:103 · campo de | src/data/zonas/PP-conselho.ts:106 · gente()"
+  "ctx": "src/data/eventos/conselho.ts:18 · campo nome | src/data/textos-ui.ts:103 · campo de | src/data/zonas/PP-conselho.ts:128 · gente()"
  },
  "Mestre Gaivota": {
   "en": "Master Gaivota",
@@ -385,7 +385,7 @@
  },
  "Vila Jacarandá": {
   "en": "Vila Jacarandá",
-  "ctx": "src/data/radio.ts:26 · campo nome | src/data/zonas/A1.ts:51 · campo nome | src/ui/telas/mapa-dados.ts:80 · L()"
+  "ctx": "src/data/radio.ts:26 · campo nome | src/data/zonas/A1.ts:52 · campo nome | src/ui/telas/mapa-dados.ts:80 · L()"
  },
  "sábado": {
   "en": "Saturday",
@@ -413,11 +413,11 @@
  },
  "Gruta do Eco": {
   "en": "Gruta do Eco",
-  "ctx": "src/data/revancha.ts:136 · campo lugar | src/data/zonas/A-GE.ts:48 · campo nome | src/ui/telas/mapa-dados.ts:87 · L()"
+  "ctx": "src/data/revancha.ts:136 · campo lugar | src/data/zonas/A-GE.ts:49 · campo nome | src/ui/telas/mapa-dados.ts:87 · L()"
  },
  "Vereda dos Buritis": {
   "en": "Vereda dos Buritis",
-  "ctx": "src/data/safari.ts:41 · campo nome | src/data/zonas/B-R1.ts:12 · campo nome | src/ui/telas/mapa-dados.ts:108 · L()"
+  "ctx": "src/data/safari.ts:41 · campo nome | src/data/zonas/B-R1.ts:13 · campo nome | src/ui/telas/mapa-dados.ts:108 · L()"
  },
  "Comum": {
   "en": "Normal",
@@ -1229,15 +1229,15 @@
  },
  "Platô da Liga": {
   "en": "Platô da Liga",
-  "ctx": "src/data/zonas/A-LG-posto.ts:4 · postoGuardiao() | src/data/zonas/A-LG-venda.ts:4 · venda() | src/data/zonas/A-LG.ts:97 · campo nome | +1"
+  "ctx": "src/data/zonas/A-LG-posto.ts:4 · postoGuardiao() | src/data/zonas/A-LG-venda.ts:4 · venda() | src/data/zonas/A-LG.ts:103 · campo nome | +1"
  },
  "Manguezal": {
   "en": "Manguezal",
-  "ctx": "src/data/zonas/A-MG.ts:49 · campo nome | src/ui/telas/mapa-dados.ts:95 · L()"
+  "ctx": "src/data/zonas/A-MG.ts:50 · campo nome | src/ui/telas/mapa-dados.ts:95 · L()"
  },
  "Mata dos Sabiás": {
   "en": "Mata dos Sabiás",
-  "ctx": "src/data/zonas/A-MS.ts:62 · campo nome | src/ui/telas/mapa-dados.ts:84 · L()"
+  "ctx": "src/data/zonas/A-MS.ts:63 · campo nome | src/ui/telas/mapa-dados.ts:84 · L()"
  },
  "Monte Tupã": {
   "en": "Monte Tupã",
@@ -1245,15 +1245,15 @@
  },
  "Praia das Tartarugas": {
   "en": "Praia das Tartarugas",
-  "ctx": "src/data/zonas/A-PR.ts:50 · campo nome | src/ui/telas/mapa-dados.ts:94 · L()"
+  "ctx": "src/data/zonas/A-PR.ts:51 · campo nome | src/ui/telas/mapa-dados.ts:94 · L()"
  },
  "Trilha do Ipê": {
   "en": "Trilha do Ipê",
-  "ctx": "src/data/zonas/A-R1.ts:95 · campo nome | src/ui/telas/mapa-dados.ts:81 · L()"
+  "ctx": "src/data/zonas/A-R1.ts:96 · campo nome | src/ui/telas/mapa-dados.ts:81 · L()"
  },
  "Campos de Restinga": {
   "en": "Campos de Restinga",
-  "ctx": "src/data/zonas/A-R2.ts:44 · campo nome | src/ui/telas/mapa-dados.ts:83 · L()"
+  "ctx": "src/data/zonas/A-R2.ts:45 · campo nome | src/ui/telas/mapa-dados.ts:83 · L()"
  },
  "Trilha dos Cipós": {
   "en": "Trilha dos Cipós",
@@ -1261,23 +1261,23 @@
  },
  "Estrada da Usina": {
   "en": "Estrada da Usina",
-  "ctx": "src/data/zonas/A-R4.ts:43 · campo nome | src/ui/telas/mapa-dados.ts:89 · L()"
+  "ctx": "src/data/zonas/A-R4.ts:44 · campo nome | src/ui/telas/mapa-dados.ts:89 · L()"
  },
  "Encosta da Fumaça": {
   "en": "Encosta da Fumaça",
-  "ctx": "src/data/zonas/A-R5.ts:43 · campo nome | src/ui/telas/mapa-dados.ts:98 · L()"
+  "ctx": "src/data/zonas/A-R5.ts:44 · campo nome | src/ui/telas/mapa-dados.ts:98 · L()"
  },
  "Rio Cachoeira-Véu": {
   "en": "Rio Cachoeira-Véu",
-  "ctx": "src/data/zonas/A-R6.ts:73 · campo nome | src/ui/telas/mapa-dados.ts:99 · L()"
+  "ctx": "src/data/zonas/A-R6.ts:74 · campo nome | src/ui/telas/mapa-dados.ts:99 · L()"
  },
  "Estrada do Buriti": {
   "en": "Estrada do Buriti",
-  "ctx": "src/data/zonas/A-R7.ts:50 · campo nome | src/ui/telas/mapa-dados.ts:104 · L()"
+  "ctx": "src/data/zonas/A-R7.ts:51 · campo nome | src/ui/telas/mapa-dados.ts:104 · L()"
  },
  "Recife Submerso": {
   "en": "Recife Submerso",
-  "ctx": "src/data/zonas/A-RS.ts:47 · campo nome | src/ui/telas/mapa-dados.ts:101 · L()"
+  "ctx": "src/data/zonas/A-RS.ts:48 · campo nome | src/ui/telas/mapa-dados.ts:101 · L()"
  },
  "Viveiro do Seu Aroeira": {
   "en": "Seu Aroeira's Aviary",
@@ -1285,19 +1285,19 @@
  },
  "Cerrado Aberto": {
   "en": "Cerrado Aberto",
-  "ctx": "src/data/zonas/B-CE.ts:12 · campo nome | src/ui/telas/mapa-dados.ts:109 · L()"
+  "ctx": "src/data/zonas/B-CE.ts:13 · campo nome | src/ui/telas/mapa-dados.ts:109 · L()"
  },
  "Chapada dos Paredões": {
   "en": "Chapada dos Paredões",
-  "ctx": "src/data/zonas/B-CH.ts:48 · campo nome | src/ui/telas/mapa-dados.ts:115 · L()"
+  "ctx": "src/data/zonas/B-CH.ts:49 · campo nome | src/ui/telas/mapa-dados.ts:115 · L()"
  },
  "Caverna Vulcânica": {
   "en": "Caverna Vulcânica",
-  "ctx": "src/data/zonas/B-CV.ts:27 · campo nome | src/ui/telas/mapa-dados.ts:116 · L()"
+  "ctx": "src/data/zonas/B-CV.ts:59 · campo nome | src/ui/telas/mapa-dados.ts:116 · L()"
  },
  "Floresta Ancestral": {
   "en": "Floresta Ancestral",
-  "ctx": "src/data/zonas/B-FA.ts:49 · campo nome | src/ui/telas/mapa-dados.ts:129 · L()"
+  "ctx": "src/data/zonas/B-FA.ts:50 · campo nome | src/ui/telas/mapa-dados.ts:129 · L()"
  },
  "Lagoa Gelada": {
   "en": "Lagoa Gelada",
@@ -1309,35 +1309,35 @@
  },
  "Estrada Vermelha": {
   "en": "Estrada Vermelha",
-  "ctx": "src/data/zonas/B-R2.ts:43 · campo nome | src/ui/telas/mapa-dados.ts:113 · L()"
+  "ctx": "src/data/zonas/B-R2.ts:44 · campo nome | src/ui/telas/mapa-dados.ts:113 · L()"
  },
  "Trilha da Roda": {
   "en": "Trilha da Roda",
-  "ctx": "src/data/zonas/B-R3.ts:62 · campo nome | src/ui/telas/mapa-dados.ts:118 · L()"
+  "ctx": "src/data/zonas/B-R3.ts:63 · campo nome | src/ui/telas/mapa-dados.ts:118 · L()"
  },
  "Subida da Serra": {
   "en": "Subida da Serra",
-  "ctx": "src/data/zonas/B-R4.ts:52 · campo nome | src/ui/telas/mapa-dados.ts:123 · L()"
+  "ctx": "src/data/zonas/B-R4.ts:53 · campo nome | src/ui/telas/mapa-dados.ts:123 · L()"
  },
  "Caminho das Névoas": {
   "en": "Caminho das Névoas",
-  "ctx": "src/data/zonas/B-R5.ts:60 · campo nome | src/ui/telas/mapa-dados.ts:127 · L()"
+  "ctx": "src/data/zonas/B-R5.ts:61 · campo nome | src/ui/telas/mapa-dados.ts:127 · L()"
  },
  "Túnel Alagado": {
   "en": "Túnel Alagado",
-  "ctx": "src/data/zonas/B-TA.ts:29 · campo nome | src/ui/telas/mapa-dados.ts:120 · L()"
+  "ctx": "src/data/zonas/B-TA.ts:30 · campo nome | src/ui/telas/mapa-dados.ts:120 · L()"
  },
  "Vale do Veneno": {
   "en": "Vale do Veneno",
-  "ctx": "src/data/zonas/B-VV.ts:51 · campo nome | src/ui/telas/mapa-dados.ts:122 · L()"
+  "ctx": "src/data/zonas/B-VV.ts:52 · campo nome | src/ui/telas/mapa-dados.ts:122 · L()"
  },
  "Porto Pantaneiro": {
   "en": "Porto Pantaneiro",
-  "ctx": "src/data/zonas/B9-posto.ts:4 · postoGuardiao() | src/data/zonas/B9-venda.ts:4 · venda() | src/data/zonas/B9.ts:32 · campo nome | +1"
+  "ctx": "src/data/zonas/B9-posto.ts:4 · postoGuardiao() | src/data/zonas/B9-venda.ts:4 · venda() | src/data/zonas/B9.ts:33 · campo nome | +1"
  },
  "Pico Pingorama": {
   "en": "Pico Pingorama",
-  "ctx": "src/data/zonas/PP-posto.ts:4 · postoGuardiao() | src/data/zonas/PP-venda.ts:4 · venda() | src/data/zonas/PP.ts:60 · campo nome | +1"
+  "ctx": "src/data/zonas/PP-posto.ts:4 · postoGuardiao() | src/data/zonas/PP-venda.ts:4 · venda() | src/data/zonas/PP.ts:61 · campo nome | +1"
  },
  "O lugar \"{zona}\" não foi encontrado neste pacote do jogo.": {
   "en": "The place \"{zona}\" wasn't found in this game package.",
@@ -1373,63 +1373,63 @@
  },
  "Chuva": {
   "en": "Rain",
-  "ctx": "src/ui/hud.ts:18 · campo nome"
+  "ctx": "src/ui/hud.ts:19 · campo nome"
  },
  "Garoa": {
   "en": "Drizzle",
-  "ctx": "src/ui/hud.ts:19 · campo nome"
+  "ctx": "src/ui/hud.ts:20 · campo nome"
  },
  "Névoa": {
   "en": "Fog",
-  "ctx": "src/ui/hud.ts:20 · campo nome"
+  "ctx": "src/ui/hud.ts:21 · campo nome"
  },
  "Poeira": {
   "en": "Dust",
-  "ctx": "src/ui/hud.ts:21 · campo nome"
+  "ctx": "src/ui/hud.ts:22 · campo nome"
  },
  "Sol forte": {
   "en": "Harsh sun",
-  "ctx": "src/ui/hud.ts:22 · campo nome"
+  "ctx": "src/ui/hud.ts:23 · campo nome"
  },
  "Facão": {
   "en": "Machete",
-  "ctx": "src/ui/hud.ts:26 · campo nome | src/world/vivo.ts:56 · campo nome"
+  "ctx": "src/ui/hud.ts:35 · campo nome | src/world/vivo.ts:56 · campo nome"
  },
  "Remo": {
   "en": "Paddle",
-  "ctx": "src/ui/hud.ts:26 · campo nome | src/world/vivo.ts:57 · campo nome"
+  "ctx": "src/ui/hud.ts:35 · campo nome | src/world/vivo.ts:57 · campo nome"
  },
  "Força": {
   "en": "Strength",
-  "ctx": "src/ui/hud.ts:26 · campo nome | src/ui/telas/gincana.ts:370 | src/ui/telas/gincana.ts:407 · escolher() | +1"
+  "ctx": "src/ui/hud.ts:35 · campo nome | src/ui/telas/gincana.ts:370 | src/ui/telas/gincana.ts:407 · escolher() | +1"
  },
  "Lampião": {
   "en": "Lantern",
-  "ctx": "src/ui/hud.ts:26 · campo nome | src/world/vivo.ts:59 · campo nome"
+  "ctx": "src/ui/hud.ts:35 · campo nome | src/world/vivo.ts:59 · campo nome"
  },
  "Quebra-pedra": {
   "en": "Rock Smash",
-  "ctx": "src/ui/hud.ts:26 · campo nome | src/world/vivo.ts:60 · campo nome"
+  "ctx": "src/ui/hud.ts:35 · campo nome | src/world/vivo.ts:60 · campo nome"
  },
  "Escalar": {
   "en": "Climb",
-  "ctx": "src/ui/hud.ts:27 · campo nome | src/world/vivo.ts:61 · campo nome"
+  "ctx": "src/ui/hud.ts:36 · campo nome | src/world/vivo.ts:61 · campo nome"
  },
  "Cachoeira": {
   "en": "Waterfall",
-  "ctx": "src/ui/hud.ts:27 · campo nome | src/world/vivo.ts:62 · campo nome"
+  "ctx": "src/ui/hud.ts:36 · campo nome | src/world/vivo.ts:62 · campo nome"
  },
  "Mergulho": {
   "en": "Dive",
-  "ctx": "src/ui/hud.ts:27 · campo nome | src/world/vivo.ts:63 · campo nome"
+  "ctx": "src/ui/hud.ts:36 · campo nome | src/world/vivo.ts:63 · campo nome"
  },
  "Voo": {
   "en": "Flight",
-  "ctx": "src/ui/hud.ts:27 · campo nome | src/world/vivo.ts:64 · campo nome"
+  "ctx": "src/ui/hud.ts:36 · campo nome | src/world/vivo.ts:64 · campo nome"
  },
  "Faro": {
   "en": "Scent",
-  "ctx": "src/ui/hud.ts:27 · campo nome | src/world/vivo.ts:65 · campo nome"
+  "ctx": "src/ui/hud.ts:36 · campo nome | src/world/vivo.ts:65 · campo nome"
  },
  "Pena": {
   "en": "Feather",
@@ -3409,11 +3409,11 @@
  },
  "Tt": {
   "en": "Tt",
-  "ctx": "src/world/cena.ts:128"
+  "ctx": "src/world/cena.ts:124"
  },
  "conj per-": {
   "en": "conj per-",
-  "ctx": "src/world/cena.ts:148"
+  "ctx": "src/world/cena.ts:146"
  },
  "Sua cama. A colcha de estrela foi a vó que costurou.": {
   "en": "Your bed. Grandma sewed the star quilt.",
@@ -3445,31 +3445,31 @@
  },
  "{JOGADOR} ficou sem criaturas para lutar!\nVocê corre até o último Posto Guardião…": {
   "en": "{JOGADOR} has no creatures left to fight!\nYou rush back to the last Guardian Post…",
-  "ctx": "src/world/encontros.ts:54 · falar()"
+  "ctx": "src/world/encontros.ts:56 · falar()"
  },
  "Sua equipe foi curada. Cuide bem dela!": {
   "en": "Your team has been healed. Take good care of it!",
-  "ctx": "src/world/encontros.ts:61 · falar()"
+  "ctx": "src/world/encontros.ts:63 · falar()"
  },
  "{nome} fugiu ferida e não foi mais vista.": {
   "en": "{nome} fled wounded and was never seen again.",
-  "ctx": "src/world/encontros.ts:104 · avisar()"
+  "ctx": "src/world/encontros.ts:106 · avisar()"
  },
  "A criatura": {
   "en": "The creature",
-  "ctx": "src/world/encontros.ts:104 · campo nome | src/world/encontros.ts:105 · campo nome | src/world/mecanicas/safari.ts:65"
+  "ctx": "src/world/encontros.ts:106 · campo nome | src/world/encontros.ts:107 · campo nome | src/world/mecanicas/safari.ts:65"
  },
  "{nome} sumiu na mata…": {
   "en": "{nome} vanished into the forest…",
-  "ctx": "src/world/encontros.ts:105 · avisar()"
+  "ctx": "src/world/encontros.ts:107 · avisar()"
  },
  "Opa! O ovo está se mexendo…\fNasceu {n}!": {
   "en": "Oh! The egg is moving…\f{n} hatched!",
-  "ctx": "src/world/encontros.ts:122 · falar()"
+  "ctx": "src/world/encontros.ts:124 · falar()"
  },
  "O cheiro da Fumaça de Andiroba se dissipou.": {
   "en": "The Andiroba Smoke's scent has faded.",
-  "ctx": "src/world/encontros.ts:126 · avisar()"
+  "ctx": "src/world/encontros.ts:128 · avisar()"
  },
  "Notícia quentinha do mato: hoje tem enxame de {especieNome} no capim da {zonaNome}! Quem tiver cuia sobrando, é a hora.": {
   "en": "Hot news from the bush: today there's a swarm of {especieNome} in the grass at {zonaNome}! If you've got spare gourds, now's the time.",
@@ -3509,23 +3509,23 @@
  },
  "{nome} acendeu o Lampião!": {
   "en": "{nome} lit the Lantern!",
-  "ctx": "src/world/index.ts:50 · avisar()"
+  "ctx": "src/world/index.ts:52 · avisar()"
  },
  "Nenhuma criatura da equipe consegue acender o Lampião.": {
   "en": "No creature in your team can light the Lantern.",
-  "ctx": "src/world/index.ts:51 · avisar()"
+  "ctx": "src/world/index.ts:53 · avisar()"
  },
  "Está escuro demais.": {
   "en": "It's too dark.",
-  "ctx": "src/world/index.ts:51 · avisar()"
+  "ctx": "src/world/index.ts:53 · avisar()"
  },
  "zona desconhecida: ": {
   "en": "zona desconhecida: ",
-  "ctx": "src/world/index.ts:66"
+  "ctx": "src/world/index.ts:86"
  },
  "O módulo de batalha ainda não está disponível.": {
   "en": "The battle module isn't available yet.",
-  "ctx": "src/world/index.ts:247 · falar()"
+  "ctx": "src/world/index.ts:274 · falar()"
  },
  "{classe} {nome} deixou o número no seu Rádio Cipó!": {
   "en": "{classe} {nome} left their number on your Rádio Cipó!",
@@ -3665,22 +3665,22 @@
  },
  "sem id": {
   "en": "sem id",
-  "ctx": "src/world/zonas.ts:22"
+  "ctx": "src/world/zonas.ts:25"
  },
  "grade vazia": {
   "en": "grade vazia",
-  "ctx": "src/world/zonas.ts:23"
+  "ctx": "src/world/zonas.ts:26"
  },
  "primeira linha da grade vazia": {
   "en": "primeira linha da grade vazia",
-  "ctx": "src/world/zonas.ts:25"
+  "ctx": "src/world/zonas.ts:28"
  },
  "sem a lista de warps": {
   "en": "sem a lista de warps",
-  "ctx": "src/world/zonas.ts:28"
+  "ctx": "src/world/zonas.ts:31"
  },
  "Caminho em obras: esta passagem ainda não leva a lugar nenhum.": {
   "en": "Under construction: this path doesn't lead anywhere yet.",
-  "ctx": "src/world/zonas.ts:33"
+  "ctx": "src/world/zonas.ts:36"
  }
 }

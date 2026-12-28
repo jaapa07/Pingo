@@ -665,11 +665,11 @@
  },
  "Você ganhou {premio} patacas!": {
   "en": "You won {premio} patacas!",
-  "ctx": "src/battle/index.ts:93 · campo texto"
+  "ctx": "src/battle/index.ts:95 · campo texto"
  },
  "{classe} {nome}": {
   "en": "{classe} {nome}",
-  "ctx": "src/battle/index.ts:125 · campo nome | src/data/eventos/regras.ts:76 · campo nome | src/data/eventos/regras.ts:100 · campo nome | +5"
+  "ctx": "src/battle/index.ts:127 · campo nome | src/data/eventos/regras.ts:76 · campo nome | src/data/eventos/regras.ts:100 · campo nome | +5"
  },
  "FX desconhecido: ": {
   "en": "FX desconhecido: ",

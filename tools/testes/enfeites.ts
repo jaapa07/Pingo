@@ -7,6 +7,7 @@ import { CATALOGO_EXTERIOR } from '../../src/data/catalogo-objetos';
 import { CATALOGO_PROPS } from '../../src/data/catalogo-props';
 import { CATALOGO_INTERIOR } from '../../src/data/catalogo-interiores';
 import { ORIGINAIS } from '../../src/data/zonas/_enfeites';
+import { blocos, cadaComando, carregar } from '../verify/dados';
 
 const DIR = join(import.meta.dirname, '../../src/data/zonas');
 /** peças altas mas vazadas: dá para ver quem está atrás */
@@ -49,5 +50,11 @@ for (const arq of readdirSync(DIR).filter((a) => !a.startsWith('_') && readFileS
   for (const k of a) { const x = k % W, y = (k / W) | 0; if (!b.has(k) && !cobertos.has(k) && !'Tb'.includes(z.mapaChars[y][x])) { erros++; if (erros < 20) console.log(`✗ ${z.id}: (${x}, ${y}) ficou preso`); } }
   for (const [q, l] of [['warp', z.warps], ['pessoa', z.npcs ?? []], ['item', z.itens ?? []]] as const) for (const p of l) if (cobertos.has(p.y * W + p.x) || z.mapaChars[p.y][p.x] !== o.mapaChars[p.y][p.x]) { erros++; console.log(`✗ ${z.id}: ${q} em (${p.x}, ${p.y}) coberto`); }
 }
-console.log(`${erros ? '✗' : '✔'} enfeites: ${total} zonas, ${pecas} peças novas, ${erros} erro(s)`);
+// chegar por porta, voo, barco ou evento nunca pode pôr o jogador em cima de uma peça
+const d = await carregar(), livre = (id: string, x: number, y: number) => { const z = d.zonas.get(id); if (!z) return true; const { w, b } = blocos(z); const c = z.mapaChars[y]?.[x] ?? '#'; return '~dw'.includes(c) || (!b[y * w + x] && !'#TtbfM '.includes(c)) || z.warps.some((k) => k.x === x && k.y === y); };
+let destinos = 0;
+const confere = (de: string, id: string, x: number, y: number) => { destinos++; if (!livre(id, x, y)) { erros++; console.log(`✗ ${id}: ${de} leva a (${x}, ${y}), que está ocupado`); } };
+for (const z of d.zonas.values()) { if (z.id.startsWith('_')) continue; for (const w of z.warps) confere(`passagem de ${z.id}`, w.para.zona, w.para.x, w.para.y); if (z.pouso) confere('pouso', z.id, z.pouso[0], z.pouso[1]); }
+for (const ev of d.eventos.values()) if (!ev.id.startsWith('teste')) cadaComando(ev.passos, (c) => { if (c[0] === 'warp') confere(`evento ${ev.id}`, String(c[1]), Number(c[2]), Number(c[3])); });
+console.log(`${erros ? '✗' : '✔'} enfeites: ${total} zonas, ${pecas} peças novas, ${destinos} destinos, ${erros} erro(s)`);
 if (erros) process.exit(1);

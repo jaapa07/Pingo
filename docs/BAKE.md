@@ -1,6 +1,8 @@
 # BAKE.md — tiles, catálogo e bake dos mapas (detalhes além de ZONAS.md)
 
-Rodar: `npx tsx tools/bake-maps.ts [id|prefixo* ...] [--previa] [--so-tiles]` (`npm run bake` = tudo).
+Rodar: `npx tsx tools/bake-maps.ts [id|prefixo* ...] [--previa] [--so-tiles] [--sem-interior]` (`npm run bake` = tudo). Zonas
+diferentes podem ser assadas em processos paralelos; com o `vite` aberto, reinicie-o depois (ele perde os arquivos trocados
+e o mapa aparece em blocos lisos). `--sem-interior` serve só para prévia de zona aberta enquanto os interiores são editados.
 `--previa` grava `tools/.cache/previa/<id>-dia.png` e `-noite.png` (zona inteira, chão + camada alta) para conferir a olho:
 `ffmpeg -v error -y -i tools/.cache/previa/<id>-dia.png -vf "scale=iw*3:ih*3:flags=neighbor" -update 1 x.png`.
 O bake assa TODO arquivo de `src/data/zonas/*.ts` cujo `export default` tenha `mapaChars` (inclusive `_demo-*` e `_teste-*`); um arquivo que não carrega no Node vira aviso, não derruba o resto.
@@ -17,9 +19,16 @@ O bake assa TODO arquivo de `src/data/zonas/*.ts` cujo `export default` tenha `m
 - `public/assets/tiles/<nome>.png` + `.json`: todas as peças, um bloco por período empilhado na ordem de `periodos` (`alturaPeriodo` px cada); `pecas[nome] = { x, y, w, h, quadros }` (quadros lado a lado). O jogo precisa de: `din-c` (cipó), `din-p` (pedregulho), `din-r` (rocha rachada), `grama-passagem` (2 quadros, metade da frente da moita para desenhar sobre os pés) e, se quiser, `arvore-<especie>`.
 
 ## Autotile (tools/scenery/exterior/compositor.ts)
-- Chão em camadas por prioridade: base `. , "` < `;` < `:` < `%` < `+` < `l` < `g` < `x` < água `~ d w` (e `=` sobre água). A borda é desenhada DENTRO do tile de maior prioridade, com ondulação fixa por posição e cantos arredondados (caminho `reta` = calçada com filete).
-- Margem de água: barranco e sombra na margem norte, espuma animada nas outras; longe da margem (2 tiles) vira "mar aberto" com ondas escuras. `d` = mancha funda com bolhas; `w` = cascata de 4 quadros com crista e espuma no pé.
-- `#`: topo de rocha com filete de luz + face de paredão no tile cuja vizinhança sul é livre; projeta sombra no chão ao sul e a leste. `e` = face com trepadeira. Espaço = preto `#0b0a14`.
+- Chão em camadas por prioridade: base `. , "` < `;` < `:` < `%` < `+` < `l` < `g` < `x` < água `~ d w` (e `=` sobre água).
+- **Chão por pixel** (`mapearSolos`): a classe de cada pixel é a que pesa mais numa janela gaussiana em volta, lida num ponto
+  deslocado por ruído; caminhos, praias e lagos serpenteiam. Piso, calçada reta (`caminho` com borda `reta` em cidade), ponte,
+  porta, saída e borda do mapa seguem exatos. **A colisão continua a do tile.**
+- **Luz e relevo** (`tonalizar`, `relevo.ts`): manchas de sol e sombra na grama, trilha batida, areia molhada, água rasa, rocha
+  em placas que escurece no miolo do maciço. Os tons derivam da paleta, então mudam sozinhos com o período.
+- Margem de água: barranco e sombra na margem norte, espuma animada nas outras e no pé das rochas; longe da margem vira "mar aberto". `d` = mancha funda com bolhas; `w` = cascata de 4 quadros. Rios de cor própria (Encontro das Águas): `aguas.ts`.
+- `#` (`recorte`, `pintarRochas`): a beira entra até ~6 px no tile (o chão vizinho aparece), cantos livres são redondos, o beiço
+  ondula e sobe nos maciços de 3+ linhas, a vegetação do bioma pende da face; sombra no chão ao sul e a leste. Junto de `x = +` e na
+  parede de escalar `e` a beira é exata. Mureta de 1 linha mostra topo e face (na caverna, só face). Espaço = preto `#0b0a14`.
 - Objetos de 1 tile (`T t b f c p r v < > C o M`) herdam o chão mais comum dos 8 vizinhos (coqueiro na areia fica sobre areia).
 - `T`/`t`: sprite com a base no tile; tudo acima do topo do tile vai para a camada alta; sombra elíptica no chão. `f` liga-se às cercas vizinhas. `=` escolhe o sentido das tábuas e põe guarda-corpo onde encosta em água.
 - **`c`, `p`, `r` NÃO são assados** (somem/andam no jogo): o chão sob eles é assado e a posição vai em `zona.json.dinamicos`; o motor desenha o sprite `din-*` do tilesheet. Canteiro `C` é assado vazio (a planta é do motor).
@@ -30,7 +39,9 @@ O bake assa TODO arquivo de `src/data/zonas/*.ts` cujo `export default` tenha `m
 - Períodos: `manha dia tarde noite`; só `dia` quando o tileset tem `periodos: false` (caverna, submerso) ou a zona é `interior | caverna | ginasio | dungeon`.
 - `zona.json`: `{ id, tileset, largura, altura (tiles; também w, h), tile: 16, chunk: 160 (px), chunkTiles: 10, colunas, linhas, periodos, quadros: 4 (= animQuadros), animMs: 250, chunks: [{ cx, cy, alto, anim }], gramaAlta: [[x, y]…], dinamicos: [{ c, x, y }…], luzes: [[xPx, yPx, raio]…] }`.
 
-## Catálogo (`src/data/catalogo-objetos.ts` → `CATALOGO_EXTERIOR`)
+## Catálogo (`src/data/catalogo-objetos.ts` + `catalogo-props.ts` → `CATALOGO_EXTERIOR`)
+Props de vila, campo, gruta e fundo do mar ficam em `catalogo-props.ts` (pintores em `tools/scenery/exterior/props.ts`); peças
+cerimoniais e de lava, no fim de `objetos.ts`; fachadas de ginásio, em `ginasios.ts`. Nome não pode repetir o de um móvel de interior.
 `{ w, h, alto, colisao, porta?, animado?, luz?, desc }`. Objeto em (x, y) ocupa x..x+w−1 e y−h+1..y; `colisao` tem `h` linhas de cima para baixo (`#` bloqueia, `.` livre); `porta: [dx, dy]` → tile (x+dx, y−dy), sempre livre. O sprite tem (w·16)×((h+alto)·16) px; as `alto·16` linhas de cima vão para a camada alta. Árvores do catálogo podem passar da largura da célula (ficam centradas). `ginasio` aceita `cor: '#escuro,#base,#claro'` no spawn para a cor do tema e `tema: 'vento'` para a fachada (tools/scenery/exterior/ginasios.ts; sem `tema`, sai o templo de pedra).
 O bake junta qualquer export de `src/data/catalogo-interiores.ts` que seja mapa nome → `{ w, h, alto }`.
 

@@ -18,7 +18,7 @@ async function carregar(g: Record<string, () => Promise<unknown>>, cada: (v: unk
 const porTreinador = (v: unknown) => { const t = v as TreinadorDef; if (t && typeof t === 'object' && typeof t.id === 'string' && Array.isArray(t.equipe)) _trein.set(t.id, t); };
 /** resolve quando as zonas e os treinadores estiverem na memória (as telas chamam antes de precisar deles) */
 export const dadosProntos: Promise<void> = Promise.all([
-  carregar(gz, (v) => { if (v && typeof v === 'object' && Array.isArray((v as ZonaDef).mapaChars)) { _zonas.set((v as ZonaDef).id, v as ZonaDef); _hab = undefined; } }),
+  carregar(gz, (v) => { if (v && typeof v === 'object' && 'mapaChars' in v) { _zonas.set((v as ZonaDef).id, v as ZonaDef); _hab = undefined; } }),
   carregar(gt, (v) => { if (Array.isArray(v)) v.forEach(porTreinador); else porTreinador(v); }),
 ]).then(() => undefined);
 export const zona = (id: string): ZonaDef | undefined => _zonas.get(id);

@@ -89,6 +89,7 @@ async function carregar(id: string, x: number, y: number, dir: Dir) {
   M.pronto = false;
   sairVida(); limparNpcs(); M.vigias.length = 0; M.extras = [];
   const zv = new ZonaViva(def), s = jogo.save;
+  if (!['interior', 'ginasio'].includes(def.tipo)) [x, y] = zv.livrePerto(x, y);
   await cena.montar(zv, periodo(), M.debugForcado);
   await cena.preCarregar(x * TILE + 8, y * TILE + 8, periodo());
   M.zv = zv;

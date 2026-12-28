@@ -56,8 +56,13 @@ export const vida = (...l: [string, number, number, string?][]): ObjetoSpawn[] =
 
 /** zonas como foram desenhadas, para o teste comparar */
 export const ORIGINAIS = new Map<string, ZonaDef>();
+/** a zona decorada; a conta só é feita quando alguém lê a grade ou os objetos dela (abrir o jogo não paga por 49 mapas) */
 export function enfeitar(z: ZonaDef): ZonaDef {
   ORIGINAIS.set(z.id, z);
+  let d: ZonaDef | undefined; const pronta = () => (d ??= decorar(z));
+  return { ...z, get mapaChars() { return pronta().mapaChars; }, get objetos() { return pronta().objetos; } };
+}
+function decorar(z: ZonaDef): ZonaDef {
   const bio = BIOMAS[z.tileset], toca = TOCAS[z.tileset]; if (!bio && !toca) return z;
   const H = z.mapaChars.length, W = z.mapaChars[0].length, s = semente(z.id), cidade = z.tipo === 'cidade';
   const g = z.mapaChars.map((l) => [...l]), novos: ObjetoSpawn[] = [], fl = new Uint8Array(W * H), intocavel = new Set<number>();

@@ -43,7 +43,7 @@ rodarEvento(id: string): Promise<void>; rodarPassos(passos: Comando[]): Promise<
 registrarComando(nome: string, fn: (args: unknown[]) => Promise<void> | void): void; // extensões (ginásios)
 registrarMecanica(zonaId: string, m: { entrar?(): void; passo?(x, y): boolean | void; interagir?(x, y): boolean | void; sair?(): void }): void; // quebra-cabeças de ginásio
 ```
-- Render: chunks do bake (`chao`, `anim`, `alto`) + sprites ordenados por `y`. Câmera centrada no jogador, presa aos limites, em px inteiros. Grama alta: sprite de passagem sobre os pés. Período: crossfade de 1 s entre conjuntos de chunks. Clima: camadas de sprites. Escuro/névoa: máscara em tiles de sombra (pixel art, sem blur).
+- Render: chunks do bake (`chao`, `anim`, `alto`) + sprites ordenados por `y`. Câmera centrada no jogador, presa aos limites, em px inteiros. Grama alta: sprite de passagem sobre os pés. Período: crossfade de 1 s entre conjuntos de chunks. Tempo: ladrilhos de chuva, nuvem, neblina… em `<canvas>` pintados uma vez e movidos por `transform` (`ceu.ts`). Escuro/névoa: `<canvas>` de borda pontilhada com um clarão no jogador e outros nas luzes da zona (`trevas.ts`). Bichos e pétalas: `vida.ts`, na camada `.ar` (acima das copas) ou entre os sprites.
 - Movimento: andar 16 px em 16 quadros (correr com B: 8 quadros; bike: 5), colisão pela legenda de `docs/ZONAS.md` + catálogo de objetos + NPCs; saliências; gelo; correnteza; Amuletos (pergunta "Usar o Facão?" e animação da criatura da equipe do tipo certo — spec 4.4).
 - Encontros (spec 6.3): por passo em `"`/`%`/água; pesca; árvore; rocha; repelente; lendários errantes.
 - Treinadores: linha de visão, "!" e aproximação; derrotados ficam marcados por flag.
