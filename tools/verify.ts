@@ -190,7 +190,7 @@ if (quer('pacote')) await medir('pacote', 'Arquivos do jogo no pacote publicado 
 if (OFFLINE && quer('offline')) await medir('offline', 'Pacote offline e atualização no navegador (Playwright)', offline);
 if (quer('dist')) await medir('dist', 'Pacote dist/ e PWA', () => dist(pastaDist, !!limpo?.dist));
 
-const ORDEM = ['tsc', 'batalha', 'zonas-a1', 'zonas-a2', 'zonas-b1', 'zonas-b2-sul', 'zonas-b2-norte', 'palavras', 'integridade', 'i18n', 'progressao', 'progressao-b', 'demo', 'niveis', 'sprites', 'limpo', 'pacote', 'offline', 'dist'];
+const ORDEM = ['tsc', 'batalha', 'zonas-a1', 'zonas-a2', 'zonas-b1', 'zonas-b2-sul', 'zonas-b2-norte', 'enfeites', 'servicos', 'palavras', 'integridade', 'i18n', 'progressao', 'progressao-b', 'demo', 'niveis', 'sprites', 'limpo', 'pacote', 'offline', 'dist'];
 linhas.sort((x, y) => ORDEM.indexOf(x.id) - ORDEM.indexOf(y.id));
 for (const l of linhas) {
   const marca = l.erros.length ? '✗ FALHOU' : l.avisos.length ? '✓ ok (com avisos)' : '✓ ok';

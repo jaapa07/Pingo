@@ -1,19 +1,18 @@
 /**
  * Céu do mapa: o tempo desenhado por cima da cena — chuva, garoa, neve, neblina, poeira, raios de sol e a sombra das
- * nuvens correndo no chão. Cada camada é um <canvas> um pouco maior que a tela, pintado UMA vez com um ladrilho que se
- * repete; depois disso só o `transform` muda, então quem trabalha é a placa de vídeo (leve no celular). Tudo em pixels
- * inteiros, com borda pontilhada e sem desfoque. O que chove de verdade em batalha é assunto de `ZonaDef.clima`.
+ * nuvens correndo no chão. Cada camada é uma `<img>` um pouco maior que a tela, montada UMA vez com um ladrilho que se
+ * repete (`imagem`, pixel.ts); depois disso só o `transform` muda, então quem trabalha é a placa de vídeo (leve no celular).
+ * Tudo em pixels inteiros, com borda pontilhada e sem desfoque. O que chove de verdade em batalha é assunto de `ZonaDef.clima`.
  */
 import type { ClimaId, Periodo } from '../core/tipos';
 import { TELA_W, TELA_H } from '../core/tipos';
 import { jogo } from '../core/estado';
 import { cosmetico } from '../core/rng';
-import { type Pix, pixRespingo } from './pixel';
+import { type Pix, type Rgba, imagem, pixRespingo } from './pixel';
 
-type Rgba = readonly [r: number, g: number, b: number, a: number];
 /** cor do pixel (x, y) do ladrilho, ou null para transparente */
 type Pinta = (x: number, y: number) => Rgba | null;
-interface Camada { el: HTMLCanvasElement; w: number; h: number; x: number; y: number; vx: number; vy: number; /** quanto acompanha o mapa: 1 = presa ao chão, 0 = presa à tela */ cx: number; cy: number; /** balanço lateral em px (neve) */ onda: number }
+interface Camada { el: HTMLImageElement; w: number; h: number; x: number; y: number; vx: number; vy: number; /** quanto acompanha o mapa: 1 = presa ao chão, 0 = presa à tela */ cx: number; cy: number; /** balanço lateral em px (neve) */ onda: number }
 export interface ModoCeu { periodo: Periodo; /** neva em vez de garoar */ frio: boolean; /** fora de casa e de caverna */ aberto: boolean }
 
 const MAT = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -25,16 +24,16 @@ const volta = (v: number, n: number): number => ((v % n) + n) % n;
 
 /** mancha feita de bolhas que se emenda nas bordas do ladrilho: 1 no miolo, 0 fora */
 function bolhas(w: number, h: number, bs: [x: number, y: number, rx: number, ry: number][], semente: number): (x: number, y: number) => number {
-  const passo = 16, nx = w / passo, ny = h / passo, g = Array.from({ length: nx * ny }, (_, i) => sorte(i + semente));
+  const passo = 16, nx = w / passo, ny = h / passo, g = Array.from({ length: nx * ny }, (_, i) => sorte(i + semente)), m = new Float32Array(w * h);
   const rugas = (x: number, y: number) => {
     const u = x / passo, v = y / passo, i = Math.floor(u), j = Math.floor(v), s = (t: number) => t * t * (3 - 2 * t), a = s(u - i), b = s(v - j), q = (p: number, r: number) => g[volta(r, ny) * nx + volta(p, nx)];
     return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b;
   };
-  return (x, y) => {
-    let m = 0;
-    for (const [bx, by, rx, ry] of bs) { const dx = Math.min(volta(x - bx, w), volta(bx - x, w)) / rx, dy = Math.min(volta(y - by, h), volta(by - y, h)) / ry, d = 1 - Math.hypot(dx, dy); if (d > m) m = d; }
-    return m <= 0 ? 0 : Math.min(1, Math.max(0, m * 1.5 + (rugas(x, y) - 0.5) * 0.55));
-  };
+  // cada bolha só mexe no retângulo dela
+  for (const [bx, by, rx, ry] of bs) for (let dy = -ry; dy <= ry; dy++) for (let dx = -rx; dx <= rx; dx++) {
+    const d = 1 - Math.sqrt((dx / rx) ** 2 + (dy / ry) ** 2), i = volta(by + dy, h) * w + volta(bx + dx, w); if (d > m[i]) m[i] = d;
+  }
+  return (x, y) => { const v = m[y * w + x]; return v <= 0 ? 0 : Math.min(1, Math.max(0, v * 1.5 + (rugas(x, y) - 0.5) * 0.55)); };
 }
 /** riscos ou flocos soltos: cada um ocupa os pixels dados em `forma`, com repetição nas bordas */
 function soltos(w: number, h: number, n: number, semente: number, forma: (i: number) => [number, number, Rgba][]): Pinta {
@@ -60,9 +59,9 @@ export const LADRILHOS: Record<string, [w: number, h: number, () => Pinta]> = {
     // feixes inclinados que nascem no alto e se desfazem antes do chão
     const fx = [[20, 26, 1], [88, 12, 0.7], [170, 40, 1], [262, 16, 0.8], [330, 30, 0.95], [420, 14, 0.7]];
     return (x, y) => {
-      const u = volta(x + y * 0.62, 480);
+      let u = x + y * 0.62; if (u >= 480) u -= 480;
       for (const [x0, l, forca] of fx) {
-        const d = volta(u - x0, 480); if (d >= l) continue;
+        const d = u < x0 ? u - x0 + 480 : u - x0; if (d >= l) continue;
         const borda = Math.min(1, Math.min(d + 1, l - d) / 4), v = borda * forca * Math.max(0, 1 - y / (TELA_H * 0.92));
         return v > 0.62 ? RAIO : ponto(x, y, v * 1.5) ? RAIO2 : null;
       }
@@ -86,15 +85,16 @@ export const LADRILHOS: Record<string, [w: number, h: number, () => Pinta]> = {
   'poeira-longe': [160, 128, () => soltos(160, 128, 46, 29, (i) => Array.from({ length: 3 + (i % 5) }, (_, k) => [k, k > 3 ? 1 : 0, PO] as [number, number, Rgba]))],
   'poeira-perto': [192, 160, () => soltos(192, 160, 30, 61, (i) => Array.from({ length: 5 + (i % 6) }, (_, k) => [k, k > 6 ? 2 : k > 3 ? 1 : 0, AREIA] as [number, number, Rgba]))],
 };
-const prontos = new Map<string, HTMLCanvasElement>();
-function ladrilho(nome: string): HTMLCanvasElement {
-  let c = prontos.get(nome); if (c) return c;
-  const [w, h, fab] = LADRILHOS[nome], cor = fab();
-  c = document.createElement('canvas'); c.width = w; c.height = h;
-  const ctx = c.getContext('2d')!, im = ctx.createImageData(w, h);
-  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) { const p = cor(x, y); if (p) { im.data[i] = p[0]; im.data[i + 1] = p[1]; im.data[i + 2] = p[2]; im.data[i + 3] = p[3]; } }
-  ctx.putImageData(im, 0, 0); prontos.set(nome, c);
-  return c;
+interface Pronta { src: string; w: number; h: number; larg: number; alt: number }
+const prontos = new Map<string, Pronta>();
+/** o ladrilho repetido até cobrir a tela e mais uma volta inteira: basta empurrar a imagem para ele nunca acabar */
+function ladrilho(nome: string, folga: number): Pronta {
+  let p = prontos.get(nome); if (p) return p;
+  const [w, h, fab] = LADRILHOS[nome], cor = fab(), cores: Rgba[] = [], um = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = cor(x, y); if (!c) continue; let k = cores.indexOf(c); if (k < 0) k = cores.push(c) - 1; um[y * w + x] = k + 1; }
+  const larg = TELA_W + w + folga * 2, alt = TELA_H + h;
+  p = { src: imagem(larg, alt, cores, (x, y) => um[(y % h) * w + (x % w)]), w, h, larg, alt }; prontos.set(nome, p);
+  return p;
 }
 
 /** receita de cada tempo: véu de cor sobre a tela + camadas [ladrilho, vx, vy, cx, cy, onda] em px por quadro */
@@ -131,11 +131,10 @@ export class Ceu {
     if (r.veu) { const v = document.createElement('div'); v.className = 'ceu-veu'; v.style.background = r.veu; g.append(v); }
     // no modo Celular fica só a camada da frente (a de trás é a que menos se nota)
     for (const [nome, vx, vy, cx = 1, cy = 1, onda = 0] of leve && r.camadas.length > 1 ? r.camadas.slice(1) : r.camadas) {
-      const lad = ladrilho(nome), el = document.createElement('canvas'), folga = onda + 1;
-      el.width = TELA_W + lad.width + folga * 2; el.height = TELA_H + lad.height;
-      const ctx = el.getContext('2d')!; ctx.fillStyle = ctx.createPattern(lad, 'repeat')!; ctx.fillRect(0, 0, el.width, el.height);
+      const lad = ladrilho(nome, onda + 1), el = document.createElement('img');
+      el.alt = ''; el.draggable = false; el.width = lad.larg; el.height = lad.alt; el.src = lad.src;
       g.append(el);
-      this.camadas.push({ el, w: lad.width, h: lad.height, x: cosmetico() * lad.width, y: cy ? cosmetico() * lad.height : 0, vx, vy, cx, cy, onda });
+      this.camadas.push({ el, w: lad.w, h: lad.h, x: cosmetico() * lad.w, y: cy ? cosmetico() * lad.h : 0, vx, vy, cx, cy, onda });
     }
     if (suave && (r.veu || this.camadas.length)) { g.style.opacity = '0'; this.el.append(g); void g.offsetWidth; g.style.opacity = '1'; } else this.el.append(g);
     this.molhar(leve ? Math.ceil((r.pingos ?? 0) / 2) : r.pingos ?? 0);

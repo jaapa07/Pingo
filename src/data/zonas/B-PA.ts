@@ -43,7 +43,7 @@ p.t(33, 5, 'z').t(5, 43, 'y').t(36, 13, 'U').t(52, 38, 'V');
 p.t(17, 33, 'N').t(36, 33, 'N').t(22, 39, 'N').t(37, 41, 'N').t(26, 4, 'F').t(19, 4, 'H').t(54, 20, 'G');
 const g = grade('B-PA', p.fim(), {
   O: '.', Z: '.', Y: '~', X: '~', a: '.', n: '.', h: '.', m: ';', '1': '.', '2': '.', '3': '.', '4': '.', '5': '.', '6': '.', '7': '.', '8': '.',
-  i: '.', j: '.', k: '.', q: '.', s: '.', u: '.', L: '.', z: '.', y: '.', U: '.', V: '.', N: '.', F: '.', H: '.', G: '.',
+  i: '.', j: '.', k: ':', q: '.', s: '.', u: '.', L: '.', z: '.', y: '.', U: '.', V: '.', N: '.', F: '.', H: '.', G: '.',
 });
 const placas = [
   placa(g, 'a', 'PANTANAL ALAGADO\nOeste: Cerrado Aberto. Leste, pelas passarelas: Pantanal Grande.\nSul: o ninhal (área interditada pela Boiadeira Zefa).'),

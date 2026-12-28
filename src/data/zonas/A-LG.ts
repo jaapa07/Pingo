@@ -131,7 +131,7 @@ const zona: ZonaDef = {
     ...par('banco', 12, 48), tapete(48, 'ouro', 'n'), tapete(49, 'ouro'), tapete(50, 'ouro'),
     { o: 'estandarte', x: 12, y: 46, cor: 'mar' }, { o: 'estandarte', x: 13, y: 46, cor: 'brasa' }, { o: 'estandarte', x: 17, y: 46, cor: 'nevoa' }, { o: 'estandarte', x: 18, y: 46, cor: 'pampa' }, ...par('vitoria-regia', 8, 48, { flor: true }),
     // terreiro: portão da Liga, medalhão das Oito Insígnias e avenida de estátuas
-    ...par('estandarte', 13, 52, { cor: 'ouro' }), ...par('estatua', 13, 54), { o: 'medalhao', x: 13, y: 60, cor: 'ouro' }, ...par('braseiro', 12, 61, { cor: 'ouro' }), ...par('poste', 9, 57),
+    ...par('estandarte', 13, 52, { cor: 'ouro' }), ...par('estatua', 13, 54), { o: 'medalhao', x: 13, y: 60, cor: 'ouro' }, ...par('braseiro', 12, 61, { cor: 'ouro' }), { o: 'poste', x: 9, y: 57 }, { o: 'poste', x: 20, y: 57 },
     ...par('vitorias-pequenas', 10, 52), ...par('ipe-roxo', 2, 53), { o: 'fonte', x: 2, y: 60 }, { o: 'ipe-amarelo', x: 28, y: 58 },
     // subida
     ...par('coluna', 13, 63), ...par('estandarte', 11, 63, { cor: 'ouro' }), ...par('estatua', 13, 66), ...par('braseiro', 13, 69 - 1, { cor: 'ouro' }), ...par('ipe-roxo', 9, 65), ...par('ipe-amarelo', 8, 68),

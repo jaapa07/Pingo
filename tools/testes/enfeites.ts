@@ -2,7 +2,7 @@
  *  automático ou posto à mão (peças de catalogo-props), e acusa peça em cima de peça, de água ou de parede. */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ZonaDef } from '../../src/core/tipos';
+import type { Comando, ZonaDef } from '../../src/core/tipos';
 import { CATALOGO_EXTERIOR } from '../../src/data/catalogo-objetos';
 import { CATALOGO_PROPS } from '../../src/data/catalogo-props';
 import { CATALOGO_INTERIOR } from '../../src/data/catalogo-interiores';
@@ -56,5 +56,16 @@ let destinos = 0;
 const confere = (de: string, id: string, x: number, y: number) => { destinos++; if (!livre(id, x, y)) { erros++; console.log(`✗ ${id}: ${de} leva a (${x}, ${y}), que está ocupado`); } };
 for (const z of d.zonas.values()) { if (z.id.startsWith('_')) continue; for (const w of z.warps) confere(`passagem de ${z.id}`, w.para.zona, w.para.x, w.para.y); if (z.pouso) confere('pouso', z.id, z.pouso[0], z.pouso[1]); }
 for (const ev of d.eventos.values()) if (!ev.id.startsWith('teste')) cadaComando(ev.passos, (c) => { if (c[0] === 'warp') confere(`evento ${ev.id}`, String(c[1]), Number(c[2]), Number(c[3])); });
-console.log(`${erros ? '✗' : '✔'} enfeites: ${total} zonas, ${pecas} peças novas, ${destinos} destinos, ${erros} erro(s)`);
+// cenas em que o jogo anda sozinho com o jogador ignoram colisão: o trajeto inteiro, a partir do gatilho, tem de estar livre
+const PASSO: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], l: [1, 0], o: [-1, 0] }; let trajetos = 0;
+const seguir = (ev: string, passos: Comando[], pos: { z: string; x: number; y: number }, fundo = 0) => {
+  for (const c of passos) {
+    if (c[0] === 'warp') Object.assign(pos, { z: String(c[1]), x: Number(c[2]), y: Number(c[3]) });
+    else if (c[0] === 'se') for (const ramo of [c[2], c[3]]) { if (Array.isArray(ramo)) seguir(ev, ramo as Comando[], { ...pos }, fundo); }
+    else if (c[0] === 'chamar' && fundo < 4) { const e = d.eventos.get(String(c[1])); if (e) seguir(e.id, e.passos, pos, fundo + 1); }
+    else if (c[0] === 'mover' && c[1] === 'jogador') for (const dir of c[2] as string[]) { trajetos++; pos.x += PASSO[dir][0]; pos.y += PASSO[dir][1]; if (!livre(pos.z, pos.x, pos.y)) { erros++; console.log(`✗ ${pos.z}: a cena ${ev} passa por (${pos.x}, ${pos.y}), que está ocupado`); } }
+  }
+};
+for (const z of d.zonas.values()) if (!z.id.startsWith('_')) for (const g of z.gatilhos ?? []) { const e = d.eventos.get(g.script); if (e) seguir(e.id, e.passos, { z: z.id, x: g.x, y: g.y }); }
+console.log(`${erros ? '✗' : '✔'} enfeites: ${total} zonas, ${pecas} peças novas, ${destinos} destinos, ${trajetos} passos de cena, ${erros} erro(s)`);
 if (erros) process.exit(1);

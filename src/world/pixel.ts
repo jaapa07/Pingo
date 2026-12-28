@@ -98,6 +98,33 @@ export function padrao(w: number, h: number, rs: Ret[]): string {
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' shape-rendering='crispEdges'>${corpo}</svg>`)}")`;
 }
 
+/* ------------------------------ imagem grande feita em código ------------------------------ */
+export type Rgba = readonly [r: number, g: number, b: number, a: number];
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+/**
+ * PNG de paleta montado na hora, para as camadas que passam de alguns pixels (tempo e escuridão). `indice` diz a cor de cada
+ * pixel: 0 = transparente, 1 = `cores[0]`… Devolve um `data:` para `<img>` ou máscara CSS; quem estica e move é o navegador.
+ */
+export function imagem(w: number, h: number, cores: readonly Rgba[], indice: (x: number, y: number) => number): string {
+  const n = cores.length + 1, bits = n <= 2 ? 1 : n <= 4 ? 2 : n <= 16 ? 4 : 8, por = 8 / bits, linha = Math.ceil(w / por) + 1, cru = new Uint8Array(linha * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = indice(x, y); if (i) cru[y * linha + 1 + ((x / por) | 0)] |= i << (8 - bits - (x % por) * bits); }
+  const blocos = Math.ceil(cru.length / 65535), z = new Uint8Array(cru.length + blocos * 5 + 6), dv = new DataView(z.buffer);
+  z[0] = 0x78; z[1] = 1; let o = 2, a = 1, b = 0;
+  // sem compressão: a imagem só existe na memória, e assim nem o celular sente
+  for (let i = 0; i < cru.length; i += 65535) { const t = cru.subarray(i, i + 65535); z[o] = i + 65535 >= cru.length ? 1 : 0; dv.setUint16(o + 1, t.length, true); dv.setUint16(o + 3, ~t.length & 65535, true); z.set(t, o + 5); o += 5 + t.length; }
+  for (let i = 0; i < cru.length;) { const f = Math.min(i + 3800, cru.length); for (; i < f; i++) { a += cru[i]; b += a; } a %= 65521; b %= 65521; }
+  dv.setUint32(o, ((b << 16) | a) >>> 0);
+  const pedaco = (tipo: string, d: Uint8Array) => {
+    const p = new Uint8Array(d.length + 12), v = new DataView(p.buffer); v.setUint32(0, d.length); for (let i = 0; i < 4; i++) p[4 + i] = tipo.charCodeAt(i); p.set(d, 8);
+    let c = 0xffffffff; for (let i = 4; i < d.length + 8; i++) c = CRC[(c ^ p[i]) & 255] ^ (c >>> 8);
+    v.setUint32(d.length + 8, (c ^ 0xffffffff) >>> 0); return p;
+  };
+  const cab = new Uint8Array(13), cv = new DataView(cab.buffer); cv.setUint32(0, w); cv.setUint32(4, h); cab[8] = bits; cab[9] = 3;
+  const partes = [Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10), pedaco('IHDR', cab), pedaco('PLTE', Uint8Array.from([0, 0, 0, ...cores.flatMap((c) => c.slice(0, 3))])), pedaco('tRNS', Uint8Array.from([0, ...cores.map((c) => c[3])])), pedaco('IDAT', z), pedaco('IEND', new Uint8Array(0))];
+  let bin = ''; for (const p of partes) for (let i = 0; i < p.length; i += 8192) bin += String.fromCharCode(...p.subarray(i, i + 8192));
+  return 'data:image/png;base64,' + btoa(bin);
+}
+
 let estiloOk = false;
 export function injetarEstilo() {
   if (estiloOk) return; estiloOk = true;
@@ -114,8 +141,9 @@ export function injetarEstilo() {
 .mundo .clima,.mundo .escuro,.mundo .sobre{position:absolute;left:0;top:0;width:320px;height:180px;pointer-events:none;image-rendering:pixelated}
 .mundo .ceu,.mundo .ceu-veu{position:absolute;left:0;top:0;width:320px;height:180px}
 .mundo .ceu{overflow:hidden;transition:opacity 1.6s linear}
-.mundo .ceu canvas{position:absolute;left:0;top:0;image-rendering:pixelated;will-change:transform}
-.mundo .escuro>canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+.mundo .ceu img,.mundo .olho,.mundo .olho *{position:absolute;left:0;top:0;max-width:none;image-rendering:pixelated;will-change:transform}
+.mundo .escuro{overflow:hidden}
+.mundo .olho{overflow:hidden;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .mundo .dbg-t{position:absolute;width:16px;height:16px;box-sizing:border-box}
 .mundo .conj.per-manha .dbg{filter:brightness(1.05) sepia(.25)}
 .mundo .conj.per-tarde .dbg{filter:brightness(.92) sepia(.45) saturate(1.3)}
