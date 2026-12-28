@@ -107,13 +107,15 @@ export function injetarEstilo() {
 .mundo{position:absolute;left:0;top:0;width:320px;height:180px;overflow:hidden;background:#000;image-rendering:pixelated}
 .mundo .cam,.mundo .cam>div,.mundo .conj{position:absolute;left:0;top:0}
 .mundo .cam{will-change:transform}
-.mundo .baixo{z-index:0}.mundo .sprites{z-index:1}.mundo .alto{z-index:2;pointer-events:none}
+.mundo .baixo{z-index:0}.mundo .sprites{z-index:1}.mundo .alto{z-index:2;pointer-events:none}.mundo .ar{z-index:3;pointer-events:none}
 .mundo .conj{transition:opacity 1s linear}
 .mundo .spr,.mundo .pix,.mundo .chunk,.mundo .dbg{position:absolute;left:0;top:0;image-rendering:pixelated;background-repeat:no-repeat}
 .mundo .pix>i{position:absolute;left:-1px;top:-1px;width:1px;height:1px}
 .mundo .clima,.mundo .escuro,.mundo .sobre{position:absolute;left:0;top:0;width:320px;height:180px;pointer-events:none;image-rendering:pixelated}
-.mundo .clima>div{position:absolute;left:0;top:0;width:320px;height:180px;image-rendering:pixelated}
-.mundo .escuro>div{position:absolute;left:0;top:0;image-rendering:pixelated}
+.mundo .ceu,.mundo .ceu-veu{position:absolute;left:0;top:0;width:320px;height:180px}
+.mundo .ceu{overflow:hidden;transition:opacity 1.6s linear}
+.mundo .ceu canvas{position:absolute;left:0;top:0;image-rendering:pixelated;will-change:transform}
+.mundo .escuro>canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
 .mundo .dbg-t{position:absolute;width:16px;height:16px;box-sizing:border-box}
 .mundo .conj.per-manha .dbg{filter:brightness(1.05) sepia(.25)}
 .mundo .conj.per-tarde .dbg{filter:brightness(.92) sepia(.45) saturate(1.3)}

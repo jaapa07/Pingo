@@ -10,7 +10,7 @@ const g = grade('A1', [
   'TTTTTTTTTTTTTTTTTTTNNTTTTTTTTTTTTTTTTTTT',
   'TTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTT',
   'TTTTTTT...,....tTTfGfTTt...,....~~~~~TTT',
-  'TTk.c..........,...::e.........~~~~j~~TT',
+  'TTk.c..........,...::.e........~~~~j~~TT',
   'TTTTT..,...........::..,..::...~~~~~~~TT',
   'TT..........b......::.....::....~~~~~.TT',
   'TT...,.............::::::::1.....,....TT',

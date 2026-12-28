@@ -36,6 +36,8 @@ const lider = (): CriaturaInst | undefined => jogo.save.equipe.find((c) => !c.ov
 export async function lutar(p: PedidoBatalha): Promise<ResultadoBatalha> {
   sfx('encontro');
   await M.cena.piscar(2);
+  // a chuva do mapa continua caindo ao fundo da batalha (só paisagem; clima que vale é o `clima` do pedido)
+  if (!p.clima || p.clima === 'limpo') p.ceu ??= M.cena.tempo;
   const r = await iniciarBatalha(p);
   musica(M.zv.def.musica, true);
   M.passosSeguros = 4;

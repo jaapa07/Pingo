@@ -528,7 +528,7 @@ export function criarTelaBatalha(args: ArgsTelaBatalha): Tela {
     if (pedido.tipo === 'treinador') { pintarBolinhas(); bolinhas[1].el.style.visibility = ''; }
     for (const e of selvagens) await entrar(e, e.criatura, 'pronto');
     pintarBolinhas(); bolinhas[0].el.style.visibility = '';
-    if (b.clima !== 'limpo') palco.definirClima(b.clima);
+    if (b.clima !== 'limpo') palco.definirClima(b.clima); else if (pedido.ceu) palco.definirCeu(pedido.ceu);
     return evs.filter((e) => !selvagens.includes(e as never));
   }
   async function roteiro() {

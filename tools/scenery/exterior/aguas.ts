@@ -11,7 +11,7 @@ import type { ZonaPintada } from './compositor';
 
 interface Rio { margem: number[]; /** [funda, base, clara, espuma] */ oeste: string[]; leste: string[]; espuma: [string, string] }
 const RIOS: Record<string, Rio> = {
-  'X-EA': { margem: MARGEM_ESCURA, oeste: ['#141a30', '#202a44', '#3c5474', '#94b4c8'], leste: ['#a47c58', '#c8a078', '#e0c098', '#fcecd0'], espuma: ['#ffffff', '#ecd8b4'] },
+  'X-EA': { margem: MARGEM_ESCURA, oeste: ['#141a30', '#202a44', '#3c5474', '#94b4c8'], leste: ['#8a6242', '#b0845a', '#d9b185', '#f7e6c6'], espuma: ['#ffffff', '#f0dcb8'] },
 };
 const T = 16;
 export function tingirAguas(zona: ZonaDef, ts: TilesetExterior, z: ZonaPintada): void {

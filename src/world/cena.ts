@@ -1,7 +1,7 @@
 /**
  * Render do mapa em DOM: chunks do bake (chão, anim, alto) ou modo de depuração por caractere,
- * câmera em px inteiros, crossfade de período, clima em camadas repetidas e máscara de escuro/névoa
- * em blocos pontilhados (sem desfoque, sem translucidez).
+ * câmera em px inteiros, crossfade de período, tempo por cima do mapa (ceu.ts) e máscara de escuro/névoa em blocos
+ * pontilhados (trevas.ts).
  */
 import type { Periodo, ClimaId } from '../core/tipos';
 import { TILE, TELA_W, TELA_H } from '../core/tipos';
@@ -9,7 +9,10 @@ import { cosmetico } from '../core/rng';
 import { precarregar } from '../core/assets';
 import type { Ator } from './ator';
 import { ZonaViva, objCat } from './zonas';
-import { Pix, injetarEstilo, padrao, pixGrama, pixFolha, pixRespingo, pixPoeira, type Ret } from './pixel';
+import { Pix, injetarEstilo, pixGrama, pixFolha } from './pixel';
+import { Ceu } from './ceu';
+import { Trevas } from './trevas';
+import { ceuAberto, lugarFrio } from '../data/climas';
 
 export interface BakeMeta { w: number; h: number; /** lado do chunk em px */ chunk: number; periodos: Periodo[]; chunks: Map<string, { alto: boolean; anim: boolean }>; quadros: number; animMs: number }
 interface FolhaTiles { /** prefixo do tema de interior ('' nos exteriores) */ tema: string; src: string; periodos: Periodo[]; alturaPeriodo: number; pecas: Record<string, { x: number; y: number; w: number; h: number; quadros: number }> }
@@ -65,15 +68,6 @@ const BORDA: Record<string, string> = { v: 'border-bottom:3px solid #6b5230', '<
 
 interface Conjunto { periodo: Periodo; eb: HTMLElement; ea: HTMLElement; chunks: Map<string, HTMLElement[]> }
 interface Particula { p: Pix; x: number; y: number; vx: number; vy: number; t: number; vida: number; cada: number; z: number }
-interface CamadaClima { el: HTMLElement; x: number; y: number; vx: number; vy: number; cada: number; w: number; h: number }
-
-/** pontilhado ordenado 4×4: n = 1 (25%), 2 (50%), 3 (75%) */
-const PONT = (n: number, cor: string): string => {
-  const liga = (x: number, y: number) => (n === 1 ? x % 2 === 0 && y % 2 === 0 : n === 2 ? (x + y) % 2 === 0 : !(x % 2 === 1 && y % 2 === 1));
-  const rs: Ret[] = [];
-  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (liga(x, y)) rs.push([x, y, 1, 1, cor]);
-  return padrao(4, 4, rs);
-};
 
 export class Cena {
   el = document.createElement('div');
@@ -81,6 +75,8 @@ export class Cena {
   baixo = document.createElement('div');
   sprites = document.createElement('div');
   alto = document.createElement('div');
+  /** por cima das copas e telhados, preso ao mapa: quem voa (vida.ts) */
+  ar = document.createElement('div');
   climaEl = document.createElement('div');
   escuroEl = document.createElement('div');
   sobre = document.createElement('div');
@@ -95,8 +91,8 @@ export class Cena {
   private parts: Particula[] = [];
   private gramas: Prop[] = [];
   private farfalho = new Map<number, number>();
-  private clima: ClimaId = 'limpo'; private camadas: CamadaClima[] = []; private climaT = 0;
-  private escuro: { raio: number; cor: string } | null = null; private buraco?: HTMLElement; private faixas: HTMLElement[] = [];
+  private clima: ClimaId = 'limpo'; private ceu = new Ceu(this.climaEl, this.sprites);
+  private trevas = new Trevas();
   private pan: { x0: number; y0: number; x1: number; y1: number; t: number; dur: number; fim?: () => void } | null = null;
   private camFixa: { x: number; y: number } | null = null;
   private tremorT = 0;
@@ -108,9 +104,9 @@ export class Cena {
   constructor() {
     injetarEstilo();
     this.el.className = 'mundo tela-mundo';
-    this.cam.className = 'cam'; this.baixo.className = 'baixo'; this.sprites.className = 'sprites'; this.alto.className = 'alto';
+    this.cam.className = 'cam'; this.baixo.className = 'baixo'; this.sprites.className = 'sprites'; this.alto.className = 'alto'; this.ar.className = 'ar';
     this.climaEl.className = 'clima'; this.escuroEl.className = 'escuro'; this.sobre.className = 'sobre'; this.flash.className = 'flash';
-    this.cam.append(this.baixo, this.sprites, this.alto);
+    this.cam.append(this.baixo, this.sprites, this.alto, this.ar); this.escuroEl.append(this.trevas.el);
     this.el.append(this.cam, this.climaEl, this.sobre, this.escuroEl, this.flash);
   }
 
@@ -128,6 +124,7 @@ export class Cena {
       if (!'Tt'.includes(zv.ch(x, y))) continue;
       for (let dy = 1; dy <= 2; dy++) for (let dx = -1; dx <= 1; dx++) if (zv.dentro(x + dx, y - dy)) this.copas.add(zv.i(x + dx, y - dy));
     }
+    this.trevas.acender(zv.def);
     this.conj = this.novoConjunto(this.periodoEfetivo(periodo));
   }
   limpar() {
@@ -137,7 +134,8 @@ export class Cena {
     for (const p of this.parts) p.p.remover(); this.parts = [];
     for (const g of this.gramas) g.remover(); this.gramas = [];
     this.farfalho.clear(); this.pan = null; this.camFixa = null; this.tremorT = 0;
-    this.sprites.replaceChildren();
+    this.ceu.esquecer();
+    this.sprites.replaceChildren(); this.ar.replaceChildren();
   }
   private periodoEfetivo(p: Periodo): Periodo {
     if (this.bake) return this.bake.periodos.includes(p) ? p : this.bake.periodos.includes('dia') ? 'dia' : this.bake.periodos[0];
@@ -166,9 +164,12 @@ export class Cena {
     novo.eb.style.opacity = novo.ea.style.opacity = '1';
     this.trocaT = 66;
     this.el.dataset.periodo = ef;
+    this.definirClima(this.clima, true);
     for (const p of [...this.props.values(), ...this.gramas]) if (p instanceof Peca) p.periodo(ef);
   }
   get periodo() { return this.conj?.periodo; }
+  /** o tile fica debaixo da copa de uma árvore? */
+  sobCopa(x: number, y: number) { return this.copas.has(this.zv.i(x, y)); }
   private url(camada: string, per: Periodo, k: string) { return `assets/zonas/${this.zv.def.id}/${camada}-${per}-${k}.png`; }
   /** imagens dos chunks visíveis ao redor de um ponto (para pré-carga antes de abrir a cortina) */
   urlsVisiveis(cx: number, cy: number, per: Periodo): string[] {
@@ -267,61 +268,18 @@ export class Cena {
   }
 
   /* ------------------------------ clima ------------------------------ */
-  definirClima(c: ClimaId | undefined) {
-    c ??= 'limpo';
-    if (c === this.clima && this.camadas.length) return;
-    this.clima = c; this.climaEl.replaceChildren(); this.camadas = []; this.el.dataset.clima = c;
-    const camada = (w: number, h: number, rs: Ret[], vx: number, vy: number, cada = 1) => { const el = document.createElement('div'); el.style.backgroundImage = padrao(w, h, rs); el.style.backgroundSize = `${w}px ${h}px`; this.climaEl.append(el); this.camadas.push({ el, x: 0, y: 0, vx, vy, cada, w, h }); };
-    const risco = (x: number, y: number, cor: string): Ret[] => [[x, y, 1, 2, cor], [x - 1, y + 2, 1, 2, cor]];
-    if (c === 'chuva') {
-      camada(32, 48, [[3, 2], [14, 30], [25, 12], [9, 20], [20, 40], [29, 26]].flatMap(([x, y]) => risco(x, y, '#7fa8d9')), -1, 4);
-      camada(32, 48, [[6, 8], [17, 0], [27, 34], [12, 42], [22, 22], [1, 28], [31, 14]].flatMap(([x, y]) => risco(x, y, '#cfe6ff')), -2, 6);
-    } else if (c === 'garoa') {
-      camada(32, 32, [[2, 3], [11, 17], [19, 9], [27, 25], [7, 28], [23, 1]].map(([x, y]) => [x, y, 1, 2, '#cfe4f5'] as Ret), -1, 2);
-      camada(32, 32, [[5, 12], [15, 26], [29, 6], [21, 19]].map(([x, y]) => [x, y, 1, 1, '#9fbfdc'] as Ret), 0, 1);
-    } else if (c === 'nevoa') {
-      camada(96, 48, [[0, 4, 40, 3], [50, 7, 30, 2], [20, 20, 60, 4], [70, 31, 26, 3], [4, 38, 34, 3]].map(([x, y, w, h]) => [x, y, w, h, '#eef4f7', 0.3] as Ret), 1, 0, 3);
-      camada(96, 48, [[10, 0, 30, 2], [60, 13, 36, 3], [0, 27, 44, 3], [40, 43, 40, 3]].map(([x, y, w, h]) => [x, y, w, h, '#ffffff', 0.22] as Ret), -1, 0, 5);
-    } else if (c === 'poeira') {
-      camada(48, 48, [[3, 5, 2, 1], [20, 14, 1, 1], [35, 30, 2, 1], [11, 40, 1, 1], [42, 8, 1, 1], [28, 44, 2, 1]].map(([x, y, w, h]) => [x, y, w, h, '#e2cfa0'] as Ret), 3, 1);
-      camada(48, 48, [[8, 22, 1, 1], [30, 3, 1, 1], [44, 36, 1, 1], [17, 33, 2, 1]].map(([x, y, w, h]) => [x, y, w, h, '#c9b384'] as Ret), 2, 0);
-    }
+  /** tempo mostrado no mapa (ceu.ts); `suave` = troca com esmaecimento, para quando o tempo vira no meio do passeio */
+  definirClima(c: ClimaId | undefined, suave = false) {
+    this.clima = c ?? 'limpo'; this.el.dataset.clima = this.clima;
+    if (!this.zv) return;
+    const z = this.zv.def, dentro = !ceuAberto(z);
+    this.ceu.definir(this.clima, { periodo: dentro ? 'dia' : this.conj?.periodo ?? 'dia', frio: lugarFrio(z), aberto: !dentro }, suave);
   }
-  private atualizarClima() {
-    this.climaT++;
-    for (const c of this.camadas) { if (this.climaT % c.cada) continue; c.x = (c.x + c.vx + c.w) % c.w; c.y = (c.y + c.vy + c.h) % c.h; c.el.style.backgroundPosition = `${c.x}px ${c.y}px`; }
-    if (this.clima === 'chuva' && this.climaT % 3 === 0) this.particula(pixRespingo, Math.floor(cosmetico() * TELA_W), Math.floor(cosmetico() * TELA_H), 0, 0, 8, { tela: true });
-    if (this.clima === 'poeira' && this.climaT % 20 === 0) this.particula(pixPoeira, -4, Math.floor(cosmetico() * TELA_H), 3, 0.2, 110, { tela: true, cada: 8 });
-  }
+  get tempo(): ClimaId { return this.clima; }
 
   /* ------------------------------ escuro / névoa ------------------------------ */
-  /** raio 0 = sem máscara */
-  definirEscuro(raio: number, cor = '#0b0914') {
-    if ((this.escuro?.raio ?? 0) === raio && (this.escuro?.cor ?? cor) === cor) return;
-    this.escuroEl.replaceChildren(); this.faixas = []; this.buraco = undefined;
-    this.escuro = raio ? { raio, cor } : null; this.el.dataset.escuro = String(raio);
-    if (!raio) return;
-    const B = 8, n = (raio * 2) / B, b = document.createElement('div');
-    b.style.width = b.style.height = raio * 2 + 'px';
-    const pont = [PONT(1, cor), PONT(2, cor), PONT(3, cor)];
-    let h = '';
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const d = Math.hypot((i + 0.5) * B - raio, (j + 0.5) * B - raio) / raio;
-      if (d < 0.5) continue;
-      const nivel = d < 0.67 ? 0 : d < 0.83 ? 1 : d < 1 ? 2 : 3;
-      h += `<div style="left:${i * B}px;top:${j * B}px;width:${B}px;height:${B}px;position:absolute;${nivel === 3 ? `background:${cor}` : `background-image:${pont[nivel].replace(/"/g, '&quot;')};background-size:4px 4px`}"></div>`;
-    }
-    b.innerHTML = h; this.buraco = b; this.escuroEl.append(b);
-    for (let k = 0; k < 4; k++) { const f = document.createElement('div'); f.style.background = cor; this.escuroEl.append(f); this.faixas.push(f); }
-  }
-  private desenharEscuro(sx: number, sy: number) {
-    if (!this.escuro || !this.buraco) return;
-    const R = this.escuro.raio, x0 = sx - R, y0 = sy - R;
-    this.buraco.style.transform = `translate(${x0}px,${y0}px)`;
-    const ret = (f: HTMLElement, x: number, y: number, w: number, h: number) => { f.style.transform = `translate(${x}px,${y}px)`; f.style.width = Math.max(0, w) + 'px'; f.style.height = Math.max(0, h) + 'px'; };
-    ret(this.faixas[0], 0, 0, TELA_W, y0); ret(this.faixas[1], 0, y0 + 2 * R, TELA_W, TELA_H - y0 - 2 * R);
-    ret(this.faixas[2], 0, y0, x0, 2 * R); ret(this.faixas[3], x0 + 2 * R, y0, TELA_W - x0 - 2 * R, 2 * R);
-  }
+  /** raio (px) do que se enxerga em volta do jogador; 0 = sem máscara (trevas.ts) */
+  definirEscuro(raio: number, cor?: string) { this.trevas.definir(raio, cor); this.el.dataset.escuro = String(raio); }
 
   /* ------------------------------ laço ------------------------------ */
   atualizar() {
@@ -340,7 +298,7 @@ export class Cena {
       if (p.t >= p.vida) { p.p.remover(); this.parts.splice(i, 1); continue; }
       p.p.quadro(Math.floor(p.t / p.cada)).pos(p.x, p.y, p.z);
     }
-    this.atualizarClima();
+    this.ceu.atualizar(this.camX, this.camY);
   }
   /** `foco` = ator seguido pela câmera; `atores` = quem pode estar na grama alta */
   desenhar(foco: Ator, atores: Ator[]) {
@@ -353,7 +311,8 @@ export class Cena {
     if (cx !== this.camX || cy !== this.camY || !this.conj?.chunks.size) { this.camX = cx; this.camY = cy; this.cam.style.transform = `translate(${-cx}px,${-cy}px)`; this.sincronizar(); }
     this.desenharGrama(atores);
     this.desenharVultos(atores);
-    this.desenharEscuro(foco.px + 8 - this.camX, foco.py + 6 - this.camY);
+    this.trevas.desenhar(foco.px + 8 - this.camX, foco.py + 6 - this.camY, this.camX, this.camY);
+    this.ceu.desenhar(this.camX, this.camY);
   }
   /** ator debaixo de copa de árvore: cópia translúcida do sprite por cima da camada alta (não some no labirinto) */
   private desenharVultos(atores: Ator[]) {

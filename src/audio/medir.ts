@@ -3,6 +3,7 @@ import { criaMixer } from './mixer';
 import { compilar } from './notation';
 import { Tocador } from './sequencer';
 import { tocaPreset } from './sfxEngine';
+import { tocaAmbiente } from './ambience';
 import { duracaoGrito, tocaGrito } from './grito';
 import { FAIXAS } from '../data/music';
 import { SFX, SONS_AMB } from '../data/sfx';
@@ -43,6 +44,13 @@ export function medirMusica(id: string, nivel = 1, seg = 24): Promise<Medida> {
   const t = new Tocador(c, comp, m.musica, 0.05, () => 1, () => { /* sem batidas */ });
   t.fadeIn(0);
   t.agendarAte(total);
+  return medir(c);
+}
+
+/** só os leitos (ruído e zumbido) do ambiente: os eventos soltos dependem do relógio de verdade */
+export function medirAmbiente(id: string, seg = 8): Promise<Medida> {
+  const c = contexto(seg), m = criaMixer(c);
+  tocaAmbiente(c, m.amb, m.ambRev, id);
   return medir(c);
 }
 

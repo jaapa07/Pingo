@@ -16,6 +16,7 @@ import { M, ajudante, musica, rodarVigias, quadros, type NpcVivo } from './vivo'
 import { pollEntrada, avisar, falar, criarCriatura, iniciarBatalha, diarioBatalhas, diarioFalas, especie, nomeCriatura, temBatalha } from './deps';
 import { mecanicas } from './registro';
 import { zonaNaDemo, TEXTOS_DEMO } from '../core/demo';
+import { climaDoDia, lugarFrio } from '../data/climas';
 import { sincronizarNpcs, limparNpcs, atualizarNpcs } from './npcs';
 import { atualizarJogador, baseDoModo } from './jogador';
 import { montarProps, atualizarCanteiros, farejar, usarAmuleto, usarItemNoCampo, pintarTile, pescar } from './campo';
@@ -23,6 +24,7 @@ import { moverErrantes, soltarErrante, batalhaSelvagem, tabela } from './encontr
 import { rodarEvento, rodarPassos, COMANDOS_PADRAO } from './eventos';
 import { sincronizarParceira, atualizarParceira } from './parceira';
 import { montarDecoracao } from './decoracao';
+import { entrarVida, sairVida, atualizarVida, recolherVida, contarVida } from './vida';
 import { vigiarObstaculo, derrotaNoCampo } from './integracao';
 import { tr } from '../i18n';
 import './precarga'; // sprites dos iniciais e das criaturas da zona, em segundo plano
@@ -50,6 +52,24 @@ export function atualizarLuz(avisarUso = false) {
   if (lamp && (avisarUso || luzAvisada !== z.id)) { luzAvisada = z.id; avisar(tr('{nome} acendeu o Lampião!', { nome: nomeCriatura(ajudante('lampiao')!) })); }
   else if ((z.escuro || z.nevoa) && !lamp && avisarUso) avisar(temAmuleto('lampiao') ? 'Nenhuma criatura da equipe consegue acender o Lampião.' : 'Está escuro demais.');
 }
+/** tempo pedido por uma mecânica ou teste (`mundo.definirClima`, `?clima=`); vale até a troca de zona */
+let climaPedido: ClimaId | null = null, climaDaUrl: ClimaId | null = null, tempoAvisado = '';
+/** o que se vê no céu agora: o pedido, o fixo da zona, a neblina fechada ou o tempo do dia (src/data/climas.ts, só visual) */
+function tempoAgora(): ClimaId {
+  const z = M.zv.def;
+  if (climaPedido ?? climaDaUrl) return (climaPedido ?? climaDaUrl)!;
+  if (z.clima || z.nevoa) return z.clima ?? 'nevoa';
+  if (!jogo.save.flags['inicial']) return 'limpo'; // a aventura começa em dia bonito
+  const agora = new Date(Date.now() + jogo.save.relogio.deslocamentoMin * 60000);
+  return climaDoDia(z, Math.floor(agora.getTime() / 60000) - agora.getTimezoneOffset(), periodo());
+}
+/** mostra o tempo de agora e conta para o HUD (no relógio só entra o tempo do dia; o fixo da zona já tem o quadrinho dele) */
+function mostrarTempo(suave: boolean) {
+  const c = tempoAgora(), z = M.zv.def; cena.definirClima(c, suave);
+  const v = `${z.id}|${c}`; if (v === tempoAvisado) return; tempoAvisado = v;
+  bus.emit('ceu', { id: z.clima || z.nevoa ? 'limpo' : c, frio: lugarFrio(z) });
+  bus.emit('ambiente', { id: c === 'chuva' ? 'chuva' : null }); // barulhinho de chuva por baixo da música
+}
 /** NPCs, guardas de portão e luz conforme as flags atuais (chamado após scripts e batalhas) */
 export function reavaliar() { if (!M.pronto) return; sincronizarNpcs(); atualizarLuz(); }
 
@@ -67,7 +87,7 @@ async function carregar(id: string, x: number, y: number, dir: Dir) {
   const antes = M.zv?.def;
   if (antes) mecanicas.get(antes.id)?.sair?.();
   M.pronto = false;
-  limparNpcs(); M.vigias.length = 0; M.extras = [];
+  sairVida(); limparNpcs(); M.vigias.length = 0; M.extras = [];
   const zv = new ZonaViva(def), s = jogo.save;
   await cena.montar(zv, periodo(), M.debugForcado);
   await cena.preCarregar(x * TILE + 8, y * TILE + 8, periodo());
@@ -87,8 +107,9 @@ async function carregar(id: string, x: number, y: number, dir: Dir) {
   sincronizarNpcs();
   montarProps();
   await montarDecoracao();
-  cena.definirClima(def.clima ?? (def.nevoa ? 'nevoa' : 'limpo'));
+  climaPedido = null; mostrarTempo(false);
   M.pronto = true;
+  cena.desenhar(M.jog, []); entrarVida(); // a câmera já no lugar, para os bichos nascerem dentro da tela
   atualizarLuz();
   musica(def.musica);
   if (def.tipo === 'cidade') setFlag('visitou:' + id);
@@ -133,8 +154,8 @@ function atualizar(dt: number) {
   for (const g of M.guardas) g.ator.atualizar(dt);
   M.extras = M.extras.filter((a) => !a.removido);
   for (const a of M.extras) a.atualizar(dt);
-  cena.atualizar();
-  if (++relogioT >= 60) { relogioT = 0; cena.definirPeriodo(periodo()); atualizarCanteiros(); }
+  cena.atualizar(); atualizarVida();
+  if (++relogioT >= 60) { relogioT = 0; cena.definirPeriodo(periodo()); mostrarTempo(true); recolherVida(); atualizarCanteiros(); }
   if (++faroT >= 100) { faroT = 0; if (!M.ocupado && ajudante('faro')) farejar(6); }
 }
 function desenhar() {
@@ -151,7 +172,7 @@ const tela: Tela = {
     if (!M.carregando && (!M.pronto || M.zv.def.id !== p.zona)) void irPara(p.zona, p.x, p.y, p.dir, 'nenhuma');
     expor();
   },
-  sair() { M.pronto = false; M.musica = ''; },
+  sair() { M.pronto = false; M.musica = ''; tempoAvisado = ''; bus.emit('ambiente', { id: null }); },
   voltar() { if (M.pronto) musica(M.zv.def.musica); },
   atualizar, desenhar,
 };
@@ -194,7 +215,11 @@ export const mundo = {
   relogio: { periodo, diaSemana, estacaoFria, minutos: minutosAgora, forcarPeriodo },
   /** tabela de encontros em vigor nesta zona para o método (período, camada e estação aplicados) */
   tabela: (metodo: MetodoEncontro) => tabela(M.zv.def, metodo)?.t ?? [],
-  definirClima(c: ClimaId) { cena.definirClima(c); bus.emit('clima', { id: c }); },
+  definirClima(c: ClimaId) { climaPedido = c; cena.definirClima(c, true); bus.emit('clima', { id: c }); },
+  /** bichinhos em cena, por regra (testes) */
+  get vida() { return contarVida(); },
+  /** tempo mostrado no mapa agora (o do dia é só paisagem: não vale em batalha) */
+  get tempo(): ClimaId { return cena.tempo; },
   derrotaNoCampo,
   get parceira() { return M.parceira; },
   comandos: COMANDOS_PADRAO,
@@ -209,7 +234,7 @@ const AMULETOS_DE_TESTE: AmuletoId[] = ['facao', 'remo', 'forca', 'lampiao', 'qu
 /**
  * Atalhos de teste: `?zona=A1&x=10&y=8` (abre a zona com um save de teste) e `?batalha=10,5` (selvagem nº 10 nv 5).
  * Extras: `debug` (mapa por caractere), `equipe=1:5,20:12`, `amuletos=todos|facao,remo`, `insignias=3`,
- * `itens=vara-boa,repelente:2`, `flags=a,b`, `periodo=noite`, `dinheiro=500`, `parceira=1`, `modo=bike`,
+ * `itens=vara-boa,repelente:2`, `flags=a,b`, `periodo=noite`, `clima=chuva` (só na tela), `dinheiro=500`, `parceira=1`, `modo=bike`,
  * `dir=n`, `semente=123`, `save=manter` (não troca o save atual). Devolve true se assumiu a abertura do jogo.
  */
 export async function iniciarPorUrl(params: URLSearchParams | string = location.search): Promise<boolean> {
@@ -230,6 +255,7 @@ export async function iniciarPorUrl(params: URLSearchParams | string = location.
   for (const t of lista('itens')) { const [id, q] = t.split(':'); darItem(id, Number(q) || 1); }
   for (const f of lista('flags')) setFlag(f);
   if (p.get('periodo')) forcarPeriodo(p.get('periodo') as Periodo);
+  if (p.get('clima')) climaDaUrl = p.get('clima') as ClimaId;
   if (p.get('dinheiro')) s.jogador.dinheiro = Number(p.get('dinheiro'));
   if (p.get('amizade')) for (const c of s.equipe) c.amizade = Number(p.get('amizade'));
   if (p.has('parceira')) jogo.opcoes.parceiraSegue = p.get('parceira') !== '0';

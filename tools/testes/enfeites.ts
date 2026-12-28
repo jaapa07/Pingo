@@ -9,6 +9,8 @@ import { CATALOGO_INTERIOR } from '../../src/data/catalogo-interiores';
 import { ORIGINAIS } from '../../src/data/zonas/_enfeites';
 
 const DIR = join(import.meta.dirname, '../../src/data/zonas');
+/** peças altas mas vazadas: dá para ver quem está atrás */
+const VAZADAS = new Set(['varal-bandeiras']);
 let erros = 0, total = 0, pecas = 0;
 // nome repetido trocaria um móvel de interior por uma peça de rua
 for (const n of Object.keys(CATALOGO_PROPS)) if (n in CATALOGO_INTERIOR) { erros++; console.log(`✗ "${n}" existe nos dois catálogos`); }
@@ -32,6 +34,18 @@ for (const arq of readdirSync(DIR).filter((a) => !a.startsWith('_') && readFileS
     dono.set(k, s.o);
   }));
   for (const s of (z.objetos ?? []).filter((s) => !(o.objetos ?? []).includes(s))) CATALOGO_EXTERIOR[s.o].colisao.forEach((l, j, c) => [...l].forEach((_, i) => cobertos.add((s.y - c.length + 1 + j) * W + s.x + i)));
+  // peça alta não pode esconder placa, pessoa, item, porta, canteiro nem obstáculo de amuleto (o que se vê tem de ser visto)
+  const aVista = new Map<number, string>();
+  for (const s of z.objetos ?? []) if (/^placa/.test(s.o)) aVista.set(s.y * W + s.x, 'placa');
+  for (const p of z.npcs ?? []) aVista.set(p.y * W + p.x, 'pessoa ' + p.id);
+  for (const p of z.itens ?? []) aVista.set(p.y * W + p.x, 'item');
+  for (const p of z.warps) aVista.set(p.y * W + p.x, 'passagem');
+  z.mapaChars.forEach((l, y) => [...l].forEach((c, x) => { if ('Ccrp'.includes(c)) aVista.set(y * W + x, 'tile "' + c + '"'); }));
+  for (const s of z.objetos ?? []) {
+    if (!(s.o in CATALOGO_PROPS) || VAZADAS.has(s.o)) continue;
+    const c = CATALOGO_EXTERIOR[s.o];
+    for (let j = 0; j < c.alto; j++) for (let i = 0; i < c.w; i++) { const q = aVista.get((s.y - c.h - j) * W + s.x + i); if (q) { erros++; console.log(`✗ ${z.id}: ${s.o} em (${s.x}, ${s.y}) esconde ${q} em (${s.x + i}, ${s.y - c.h - j})`); } }
+  }
   for (const k of a) { const x = k % W, y = (k / W) | 0; if (!b.has(k) && !cobertos.has(k) && !'Tb'.includes(z.mapaChars[y][x])) { erros++; if (erros < 20) console.log(`✗ ${z.id}: (${x}, ${y}) ficou preso`); } }
   for (const [q, l] of [['warp', z.warps], ['pessoa', z.npcs ?? []], ['item', z.itens ?? []]] as const) for (const p of l) if (cobertos.has(p.y * W + p.x) || z.mapaChars[p.y][p.x] !== o.mapaChars[p.y][p.x]) { erros++; console.log(`✗ ${z.id}: ${q} em (${p.x}, ${p.y}) coberto`); }
 }

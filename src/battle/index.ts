@@ -38,6 +38,8 @@ try {
 /* ------------------------------ contrato ------------------------------ */
 export interface PedidoBatalha {
   tipo: 'selvagem' | 'treinador' | 'lendario'; inimigos: CriaturaInst[]; treinador?: TreinadorDef; arena: string; clima?: ClimaId;
+  /** tempo que se vê no mapa, só de fundo: não muda golpe nenhum (src/data/climas.ts) */
+  ceu?: ClimaId;
   dupla?: boolean; semFuga?: boolean; semCaptura?: boolean; tutorial?: boolean; musica?: string;
   /** criatura errante: age no 1º turno e tenta fugir a partir do 2º */
   errante?: boolean;

@@ -113,7 +113,9 @@ export class Palco {
   private tinta = div('bt-tinta', this.climaEl);
   atores = new Map<string, Ator>();
   treinador: [Ator | null, Ator | null] = [null, null];
-  clima: ClimaId = 'limpo';
+  clima: ClimaId = 'limpo'; private pintado = true;
+  /** chuva do mapa ao fundo quando não há clima de batalha: gotas ralas, sem tinta nem pingos no chão */
+  private ceu: ClimaId = 'limpo';
   private desloc = 0;
   constructor(readonly dupla: boolean) {}
 
@@ -176,17 +178,21 @@ export class Palco {
 
   /** camadas de clima (sprites repetidos e tinta leve) */
   definirClima(c: ClimaId) {
-    if (c === this.clima) return; this.clima = c;
+    if (c === this.clima && this.pintado) return; this.clima = c; this.pintado = true;
     for (const f of this.fxClima) f.remover(); this.fxClima = [];
     const por = (id: string, x: number, y: number, o: { quadro?: number; fps?: number } = {}) => { const f = new Fx(id, x, y, { loop: true, ...o }); this.climaEl.append(f.el); this.fxClima.push(f); return f; };
     const ladrilhar = (id: string, w: number, h: number) => { for (let y = 0; y < 132; y += h) for (let x = 0; x < 320; x += w) por(id, x + w / 2, y + h / 2); };
     this.tinta.className = 'bt-tinta ' + c;
+    if (c === 'limpo' && (this.ceu === 'chuva' || this.ceu === 'garoa')) { ladrilhar(this.ceu === 'chuva' ? 'clima-chuva' : 'clima-garoa', 32, 32); for (const f of this.fxClima) f.opacidade = 0.5; }
     if (c === 'chuva') { ladrilhar('clima-chuva', 32, 32); for (let i = 0; i < 9; i++) por('clima-respingo', 20 + ((i * 97) % 290), 96 + ((i * 53) % 60), { quadro: i % 3, fps: 8 + (i % 3) }); }
     else if (c === 'garoa') ladrilhar('clima-garoa', 32, 32);
     else if (c === 'poeira') ladrilhar('clima-poeira', 32, 32);
     else if (c === 'nevoa') { for (let j = 0; j < 3; j++) for (let x = -32; x < 352; x += 64) por('clima-nevoa', x + 32 + (j % 2) * 24, 40 + j * 36, { quadro: j % 4, fps: 3 + (j % 2) }).opacidade = 0.55; }
     else if (c === 'sol') por('clima-sol', 48, 48);
   }
+
+  /** tempo do mapa, só de fundo (`PedidoBatalha.ceu`); some enquanto um golpe muda o clima e volta depois */
+  definirCeu(c: ClimaId) { this.ceu = c; if (this.clima === 'limpo') { this.pintado = false; this.definirClima('limpo'); } }
 
   atualizar(dt: number) {
     for (const a of this.anims) { a.t += dt * a.fps; a.el.style.backgroundPosition = `-${(Math.floor(a.t) % a.n) * a.w}px 0`; }
