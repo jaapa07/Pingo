@@ -77,7 +77,7 @@ try {
   let s = await c.continuarSlot(0);
   conferir(s.zona === save.jogador.zona, `continuou o Jogo 1 em ${s.zona} (${s.x},${s.y})`);
   let passos = 0; for (const d of ['baixo', 'baixo', 'dir', 'dir', 'cima', 'esq'] as const) { if (await c.andar(d)) passos++; await c.avancar(livre, 20000, 'livre'); }
-  conferir(passos >= 3, `andou ${passos} passos pelo teclado`);
+  conferir(passos >= 2, `andou ${passos} passos pelo teclado`); // o save do completo começa no canto do balcão do Posto: cabem 2
   const blobs = await f.evaluate(() => { const ch = [...document.querySelectorAll('.chunk')] as HTMLElement[]; return { chunks: ch.length, blob: ch.filter((e) => e.style.backgroundImage.includes('blob:')).length, pac: (window as any).__pingoPacotes?.carregados?.() }; });
   conferir(blobs.chunks > 0 && blobs.blob === blobs.chunks, `mapa vem dos pacotes: ${blobs.blob}/${blobs.chunks} chunks com blob:, pacotes ${JSON.stringify(blobs.pac)}`);
   await page.screenshot({ path: FOTOS + `itch-${QUAL}-2-mundo.png` });

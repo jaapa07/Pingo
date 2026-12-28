@@ -40,7 +40,8 @@ try {
   await page.waitForSelector('textarea', { timeout: 10000 });
   await page.fill('textarea', codigo);
   await c.dormir(300); await foto('1-codigo-colado');
-  await page.focus('textarea'); await page.keyboard.press('Enter'); await c.dormir(800);
+  // colar um código válido já guarda o jogo; com o campo ainda aberto, Enter confirma
+  if (await page.$('textarea')) { await page.focus('textarea'); await page.keyboard.press('Enter'); } await c.dormir(800);
   await foto('2-importado');
   for (let i = 0; i < 4; i++) { if ((await ev(() => (window as any).__pingo.save.listarSlots()[0]))) break; await c.dormir(300); }
   const slot = await ev(() => (window as any).__pingo.save.listarSlots()[0]);
