@@ -118,6 +118,7 @@ export class Compositor {
   private solos: Classe[];
   private aberto: Uint8Array;
   private reservados = new Set<number>();
+  private campos?: Uint8Array;
   /** classe de chão de cada pixel (COD), depois das bordas orgânicas; e pixels de topo de rocha */
   private classePx: Uint8Array;
   private topoPx: Uint8Array;
@@ -357,9 +358,12 @@ export class Compositor {
    * Um tile de florada: até quatro pés de flor da MESMA cor, com folhagem embaixo. A cor vem de um ruído bem largo, então
    * cada mancha do mapa floresce de um jeito só. `vento`: as flores balançam nos quadros 2 e 3.
    */
-  private florir(q: Img[], x: number, y: number, pes: number, vento = false) {
+  private florir(q: Img[], x: number, y: number, pes: number, vento = false, campo = false) {
     const c = this.c, [cores, propria] = FLORADA[this.ts.nome] ?? [['w', 'y'], 0.5], h = ruido(x, y, 35), ox = x * T, oy = y * T;
-    if ((h % 100) / 100 < propria) { for (const f of q) f.colar(this.img('decor', h >>> 7), ox, oy, { espelhar: ((h >>> 5) & 1) === 1 }); return; }
+    if ((h % 100) / 100 < propria * (campo ? 0.4 : 1)) {
+      const jx = campo ? ((h >>> 9) % 9) - 4 : 0, jy = campo ? ((h >>> 13) % 9) - 4 : 0;
+      for (const f of q) f.colar(this.img('decor', h >>> 7), ox + jx, oy + jy, { espelhar: ((h >>> 5) & 1) === 1 }); return;
+    }
     const l = cores[Math.floor(macio(ox, oy, 150, 77) * 3.4 * cores.length) % cores.length], meio = c(l), escura = misturar(meio, c('k'), 0.32), clara = misturar(meio, hex('#ffffff'), 0.5), miolo = l === 'y' ? c('o') : c('y');
     const folha = [c('F'), c('v'), c('f')];
     [[4, 4], [11, 5], [5, 11], [12, 12]].forEach(([bx, by], n) => {
@@ -372,6 +376,19 @@ export class Compositor {
         else { p(fx + v, fy, clara); p(fx + 1 + v, fy, meio); p(fx + v, fy + 1, meio); p(fx + 1 + v, fy + 1, escura); }
       });
     });
+  }
+  /** o tile é de um campo de flores grande (28 tiles ou mais) e não de um canteiro pequeno? */
+  private campoDeFlor(x: number, y: number) {
+    if (!this.campos) {
+      const g = (this.campos = new Uint8Array(this.W * this.H)), visto = new Uint8Array(g.length);
+      for (let i = 0; i < g.length; i++) {
+        if (visto[i] || this.ch(i % this.W, (i / this.W) | 0) !== ',') continue;
+        const f = [i]; visto[i] = 1;
+        for (let k = 0; k < f.length; k++) { const a = f[k] % this.W, b = (f[k] / this.W) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const p = a + dx, q = b + dy, n = q * this.W + p; if (p < 0 || q < 0 || p >= this.W || q >= this.H || visto[n] || this.ch(p, q) !== ',') continue; visto[n] = 1; f.push(n); } }
+        if (f.length >= 28) for (const n of f) g[n] = 1;
+      }
+    }
+    return this.campos[y * this.W + x] === 1;
   }
   /** miudezas sem colisão no chão liso, em manchas (nunca em cima de objeto, porta, pessoa ou item: ver `reservados`) */
   private detalhar(q: Img[], x: number, y: number) {
@@ -671,6 +688,7 @@ export class Compositor {
       if (corte > 0 && linhasAltas !== 0) { alto.colar(img.recorte(0, 0, img.w, corte), dx, dy); const base = img.recorte(0, corte, img.w, T); todos((f) => f.colar(base, dx, dy + corte)); }
       else todos((f) => f.colar(img, dx, dy));
     };
+    const tufo = pix(['L..l..', 'l.Ll.L', 'gLlgLl', '.GgGg.'], { L: this.c('L'), l: this.c('l'), g: this.c('g'), G: this.c('G') });
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         const ch = this.ch(x, y), X = x * T, Y = y * T, h = ruido(x, y, 2);
@@ -679,8 +697,11 @@ export class Compositor {
           case ',': {
             const chaoLiso = this.classePx[(Y + 8) * W * T + X + 8] === COD.base;
             if (!chaoLiso) { todos((f) => f.colar(this.img('decor', h), X, Y, { espelhar: ((h >>> 5) & 1) === 1 })); break; }
-            this.florir(q, x, y, 4, h % 3 === 0);
-            if (h % 3 === 0) animado[y * W + x] = 1;
+            // campo grande: as flores crescem em manchas (cheias, ralas, limpas), nunca uma por tile em fila
+            const campo = this.campoDeFlor(x, y), d = campo ? macio(X + 8, Y + 8, 44, 81) : 1, pes = d > 0.6 ? 4 : d > 0.5 ? 2 : d > 0.4 ? 1 : 0;
+            if (pes) this.florir(q, x, y, pes, h % 3 === 0, campo);
+            else if (h % 5 === 0) todos((f) => f.colar(tufo, X + ((h >>> 4) % 9), Y + ((h >>> 8) % 10)));
+            if (pes && h % 3 === 0) animado[y * W + x] = 1;
             break;
           }
           case '"': {

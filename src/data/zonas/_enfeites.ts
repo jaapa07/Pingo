@@ -222,5 +222,7 @@ function decorar(z: ZonaDef): ZonaDef {
     if (!ok) ok = poe('b', x, y);
     if (ok) postos.push([x, y]);
   }
+  // 8) sobra de grama de um tile no meio de praça ou estrada (lugar de pessoa, item ou vaso): vira o chão em volta (só o desenho muda)
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if ('.,'.includes(g[y][x]) && g[y - 1][x] === ':' && g[y + 1][x] === ':' && g[y][x - 1] === ':' && g[y][x + 1] === ':') g[y][x] = ':';
   return pronta();
 }

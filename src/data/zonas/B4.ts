@@ -12,7 +12,7 @@ import { Pincel, grade, obj, objs, entrada, bordas, saidas, gente, duelista, ite
 const p = new Pincel(50, 34, '.').borda('#');
 p.via(':', 2, 24, 26, 24, 33).via(':', 2, 24, 6, 24, 17).via(':', 2, 1, 14, 46, 14).r(46, 14, 3, 3, ':');
 p.r(47, 1, 1, 13, '#').r(47, 17, 1, 16, '#');
-p.r(14, 18, 22, 9, ',').q(14, 18, 22, 9, ':');
+p.r(14, 18, 22, 9, ':'); // terreiro da festa: chão batido, varais de bandeirinhas, barracas e as cinco fogueiras
 // cascata do noroeste: prateleira de cima, lagoa de baixo
 p.r(1, 1, 10, 7, '#').r(2, 2, 5, 2, ',').p('w', 4, 4, 4, 5, 4, 6).r(2, 7, 7, 3, '~');
 // pátio das forjas e o carvoeiro
@@ -26,8 +26,8 @@ p.t(5, 2, 'k').t(46, 7, 'j').t(1, 20, 'z');
 p.t(18, 19, 'F').t(30, 19, 'F').t(18, 25, 'F').t(30, 25, 'F').t(24, 19, 'F');
 p.t(4, 17, 'u').t(46, 22, 'u').t(12, 3, 'u').t(35, 9, 'u');
 const g = grade('B4', p.fim(), {
-  Z: ':', S: ':', Y: '.', P: '.', V: '.', H: '.', A: '.', K: ',', G: ';', a: '.', n: '.', h: '.', m: '.',
-  '1': '.', '2': '.', '3': ',', '4': ',', '5': ';', '6': '.', '7': '.', '8': ';', '9': '.', R: ':', k: ',', j: '"', z: '.', F: ',', u: '.',
+  Z: ':', S: ':', Y: '.', P: '.', V: '.', H: '.', A: '.', K: ':', G: ';', a: '.', n: '.', h: '.', m: '.',
+  '1': '.', '2': '.', '3': ':', '4': ':', '5': ';', '6': '.', '7': '.', '8': ';', '9': '.', R: ':', k: ',', j: '"', z: '.', F: ':', u: '.',
 });
 const placas = [
   placa(g, 'a', 'GINÁSIO DE ARRAIAL BRASA\nLíder: Ferreira Labareda.\n"Ferro só aprende no fogo. Gente também."'),
@@ -42,8 +42,10 @@ const zona: ZonaDef = {
   objetos: [
     obj(g, 'Y', 'ginasio', { tema: 'brasa', cor: '#6c1c10,#b8401c,#f4a050' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'H', 'forja'), obj(g, 'A', 'casa-colonial-c'),
     obj(g, 'K', 'coreto'), ...objs(g, 'G', 'forja'), ...objs(g, 'F', 'fogueira'), ...objs(g, 'u', 'cacto'),
-    { o: 'poste', x: 14, y: 17 }, { o: 'poste', x: 35, y: 17 }, { o: 'poste', x: 14, y: 27 }, { o: 'poste', x: 35, y: 27 }, { o: 'banco', x: 20, y: 27 }, { o: 'banco', x: 27, y: 27 },
+    { o: 'poste', x: 14, y: 17 }, { o: 'poste', x: 35, y: 17 }, { o: 'poste', x: 14, y: 27 }, { o: 'poste', x: 35, y: 27 }, { o: 'banco', x: 20, y: 27 }, { o: 'banco', x: 28, y: 27 },
     { o: 'estatua', x: 23, y: 7 }, { o: 'pedra-grande', x: 45, y: 27 },
+    { o: 'varal-bandeiras', x: 22, y: 17 }, { o: 'varal-bandeiras', x: 22, y: 28 }, { o: 'varal-bandeiras', x: 17, y: 23 }, { o: 'varal-bandeiras', x: 26, y: 23 },
+    { o: 'barraca', x: 15, y: 21 }, { o: 'barraca', x: 32, y: 22 }, { o: 'barris', x: 33, y: 25 }, { o: 'feno-campo', x: 15, y: 25 }, { o: 'pilha-lenha', x: 31, y: 19 }, { o: 'mesa-praca', x: 20, y: 25 },
     ...placas.map((q) => q.objeto),
   ],
   placas: placas.map((q) => q.placa),

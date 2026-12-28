@@ -48,7 +48,9 @@ for (const arq of readdirSync(DIR).filter((a) => !a.startsWith('_') && readFileS
     for (let j = 0; j < c.alto; j++) for (let i = 0; i < c.w; i++) { const q = aVista.get((s.y - c.h - j) * W + s.x + i); if (q) { erros++; console.log(`✗ ${z.id}: ${s.o} em (${s.x}, ${s.y}) esconde ${q} em (${s.x + i}, ${s.y - c.h - j})`); } }
   }
   for (const k of a) { const x = k % W, y = (k / W) | 0; if (!b.has(k) && !cobertos.has(k) && !'Tb'.includes(z.mapaChars[y][x])) { erros++; if (erros < 20) console.log(`✗ ${z.id}: (${x}, ${y}) ficou preso`); } }
-  for (const [q, l] of [['warp', z.warps], ['pessoa', z.npcs ?? []], ['item', z.itens ?? []]] as const) for (const p of l) if (cobertos.has(p.y * W + p.x) || z.mapaChars[p.y][p.x] !== o.mapaChars[p.y][p.x]) { erros++; console.log(`✗ ${z.id}: ${q} em (${p.x}, ${p.y}) coberto`); }
+  // grama que vira estrada sob uma pessoa (ilhota de um tile na praça) só muda o desenho; qualquer outra troca é erro
+  const trocou = (x: number, y: number) => { const a = o.mapaChars[y][x], n = z.mapaChars[y][x]; return a !== n && !('.,'.includes(a) && n === ':'); };
+  for (const [q, l] of [['warp', z.warps], ['pessoa', z.npcs ?? []], ['item', z.itens ?? []]] as const) for (const p of l) if (cobertos.has(p.y * W + p.x) || trocou(p.x, p.y)) { erros++; console.log(`✗ ${z.id}: ${q} em (${p.x}, ${p.y}) coberto`); }
 }
 // chegar por porta, voo, barco ou evento nunca pode pôr o jogador em cima de uma peça
 const d = await carregar(), livre = (id: string, x: number, y: number) => { const z = d.zonas.get(id); if (!z) return true; const { w, b } = blocos(z); const c = z.mapaChars[y]?.[x] ?? '#'; return '~dw'.includes(c) || (!b[y * w + x] && !'#TtbfM '.includes(c)) || z.warps.some((k) => k.x === x && k.y === y); };
