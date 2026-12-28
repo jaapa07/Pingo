@@ -6,6 +6,7 @@
  * (portão do jardineiro). Missão: as Pererequinhas 4 e 5 da Dona Rã (`b2-filhotes`).
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, E, duelista, gente, item, placa, obj, objs, saidas } from './_b2s-lib';
 
 const p = new Pincel(64, 40, '.');
@@ -91,4 +92,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-mestra', todos: [E(114, 62, 64, 50), E(87, 62, 64, 30), E(118, 62, 64, 20)] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

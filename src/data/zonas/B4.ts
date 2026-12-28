@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, bordas, saidas, gente, duelista, item, placa } from './_b1-lib';
 
 /**
@@ -39,7 +40,7 @@ const zona: ZonaDef = {
   pouso: [10, 13],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'Y', 'ginasio', { cor: '#6c1c10,#b8401c,#f4a050' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'H', 'forja'), obj(g, 'A', 'casa-colonial-c'),
+    obj(g, 'Y', 'ginasio', { tema: 'brasa', cor: '#6c1c10,#b8401c,#f4a050' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'H', 'forja'), obj(g, 'A', 'casa-colonial-c'),
     obj(g, 'K', 'coreto'), ...objs(g, 'G', 'forja'), ...objs(g, 'F', 'fogueira'), ...objs(g, 'u', 'cacto'),
     { o: 'poste', x: 14, y: 17 }, { o: 'poste', x: 35, y: 17 }, { o: 'poste', x: 14, y: 27 }, { o: 'poste', x: 35, y: 27 }, { o: 'banco', x: 20, y: 27 }, { o: 'banco', x: 27, y: 27 },
     { o: 'estatua', x: 23, y: 7 }, { o: 'pedra-grande', x: 45, y: 27 },
@@ -71,4 +72,4 @@ const zona: ZonaDef = {
   gatilhos: [{ x: 24, y: 31, w: 2, h: 1, script: 'b1-rival-6', se: '!flag:rival-6' }],
   itens: [item(g, 'k', 'pedra-solar'), item(g, 'j', 'elixir-andiroba', 2, true), item(g, 'z', 'garrafada', 2, true)],
 };
-export default zona;
+export default enfeitar(zona);

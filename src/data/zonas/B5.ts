@@ -7,6 +7,7 @@
  * Escondido: o Quintal das Mangueiras atrás do cipó do sudoeste (Facão); a ilhota da lagoa (Remo).
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, saidas, gente, duelista, item, placa } from './_b2s-lib';
 
 const p = new Pincel(52, 40, '.');
@@ -63,7 +64,7 @@ const zona: ZonaDef = {
   id: 'B5', nome: 'Cidade Ginga', mapa: 'B', tipo: 'cidade', tileset: 'cerrado', musica: 'cidade-samba', arena: 'cerrado', passo: 12, pouso: [14, 18],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'G', 'ginasio', { cor: '#7a3b12,#c9702a,#f2b25a' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'F', 'mercado'),
+    obj(g, 'G', 'ginasio', { tema: 'ginga', cor: '#7a3b12,#c9702a,#f2b25a' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'F', 'mercado'),
     obj(g, 'H', 'casa-colonial-a'), obj(g, 'I', 'casa-colonial-b'), obj(g, 'J', 'casa-colonial-c'), obj(g, 'K', 'casa-e'),
     obj(g, 'R', 'coreto'), obj(g, 'Q', 'fonte'), obj(g, 'S', 'estatua', { texto: ['Estátua de bronze de um capoeirista no meio de um aú. Na base: "Mestre Gingado, campeão da Roda Grande".'] }),
     ...placas.map((q) => q.objeto),
@@ -106,4 +107,4 @@ const zona: ZonaDef = {
   ],
   itens: [item(g, 'h', 'pedra-mare'), item(g, 'i', 'cuia-rapida', 2), item(g, 'j', 'pena-colorida', 1, true), item(g, 'k', 'mel-puro', 2, true), item(g, 'z', 'garapa', 1, true), item(g, 'm', 'pt-41'), item(g, 'n', 'elixir-andiroba'), item(g, '!', 'pt-29')],
 };
-export default zona;
+export default enfeitar(zona);

@@ -7,6 +7,7 @@
  * chão, a roda de chimarrão. Pista de gelo da praça: escorrega-se até bater (ilhota com prêmio).
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, saidas, bordas, gente, duelista, item, placa } from './_b2s-lib';
 
 const p = new Pincel(50, 40, '.');
@@ -54,7 +55,7 @@ const zona: ZonaDef = {
   id: 'B7', nome: 'Serra da Geada', mapa: 'B', tipo: 'cidade', tileset: 'geada', musica: 'cidade-gaucha', arena: 'geada', passo: 14, pouso: [14, 18], clima: 'limpo',
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'G', 'ginasio', { cor: '#1f3f5c,#4f8fc0,#bfe4f6' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'H', 'casa-a'), obj(g, 'I', 'casa-c'), obj(g, 'J', 'casa-f'),
+    obj(g, 'G', 'ginasio', { tema: 'geada', cor: '#1f3f5c,#4f8fc0,#bfe4f6' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'H', 'casa-a'), obj(g, 'I', 'casa-c'), obj(g, 'J', 'casa-f'),
     ...objs(g, 'A', 'araucaria'), ...placas.map((q) => q.objeto),
     { o: 'fogueira', x: 17, y: 25, texto: ['O fogo de chão do CTG. Uma chaleira de ferro chia em cima da brasa: água para o chimarrão, nunca fervendo.'] },
     { o: 'banco', x: 15, y: 24 }, { o: 'banco', x: 19, y: 24 }, { o: 'poste', x: 23, y: 18 }, { o: 'poste', x: 26, y: 21 }, { o: 'poste', x: 11, y: 18 }, { o: 'poste', x: 37, y: 18 },
@@ -92,4 +93,4 @@ const zona: ZonaDef = {
   ],
   itens: [item(g, 'h', 'pt-20'), item(g, 'i', 'garrafada', 2, true), item(g, 'j', 'elixir-andiroba'), item(g, 'm', 'cuia-ouro', 2, true), item(g, 'n', 'pedra-lunar', 1, true), item(g, '!', 'cha-guarana')],
 };
-export default zona;
+export default enfeitar(zona);

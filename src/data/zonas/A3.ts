@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar, vida } from './_enfeites';
 import { grade, obj, entrada, saidas, gente, duelista, item, placa } from './_a1-grade';
 
 /**
@@ -58,11 +59,21 @@ const zona: ZonaDef = {
   pouso: [5, 14],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'G', 'ginasio', { cor: '#4c6b2a,#8fb347,#dcecA0' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'),
+    obj(g, 'G', 'ginasio', { tema: 'inseto', cor: '#4c6b2a,#8fb347,#dcecA0' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'),
     obj(g, 'A', 'casa-palafita'), obj(g, 'H', 'casa-palafita'), obj(g, 'J', 'casa-palafita'),
     obj(g, 'F', 'fonte'), obj(g, 'y', 'poste'),
     ...g.todos('I').map(([x, y]) => ({ o: 'ipe-amarelo', x, y })),
     ...placas.map((p) => p.objeto),
+    ...vida(
+      // arcos de flor sobre a rua da mata
+      ['pergolado', 20, 20, 'rosa'], ['pergolado', 20, 28, 'amarela'],
+      // ginásio da tecelã
+      ['hibisco', 24, 7, 'roxa'], ['hibisco', 26, 7, 'roxa'],
+      // Dona Graúna, Casuleiras (sedas no varal) e a oficina do Mestre Imbuia
+      ['horta', 8, 6], ['pilha-lenha', 2, 6], ['varal', 18, 25, 'roxa'], ['pilha-lenha', 39, 22], ['barris', 32, 22], ['tronco-caido', 31, 24], ['pilha-lenha', 35, 24],
+      // largo: poço, mesa de pedra, colmeias, balanço e passarinho
+      ['poco', 35, 12], ['mesa-praca', 30, 19], ['colmeia', 37, 17], ['balanco', 7, 20], ['joao-de-barro', 24, 12], ['banco', 24, 21], ['toco', 10, 12], ['samambaia', 11, 10], ['samambaia', 15, 13], ['samambaia', 16, 6], ['samambaia', 13, 5],
+    ),
   ],
   placas: placas.map((p) => p.placa),
   warps: [
@@ -95,4 +106,4 @@ const zona: ZonaDef = {
   ],
   gatilhos: [{ x: 39, y: 15, w: 1, h: 2, script: 'rival-2', se: 'insignia:2&!flag:rival-2' }],
 };
-export default zona;
+export default enfeitar(zona);

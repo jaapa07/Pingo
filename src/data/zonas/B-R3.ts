@@ -6,6 +6,7 @@
  * (Cachoeira), com a ilhota do tesouro. Missão: os três alunos fujões do Mestre Cabaça (`b2-aluno-1..3`).
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, E, duelista, gente, item, placa, obj, objs } from './_b2s-lib';
 
 const p = new Pincel(100, 32, '.');
@@ -107,4 +108,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-boa', todos: [E(38, 57, 59, 60), E(114, 57, 59, 40)] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

@@ -2,7 +2,7 @@
  * BAKE dos mapas: lê as zonas de src/data/zonas, aplica o autotile do tileset e grava, por zona,
  * os chunks de chão, camada alta e tiras de animação de cada período + zona.json (docs/BAKE.md).
  * Também grava o tilesheet de cada tileset em public/assets/tiles/.
- * Uso: tsx tools/bake-maps.ts [idDaZona|prefixo* ...] [--so-tiles] [--previa=pasta]
+ * Uso: tsx tools/bake-maps.ts [idDaZona|prefixo* ...] [--so-tiles] [--previa=pasta] [--sem-interior]
  */
 import { readdirSync, existsSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -12,6 +12,7 @@ import type { TilesetExterior } from '../src/data/tilesets/tipos';
 import { CATALOGO_EXTERIOR } from '../src/data/catalogo-objetos';
 import { Img, VAZIO, PERIODOS, tabelaPeriodo, corNoPeriodo, type Periodo } from './pixel/tile';
 import { Compositor, QUADROS, T, completarPintada, type TilesetProprio, type ZonaPintada } from './scenery/exterior/compositor';
+import { tingirAguas } from './scenery/exterior/aguas';
 import { PINTORES_EXTRA, type InfoObjeto, type PintorObjeto } from './scenery/exterior/objetos';
 import { gravarTilesheet } from './scenery/exterior/tilesheet';
 
@@ -35,11 +36,11 @@ async function carregarTilesets(): Promise<Map<string, QualquerTileset>> {
   }
   // tilesets com pintor próprio (interiores): tools/scenery/interior/index.ts exporta TILESETS_INTERIOR
   const interior = resolve(RAIZ, 'tools/scenery/interior/index.ts');
-  if (existsSync(interior)) {
+  if (existsSync(interior)) try {
     const m = await importar<{ TILESETS_INTERIOR?: TilesetProprio[]; PINTORES_INTERIOR?: Record<string, PintorObjeto> }>(interior);
     for (const t of m.TILESETS_INTERIOR ?? []) mapa.set(t.nome, t);
     Object.assign(PINTORES_EXTRA, m.PINTORES_INTERIOR ?? {});
-  }
+  } catch (e) { if (!opcao('sem-interior')) throw e; console.error('! interiores fora desta prévia'); }
   return mapa;
 }
 async function carregarCatalogo(): Promise<Record<string, InfoObjeto>> {
@@ -84,6 +85,7 @@ function noPeriodo(img: Img, p: Periodo, z: ZonaPintada): Img {
 
 export function assarZona(zona: ZonaDef, ts: QualquerTileset, catalogo: Record<string, InfoObjeto>, saida: string): { chunks: number; arquivos: number; previas: [Periodo, Img][] } {
   const z: ZonaPintada = ehProprio(ts) ? completarPintada(ts.pintarZona(zona, catalogo)) : new Compositor(zona, ts, catalogo).pintar();
+  if (!ehProprio(ts)) tingirAguas(zona, ts, z);
   const soDia = !ts.periodos || ['interior', 'caverna', 'ginasio', 'dungeon'].includes(zona.tipo);
   const periodos: Periodo[] = soDia ? ['dia'] : PERIODOS;
   rmSync(saida, { recursive: true, force: true });

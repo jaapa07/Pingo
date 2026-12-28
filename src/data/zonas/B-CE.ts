@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { E } from './_b1-lib';
 
 /**
@@ -123,4 +124,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-velha', todos: [E(37, 20, 26, 100)] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

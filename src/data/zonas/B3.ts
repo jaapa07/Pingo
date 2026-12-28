@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, bordas, saidas, gente, duelista, item, placa } from './_b1-lib';
 
 /**
@@ -37,7 +38,7 @@ const zona: ZonaDef = {
   pouso: [8, 15],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'Y', 'ginasio', { cor: '#5c2a1a,#9c4a2a,#e09a5a' }), obj(g, 'H', 'mina-entrada'), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'),
+    obj(g, 'Y', 'ginasio', { tema: 'pedra', cor: '#5c2a1a,#9c4a2a,#e09a5a' }), obj(g, 'H', 'mina-entrada'), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'),
     obj(g, 'A', 'casa-colonial-a'), obj(g, 'B', 'casa-colonial-b'), obj(g, 'K', 'coreto'),
     ...objs(g, 'u', 'cacto'), ...objs(g, 'U', 'pedra-grande'),
     { o: 'poste', x: 24, y: 14 }, { o: 'poste', x: 10, y: 20 }, { o: 'poste', x: 33, y: 30 }, { o: 'fogueira', x: 32, y: 13 },
@@ -67,4 +68,4 @@ const zona: ZonaDef = {
   ],
   itens: [item(g, 'k', 'pt-46'), item(g, 'j', 'pedra-solar'), item(g, 'z', 'pepita', 2), item(g, 'q', 'elixir-andiroba', 1, true), item(g, 'i', 'cuia-ouro', 3)],
 };
-export default zona;
+export default enfeitar(zona);

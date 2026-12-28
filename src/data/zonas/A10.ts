@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar, vida } from './_enfeites';
 import { grade, obj, entrada, saidas, gente, item, placa } from './_a1-grade';
 
 /**
@@ -57,10 +58,22 @@ const zona: ZonaDef = {
   pouso: [30, 14],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'Y', 'ginasio', { cor: '#2f6b2a,#58a83c,#cfe8a0' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'L', 'laboratorio'),
+    obj(g, 'Y', 'ginasio', { tema: 'mata', cor: '#2f6b2a,#58a83c,#cfe8a0' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'L', 'laboratorio'),
     obj(g, 'A', 'casa-palafita'), obj(g, 'B', 'casa-palafita'), obj(g, 'F', 'fonte'), obj(g, 'y', 'poste'),
     ...g.todos('I').map(([x, y]) => ({ o: 'buriti', x, y })),
     ...placas.map((p) => p.objeto),
+    ...vida(
+      // saída para o Platô da Liga: pórtico e estandartes
+      ['portal', 20, 3], ['estandarte', 19, 6, 'ouro'], ['estandarte', 24, 6, 'mata'], ['varal-bandeiras', 19, 20],
+      // ginásio da Folha
+      ['floreira', 7, 10, 'branca'], ['floreira', 10, 10, 'branca'],
+      // Dona Carandá (banca de doces) e Seu Tucum
+      ['barraca', 9, 22, 'rosa'], ['horta', 2, 22], ['varal', 9, 27], ['bicicleta', 16, 28], ['vaso', 12, 30, 'vermelha'],
+      // laboratório de campo e a lagoa de vereda
+      ['cata-vento', 29, 23], ['colmeia', 37, 22], ['horta', 36, 20], ['vitorias-pequenas', 38, 3], ['vitorias-pequenas', 41, 4], ['vitorias-pequenas', 37, 6], ['vitorias-pequenas', 40, 7], ['banco', 33, 10],
+      // largo da fonte
+      ['mesa-praca', 25, 21], ['poco', 14, 11], ['joao-de-barro', 17, 18],
+    ),
   ],
   placas: placas.map((p) => p.placa),
   warps: [
@@ -87,4 +100,4 @@ const zona: ZonaDef = {
     { x: 40, y: 20, item: 'garrafada', oculto: true, flag: 'item:A10:40,20' },
   ],
 };
-export default zona;
+export default enfeitar(zona);

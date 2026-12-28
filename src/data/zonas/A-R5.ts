@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade } from './_a2-grade';
 
 /**
@@ -93,4 +94,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-boa', todos: [{ e: 113, nv: [27, 29], peso: 60 }, { e: 37, nv: [27, 29], peso: 40 }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

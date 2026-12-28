@@ -10,6 +10,7 @@ import type { ObjetoCatalogo } from '../../../src/data/catalogo-objetos';
 import { Img, VAZIO, hex } from '../../pixel/tile';
 import { ARVORES, type Cores } from './arvores';
 import { Tela, type Rampa } from './pintor';
+import { FACHADAS } from './ginasios';
 
 export type InfoObjeto = Pick<ObjetoCatalogo, 'w' | 'h' | 'alto'>;
 export interface ObjetoPintado {
@@ -23,8 +24,8 @@ export interface ObjetoPintado {
 export interface CtxObjeto { c: Cores; ts: TilesetExterior; spawn: ObjetoSpawn; info: InfoObjeto }
 export type PintorObjeto = (x: CtxObjeto) => ObjetoPintado;
 
-interface K { c: Cores; par: Rampa; tel: Rampa; det: Rampa; det2: Rampa; ped: Rampa; met: Rampa; mad: Rampa; vidro: number; luz: number; k: number; br: number; neve: boolean; W: number; H: number; t: Tela }
-function kit(x: CtxObjeto): K {
+export interface K { c: Cores; par: Rampa; tel: Rampa; det: Rampa; det2: Rampa; ped: Rampa; met: Rampa; mad: Rampa; vidro: number; luz: number; k: number; br: number; neve: boolean; W: number; H: number; t: Tela }
+export function kit(x: CtxObjeto): K {
   const cn = x.ts.construcao, h3 = (r: [string, string, string]) => r.map(hex);
   const W = x.info.w * 16, H = (x.info.h + x.info.alto) * 16;
   return {
@@ -32,11 +33,11 @@ function kit(x: CtxObjeto): K {
     mad: ['m', 'M', 'n'].map(x.c), vidro: hex(cn.vidro), luz: hex(cn.luz), k: x.c('k'), br: hex('#ffffff'), neve: !!cn.neve, W, H, t: new Tela(W, H),
   };
 }
-const rampa = (a: string, b: string, c: string): Rampa => [hex(a), hex(b), hex(c)];
+export const rampa = (a: string, b: string, c: string): Rampa => [hex(a), hex(b), hex(c)];
 
 /* ------------------------------ peças de construção ------------------------------ */
-type Estilo = 'telha' | 'zinco' | 'palha' | 'liso';
-function telhado(k: K, x: number, y: number, w: number, h: number, r: Rampa, o: { recuo?: number; estilo?: Estilo } = {}) {
+export type Estilo = 'telha' | 'zinco' | 'palha' | 'liso';
+export function telhado(k: K, x: number, y: number, w: number, h: number, r: Rampa, o: { recuo?: number; estilo?: Estilo } = {}) {
   const { t } = k, recuo = o.recuo ?? 3, estilo = o.estilo ?? 'telha';
   for (let j = 0; j < h; j++) {
     const ins = Math.round(recuo * (1 - j / Math.max(1, h - 1)));
@@ -59,7 +60,7 @@ function telhado(k: K, x: number, y: number, w: number, h: number, r: Rampa, o: 
     }
   }
 }
-function parede(k: K, x: number, y: number, w: number, h: number, r: Rampa, barrado?: Rampa) {
+export function parede(k: K, x: number, y: number, w: number, h: number, r: Rampa, barrado?: Rampa) {
   const { t } = k;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     let tom = 1;
@@ -71,7 +72,7 @@ function parede(k: K, x: number, y: number, w: number, h: number, r: Rampa, barr
   if (barrado) { t.ret(x, y + h - 5, w, 5, barrado[1]); t.ret(x, y + h - 5, w, 1, barrado[2]); t.ret(x, y + h - 1, w, 1, barrado[0]); t.ret(x + w - 2, y + h - 4, 2, 3, barrado[0]); }
 }
 /** parede de tábuas (casas de madeira) ou de tijolo */
-function tabuado(k: K, x: number, y: number, w: number, h: number, r: Rampa, vertical = false) {
+export function tabuado(k: K, x: number, y: number, w: number, h: number, r: Rampa, vertical = false) {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const a = vertical ? i : j, b = vertical ? j : i;
     let tom = a % 4 === 3 ? 0 : a % 4 === 0 ? 2 : 1;
@@ -80,7 +81,7 @@ function tabuado(k: K, x: number, y: number, w: number, h: number, r: Rampa, ver
     k.t.p(x + i, y + j, r[tom]);
   }
 }
-function tijolo(k: K, x: number, y: number, w: number, h: number, r: Rampa) {
+export function tijolo(k: K, x: number, y: number, w: number, h: number, r: Rampa) {
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const fila = (j / 4) | 0, junta = j % 4 === 3 || (i + fila * 4) % 8 === 7;
     let tom = junta ? 0 : (i * 3 + fila * 5) % 11 === 0 ? 2 : 1;
@@ -88,7 +89,7 @@ function tijolo(k: K, x: number, y: number, w: number, h: number, r: Rampa) {
     k.t.p(x + i, y + j, r[tom]);
   }
 }
-function porta(k: K, x: number, y: number, w: number, h: number, r: Rampa, arco = false) {
+export function porta(k: K, x: number, y: number, w: number, h: number, r: Rampa, arco = false) {
   const { t } = k;
   t.ret(x - 1, y - 1, w + 2, h + 1, r[0]);
   t.ret(x, y, w, h, r[1]);
@@ -100,7 +101,7 @@ function porta(k: K, x: number, y: number, w: number, h: number, r: Rampa, arco 
   if (arco) { t.p(x - 1, y - 1, VAZIO); t.p(x + w, y - 1, VAZIO); t.ret(x + 1, y - 2, w - 2, 1, r[0]); t.ret(x + 2, y - 1, w - 4, 1, k.vidro); }
   t.ret(x - 2, y + h, w + 4, 1, k.ped[2]);
 }
-function janela(k: K, x: number, y: number, w: number, h: number, mold: Rampa, o: { ven?: Rampa; arco?: boolean; floreira?: boolean } = {}) {
+export function janela(k: K, x: number, y: number, w: number, h: number, mold: Rampa, o: { ven?: Rampa; arco?: boolean; floreira?: boolean } = {}) {
   const { t } = k;
   if (o.ven) for (const vx of [x - 4, x + w + 1]) { t.ret(vx, y, 3, h, o.ven[1]); for (let j = 1; j < h; j += 2) t.ret(vx, y + j, 3, 1, o.ven[0]); t.ret(vx, y, 3, 1, o.ven[2]); }
   t.ret(x, y, w, h, mold[1]); t.ret(x, y, w, 1, mold[2]); t.ret(x, y + h - 1, w, 1, mold[0]);
@@ -114,16 +115,16 @@ function janela(k: K, x: number, y: number, w: number, h: number, mold: Rampa, o
     for (let i = 0; i < w + 1; i += 2) { t.p(x - 1 + i, y + h, k.c('v')); t.p(x + i, y + h - 1, i % 4 ? k.c('p') : k.c('y')); }
   }
 }
-function chamine(k: K, x: number, y: number, h: number, r: Rampa) {
+export function chamine(k: K, x: number, y: number, h: number, r: Rampa) {
   k.t.ret(x, y, 6, h, r[1]); k.t.ret(x, y, 1, h, r[2]); k.t.ret(x + 4, y, 2, h, r[0]);
   k.t.ret(x - 1, y - 2, 8, 3, r[1]); k.t.ret(x - 1, y - 2, 8, 1, r[2]); k.t.ret(x - 1, y, 8, 1, r[0]);
 }
 /** degrau de pedra na frente da porta */
 const degrau = (k: K, x: number, w: number) => { k.t.ret(x, k.H - 2, w, 2, k.ped[1]); k.t.ret(x, k.H - 2, w, 1, k.ped[2]); };
-function lampiao(k: K, x: number, y: number) {
+export function lampiao(k: K, x: number, y: number) {
   k.t.ret(x, y, 3, 1, k.met[0]); k.t.ret(x, y + 1, 3, 3, k.luz); k.t.p(x + 1, y + 2, k.br); k.t.ret(x, y + 4, 3, 1, k.met[0]);
 }
-const fim = (k: K, extra: Partial<ObjetoPintado> = {}): ObjetoPintado => { k.t.contornar(k.k); return { img: k.t.img, ...extra }; };
+export const fim = (k: K, extra: Partial<ObjetoPintado> = {}): ObjetoPintado => { k.t.contornar(k.k); return { img: k.t.img, ...extra }; };
 
 interface OpCasa {
   pAlt?: number; tAlt?: number; tel?: Rampa; estilo?: Estilo; par?: Rampa; bar?: Rampa | null; material?: 'reboco' | 'madeira' | 'tijolo';
@@ -245,6 +246,9 @@ P.venda = (x) => {
 };
 P.ginasio = (x) => {
   const k = kit(x), { t, W, H } = k;
+  // fachada temática do ginásio (`tema` no spawn); sem tema, o templo de pedra (Salão da Vila Cascavel e Conselho)
+  const fachada = FACHADAS[String(x.spawn.tema ?? '')];
+  if (fachada) return fachada(k, typeof x.spawn.cor === 'string' ? rampa(...(x.spawn.cor as string).split(',') as [string, string, string]) : k.det);
   const tema = typeof x.spawn.cor === 'string' ? rampa(...(x.spawn.cor as string).split(',') as [string, string, string]) : k.det;
   const yP = H - 1 - 46;
   parede(k, 3, yP, W - 6, 46, k.ped);
@@ -669,8 +673,266 @@ P.cuieira = (x) => {
 export const PINTORES_EXTERIOR = P;
 /** registro extra (interiores): nome → pintor; preenchido por tools/bake-maps.ts */
 export const PINTORES_EXTRA: Record<string, PintorObjeto> = {};
+/** props de vila e de campo (v2 do cenário): registrados por ./props */
+export const PINTORES_PROPS: Record<string, PintorObjeto> = {};
 export function pintarObjeto(nome: string, x: CtxObjeto): ObjetoPintado {
-  const p = P[nome] ?? PINTORES_EXTRA[nome];
+  const p = P[nome] ?? PINTORES_PROPS[nome] ?? PINTORES_EXTRA[nome];
   if (!p) throw new Error(`sem pintor para o objeto "${nome}"`);
   return p(x);
 }
+
+/* ============================== lugares solenes (Liga, Conselho, Encontro das Águas, vulcão) ============================== */
+/** cor cerimonial do spawn: rampa de quatro tons + emblema 7×7 */
+const SOLENE: Record<string, { r: Rampa; emblema: string[] }> = {
+  mar: { r: ['#16407c', '#2c74c4', '#62b4ec', '#d8f4ff'].map(hex), emblema: ['..###..', '.#...#.', '#..#..#', '#.##..#', '#....#.', '.####..', '#######'] },
+  brasa: { r: ['#7c2018', '#cc4424', '#f4903c', '#ffe08c'].map(hex), emblema: ['...#...', '..##...', '..###.#', '.#####.', '###.###', '##...##', '.##.##.'] },
+  nevoa: { r: ['#443070', '#7458ac', '#a892dc', '#ece0ff'].map(hex), emblema: ['.#####.', '#.....#', '#.###.#', '#.#.#.#', '#.#...#', '#..####', '.##....'] },
+  pampa: { r: ['#6a4a1c', '#a87c2c', '#d8b858', '#fff0b0'].map(hex), emblema: ['.##.##.', '##...##', '#.....#', '#.....#', '#.....#', '##...##', '.#...#.'] },
+  ouro: { r: ['#8a2434', '#c83c4c', '#f07868', '#ffe890'].map(hex), emblema: ['#..#..#', '.#.#.#.', '..###..', '#######', '..###..', '.#.#.#.', '#..#..#'] },
+  mata: { r: ['#1c5038', '#2e8450', '#68bc64', '#d8f49c'].map(hex), emblema: ['....###', '..####.', '.#####.', '.###.#.', '###.##.', '.#.##..', '#......'] },
+  ceu: { r: ['#3c5c9c', '#70a0dc', '#b4d8f8', '#ffffff'].map(hex), emblema: ['#.....#', '##...##', '.##.##.', '..###..', '...#...', '..###..', '.#...#.'] },
+  terra: { r: ['#54382c', '#8c6044', '#bc9068', '#f0d8a4'].map(hex), emblema: ['...#...', '..###..', '..#.#..', '.##..#.', '.#...##', '##....#', '#######'] },
+};
+const solene = (x: CtxObjeto) => SOLENE[String(x.spawn.cor ?? 'ouro')] ?? SOLENE.ouro;
+const OURO: Rampa = ['#8a5c1c', '#d8a434', '#ffe890'].map(hex);
+/** lava: [crosta, sombra, base, clara, brilho] */
+const LAVA = ['#3a1c24', '#a02c1c', '#e0601c', '#ffa030', '#ffe878'].map(hex);
+/** pedra clara das obras cerimoniais (cor da fachada do bioma) */
+const marmore = (k: K): Rampa => [k.par[0], k.par[1], k.par[2]];
+const quatro = (x: CtxObjeto, fn: (k: K, f: number) => void, extra: Partial<ObjetoPintado> = {}, contorno = true): ObjetoPintado => {
+  const quadros = [0, 1, 2, 3].map((f) => { const k = kit(x); fn(k, f); if (contorno) k.t.contornar(k.k); return k.t.img; });
+  return { img: quadros[0], quadros, ...extra };
+};
+/** chama de `alt` px com a base em (cx, y); balança entre os quadros */
+function chama(t: Tela, cx: number, y: number, larg: number, alt: number, f: number, r: Rampa) {
+  for (let j = 0; j < alt; j++) {
+    const u = j / alt, m = larg * (1 - u) * (0.75 + 0.45 * Math.sin(u * 3.1)), dx = Math.round([0, 1, 0, -1][(f + (j >> 2)) & 3] * u * 2);
+    for (let i = -Math.ceil(m); i <= Math.ceil(m); i++) { const d = Math.abs(i) / Math.max(1, m); if (d > 1.05) continue; t.p(cx + i + dx, y - j, r[Math.max(0, Math.min(3, Math.round(3.2 - d * 1.9 - u * 1.7)))]); }
+  }
+  t.p(cx + [2, -2, 3, -1][f], y - alt - 1 - (f & 1), r[1]);
+}
+const fogo = (cor: { r: Rampa }): Rampa => (cor === SOLENE.nevoa || cor === SOLENE.mar || cor === SOLENE.ceu || cor === SOLENE.mata ? cor.r : [LAVA[1], LAVA[2], LAVA[3], LAVA[4]]);
+function lavaEm(t: Tela, dentro: (x: number, y: number) => boolean, w: number, h: number, f: number) {
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (dentro(x, y)) {
+    const v = Math.sin((x + f * 1.5) * 0.55 + Math.sin(y * 0.7) * 1.6) + Math.sin(y * 0.9 - f * 0.8 + x * 0.21);
+    t.p(x, y, v > 1.35 ? LAVA[4] : v > 0.55 ? LAVA[3] : v > -1.1 ? LAVA[2] : LAVA[1]);
+  }
+}
+P.estandarte = (x) => {
+  const k = kit(x), { t, H } = k, s = solene(x), r = s.r;
+  t.ret(7, 4, 2, H - 7, k.met[1]); t.ret(7, 4, 1, H - 7, k.met[2]); t.ret(4, H - 4, 8, 3, k.ped[1]); t.ret(4, H - 4, 8, 1, k.ped[2]); t.ret(4, H - 2, 8, 1, k.ped[0]);
+  t.ret(1, 6, 14, 1, OURO[1]); t.p(1, 6, OURO[2]); t.ret(7, 1, 2, 3, OURO[1]); t.p(7, 1, OURO[2]);
+  for (let j = 0; j < 27; j++) for (let i = 2; i < 14; i++) {
+    if (j > 21 && Math.abs(i - 7.5) < (j - 21) * 1.05) continue; // ponta em rabo de andorinha
+    t.p(i, 7 + j, i === 2 || i === 13 ? OURO[1] : i > 10 ? r[0] : i === 3 || (i + (j >> 3)) % 7 === 0 ? r[2] : r[1]);
+  }
+  s.emblema.forEach((l, j) => { for (let i = 0; i < 7; i++) if (l[i] === '#') t.p(4 + i, 12 + j, r[3]); });
+  t.ret(3, 22, 10, 1, OURO[1]);
+  return fim(k, { sombra: 'elipse' });
+};
+P.braseiro = (x) => {
+  const cor = fogo(solene(x));
+  return quatro(x, (k, f) => {
+    const { t, H } = k, m = marmore(k);
+    t.caixa(3, H - 5, 10, 4, k.ped); t.ret(5, H - 12, 6, 7, m[1]); t.ret(5, H - 12, 1, 7, m[2]); t.ret(9, H - 12, 2, 7, m[0]);
+    chama(t, 8, H - 17, 5, 12, f, cor);
+    for (let j = 0; j < 5; j++) t.ret(1 + j, H - 17 + j, 14 - j * 2, 1, j === 0 ? OURO[2] : j === 1 ? OURO[1] : j < 4 ? k.met[1] : k.met[0]);
+    t.ret(3, H - 18, 10, 1, cor[2]); t.ret(5, H - 18, 5, 1, cor[3]);
+  }, { sombra: 'elipse', luzes: [[8, 16, 42]] });
+};
+P.coluna = (x) => {
+  const k = kit(x), { t, H } = k, m = marmore(k), topo = x.spawn.quebrada ? H - 20 : 5;
+  for (let j = topo; j < H - 5; j++) for (let i = 3; i < 13; i++) { if (x.spawn.quebrada && j < topo + [3, 1, 0, 2, 4, 3, 5, 6, 4, 6][i - 3]) continue; t.p(i, j, i < 5 ? m[2] : i > 10 ? m[0] : (i & 1) ? k.par[0] : m[i < 8 ? 2 : 1]); }
+  if (!x.spawn.quebrada) {
+    t.ret(1, 1, 14, 3, m[1]); t.ret(1, 1, 14, 1, m[2]); t.ret(12, 2, 3, 2, m[0]); t.ret(2, 4, 12, 2, m[1]); t.ret(2, 5, 12, 1, m[0]);
+    t.ret(3, 13, 10, 1, OURO[1]); t.ret(3, 13, 3, 1, OURO[2]);
+  } else t.manchar(6, H - 14, 4, 3, k.c('F'), [m[1], m[2]]);
+  t.ret(2, H - 6, 12, 2, m[1]); t.ret(2, H - 6, 12, 1, m[2]); t.ret(1, H - 4, 14, 3, m[1]); t.ret(1, H - 4, 14, 1, m[2]); t.ret(1, H - 2, 14, 1, m[0]);
+  return fim(k, { sombra: 'caixa' });
+};
+P.medalhao = (x) => {
+  // `aguas`: metade rio escuro, metade rio barrento
+  const duas = x.spawn.cor === 'aguas', k = kit(x), { t, W } = k, s = duas ? SOLENE.mar : solene(x), barro = ['#8c6444', '#c8a078', '#e4c8a0', '#fcecd0'].map(hex), breu = ['#141a30', '#243452', '#46688c', '#a8c8d8'].map(hex), r = s.r, m = marmore(k), c = W / 2 - 0.5;
+  for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+    const dx = i - c, dy = j - c, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx), g8 = Math.floor(((a + Math.PI) / (Math.PI * 2)) * 24);
+    if (d > 39.3) continue;
+    const r = duas ? (dx + Math.sin(dy * 0.3) * 3 < 0 ? breu : barro) : s.r;
+    const junta = Math.abs((((a + Math.PI) / (Math.PI * 2)) * 24) % 1) < 0.07;
+    let cor: number;
+    if (d > 38) cor = k.ped[0];
+    else if (d > 32) cor = junta ? k.ped[0] : d > 37 ? m[2] : g8 % 2 ? m[1] : m[0];
+    else if (d > 30.5) cor = OURO[1];
+    else if (d > 24) cor = g8 % 3 === 0 ? r[2] : junta ? r[0] : r[1];
+    else if (d > 22.8) cor = OURO[1];
+    else cor = duas ? r[(i + j * 3) % 11 === 0 ? 2 : 1] : (i + j * 3) % 23 === 0 ? m[2] : m[1];
+    t.p(i, j, cor);
+  }
+  if (duas) { for (let j = 18; j < 62; j++) t.ret(Math.round(c - Math.sin((j - c) * 0.3) * 3), j, 2, 1, hex('#fff4d8')); return { img: t.img, sombra: 'nenhuma' }; }
+  s.emblema.forEach((l, j) => { for (let i = 0; i < 7; i++) if (l[i] === '#') { t.ret(23 + i * 5, 23 + j * 5, 5, 5, r[1]); if (l[i - 1] !== '#') t.ret(23 + i * 5, 23 + j * 5, 1, 5, r[2]); if (s.emblema[j - 1]?.[i] !== '#') t.ret(23 + i * 5, 23 + j * 5, 5, 1, r[2]); if (s.emblema[j + 1]?.[i] !== '#') t.ret(23 + i * 5, 27 + j * 5, 5, 1, r[0]); } });
+  return { img: t.img, sombra: 'nenhuma' };
+};
+P.passadeira = (x) => {
+  const k = kit(x), { t, W, H } = k, r = solene(x).r;
+  for (let j = 0; j < H; j++) for (let i = 3; i < W - 3; i++) {
+    const b = Math.min(i - 3, W - 4 - i);
+    t.p(i, j, b === 0 ? r[0] : b < 3 ? OURO[b === 1 ? 1 : (j & 3) === 0 ? 2 : 1] : b === 3 ? r[0] : Math.abs(i - 23.5) + Math.abs((j % 16) - 7.5) < 5 ? (Math.abs(i - 23.5) + Math.abs((j % 16) - 7.5) < 3 ? OURO[1] : r[2]) : (i * 3 + j * 5) % 13 === 0 ? r[2] : r[1]);
+  }
+  const pt = x.spawn.ponta;
+  if (pt === 's') { t.ret(3, H - 5, W - 6, 1, OURO[1]); for (let i = 3; i < W - 3; i++) for (let j = H - 4; j < H; j++) t.p(i, j, j < H - 3 + (i & 1) * 2 ? OURO[(i >> 1) & 1 ? 1 : 2] : VAZIO); }
+  if (pt === 'n') { t.ret(3, 4, W - 6, 1, OURO[1]); for (let i = 3; i < W - 3; i++) for (let j = 0; j < 4; j++) t.p(i, j, j >= 1 + (i & 1) * 2 ? OURO[(i >> 1) & 1 ? 1 : 2] : VAZIO); }
+  return { img: t.img, sombra: 'nenhuma' };
+};
+P.altar = (x) => {
+  const s = solene(x);
+  return quatro(x, (k, f) => {
+    const { t, W, H } = k, m = marmore(k);
+    for (let d = 0; d < 3; d++) { const y = H - 7 - d * 7, i = d * 5; t.ret(1 + i, y, W - 2 - i * 2, 6, m[0]); t.ret(1 + i, y - 2, W - 2 - i * 2, 3, m[1]); t.ret(1 + i, y - 2, W - 2 - i * 2, 1, m[2]); for (let q = 5 + i; q < W - 4 - i; q += 9) t.ret(q, y + 1, 1, 5, k.ped[0]); }
+    t.ret(13, H - 14, 22, 5, s.r[1]); t.ret(13, H - 14, 22, 1, OURO[1]); for (let q = 14; q < 34; q += 2) t.p(q, H - 9, OURO[1]);
+    t.ret(16, H - 27, 16, 5, k.met[1]); t.ret(15, H - 28, 18, 2, OURO[1]); t.ret(15, H - 28, 18, 1, OURO[2]); t.ret(18, H - 22, 12, 1, k.met[0]);
+    chama(t, 24, H - 29, 6, 12, f, fogo(s));
+  }, { sombra: 'caixa', luzes: [[24, 16, 48]] });
+};
+P.cristal = (x) => {
+  const k = kit(x), { t, H } = k, r = solene(x).r;
+  const ponta = (cx: number, base: number, alt: number, l: number, inc: number) => { for (let j = 0; j < alt; j++) { const u = j / alt, m = u > 0.7 ? l * (1 - u) / 0.3 : l, ox = Math.round(inc * u); for (let i = -Math.ceil(m); i <= Math.ceil(m); i++) t.p(cx + i + ox, base - j, i < -m * 0.35 ? r[3] : i < m * 0.3 ? r[2] : i < m * 0.8 ? r[1] : r[0]); } };
+  ponta(8, H - 3, 24, 3, 0); ponta(4, H - 3, 13, 2, -3); ponta(12, H - 3, 15, 2, 3);
+  t.esfera(8, H - 3, 7, 2.5, [k.ped[0], k.ped[1], k.ped[2]]);
+  return fim(k, { sombra: 'elipse', luzes: [[8, H - 12, 24]] });
+};
+P.concha = (x) => {
+  const k = kit(x), { t, W, H } = k, r = ['#a86480', '#e8a8b4', '#ffdcd8', '#ffffff'].map(hex);
+  for (let j = 0; j < 20; j++) for (let i = 0; i < W; i++) { const dx = i - 15.5, dy = 20 - j, d = Math.hypot(dx / 15, dy / 19); if (d > 1) continue; const a = Math.atan2(dy, dx) * 5.2; t.p(i, H - 26 + j, d > 0.93 ? r[2] : Math.sin(a * 2) > 0.55 ? r[0] : dx < -4 ? r[2] : r[1]); }
+  t.esfera(15.5, H - 6, 14, 4.5, [r[0], r[1], r[2]]); t.elipse(15.5, H - 7, 11, 2.4, r[0]);
+  t.esfera(16, H - 9, 3.4, 3.4, [hex('#8c9cc8'), hex('#d4e0f8'), r[3]]);
+  return fim(k, { sombra: 'elipse' });
+};
+P.coral = (x) => {
+  const k = kit(x), { t, H } = k, r = (x.spawn.cor === 'nevoa' ? SOLENE.nevoa.r : ['#9c2c50', '#e05070', '#ff98a0', '#ffe0dc'].map(hex));
+  for (const [dx, alt] of [[-6, 14], [-3, 21], [1, 24], [4, 18], [7, 12]]) t.curva([8, H - 3], [8 + dx * 0.3, H - 3 - alt * 0.6], [8 + dx, H - 3 - alt], (px, py, u) => { t.p(px, py, r[1]); t.p(px + 1, py, u > 0.6 ? r[2] : r[0]); if (u > 0.93) t.ret(px, py - 1, 2, 2, r[3]); });
+  for (const [a, b] of [[3, 12], [11, 10], [6, 17], [12, 17]]) { t.ret(a, H - b, 2, 1, r[2]); t.p(a, H - b - 1, r[3]); }
+  t.esfera(8, H - 3, 6, 2, [k.ped[0], k.ped[1], k.ped[2]]);
+  return fim(k, { sombra: 'elipse' });
+};
+const FOLHA_RIO: Rampa = ['#1c5c34', '#3c943c', '#7cc848', '#c4ec78'].map(hex);
+function folhaRio(t: Tela, cx: number, cy: number, rx: number, ry: number, corte: number, aba: boolean) {
+  const r = FOLHA_RIO;
+  for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+    const nx = (x + 0.5 - cx) / rx, ny = (y + 0.5 - cy) / ry, d = Math.hypot(nx, ny), a = Math.atan2(ny, nx);
+    if (d > 1 || (Math.abs(a - corte) < 0.16 && d > 0.25)) continue;
+    const nervo = Math.abs(((a * 8) / Math.PI) % 1) < 0.14 && d > 0.2;
+    t.p(x, y, aba && d > 0.82 ? (ny > 0.25 ? hex('#a84858') : r[3]) : !aba && d > 0.8 ? (ny > 0 ? r[0] : r[3]) : nervo ? r[2] : nx + ny > 0.75 ? r[0] : r[1]);
+  }
+}
+function florRio(t: Tela, cx: number, cy: number) {
+  const f = ['#c85890', '#f8a8cc', '#ffffff'].map(hex);
+  for (const [dx, dy, c] of [[-4, 0, 1], [4, 0, 1], [-3, -3, 1], [3, -3, 1], [0, -5, 2], [-2, 1, 0], [2, 1, 0]]) t.elipse(cx + dx * 0.7, cy + dy * 0.7, 2, 2, f[c]);
+  t.ret(cx - 1, cy - 2, 2, 2, OURO[2]);
+}
+P['vitoria-regia'] = (x) => { const k = kit(x); folhaRio(k.t, 16, 17, 15, 12, x.spawn.x % 2 ? 2.2 : 0.7, true); if (x.spawn.flor) florRio(k.t, 22, 12); return fim(k, { sombra: 'nenhuma' }); };
+P['vitorias-pequenas'] = (x) => {
+  const k = kit(x), v = (x.spawn.x * 3 + x.spawn.y) % 3;
+  if (v === 0) { folhaRio(k.t, 5, 5, 4.5, 3.5, 0.8, false); folhaRio(k.t, 11, 11, 4, 3, 2.4, false); } else if (v === 1) { folhaRio(k.t, 8, 8, 6.5, 5, 2, false); florRio(k.t, 10, 6); } else { folhaRio(k.t, 10, 5, 4, 3, 1, false); folhaRio(k.t, 4, 10, 3.5, 2.8, 2.6, false); folhaRio(k.t, 12, 12, 3, 2.4, 0.2, false); }
+  return fim(k, { sombra: 'nenhuma' });
+};
+P['poco-lava'] = (x) => quatro(x, (k, f) => {
+  const { t, W, H } = k, r = k.ped;
+  t.esfera(W / 2, H / 2 + 1, 23, 14, [r[0], r[1], r[2]]); t.elipse(W / 2, H / 2 - 1, 23, 13, r[1]);
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; t.esfera(W / 2 + Math.cos(a) * 20, H / 2 - 1 + Math.sin(a) * 11.5, 4, 3, [r[0], r[1], r[2]]); }
+  lavaEm(t, (a, b) => Math.hypot((a - W / 2 + 0.5) / 17.5, (b - H / 2 + 1) / 9) < 1, W, H, f);
+  for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) { const d = Math.hypot((i - W / 2 + 0.5) / 17.5, (j - H / 2 + 1) / 9); if (d < 1 && d > 0.86 && j < H / 2) t.p(i, j, LAVA[0]); }
+  t.esfera([14, 30, 22, 33][f], [15, 12, 19, 18][f], 2.5, 2, [LAVA[2], LAVA[3], LAVA[4]]);
+}, { sombra: 'nenhuma', luzes: [[24, 16, 40]] });
+P.fornalha = (x) => quatro(x, (k, f) => {
+  const { t, W, H } = k;
+  tijolo(k, 14, 6, 20, 30, k.ped); t.ret(12, 4, 24, 4, k.ped[1]); t.ret(12, 4, 24, 1, k.ped[2]); t.ret(18, 2, 12, 3, k.k);
+  tijolo(k, 3, 26, W - 6, H - 28, k.ped); t.ret(1, 24, W - 2, 4, k.ped[1]); t.ret(1, 24, W - 2, 1, k.ped[2]); t.ret(1, 27, W - 2, 1, k.ped[0]);
+  t.elipse(W / 2, H - 13, 13, 13, k.ped[0]); t.ret(11, H - 13, 26, 11, k.ped[0]);
+  const boca = (a: number, b: number) => (b < H - 13 ? Math.hypot(a - W / 2 + 0.5, b - H + 13) < 11 : a >= 13 && a < 35 && b < H - 3);
+  lavaEm(t, boca, W, H, f);
+  chama(t, 19, H - 4, 4, 10, f, fogo(SOLENE.brasa)); chama(t, 29, H - 4, 4, 12, f + 2, fogo(SOLENE.brasa));
+  for (let i = 14; i < 35; i += 5) t.ret(i, H - 8, 1, 6, k.met[0]); t.ret(12, H - 3, 24, 2, k.met[1]);
+  t.ret(6, 32, 4, 4, OURO[1]); t.ret(38, 32, 4, 4, OURO[1]);
+}, { sombra: 'caixa', luzes: [[24, 52, 44]] });
+P.bigorna = (x) => {
+  const k = kit(x), { t } = k;
+  t.ret(4, 9, 8, 6, k.mad[1]); t.ret(4, 9, 2, 6, k.mad[2]); t.ret(4, 11, 8, 1, k.met[0]);
+  t.ret(3, 2, 11, 3, k.met[1]); t.ret(1, 2, 3, 2, k.met[1]); t.ret(2, 2, 12, 1, k.met[2]); t.ret(6, 5, 5, 2, k.met[0]); t.ret(4, 7, 9, 2, k.met[1]); t.p(9, 1, LAVA[3]); t.p(10, 1, LAVA[4]);
+  return fim(k, { sombra: 'elipse' });
+};
+P.fardo = (x) => {
+  const k = kit(x), { t, H } = k, r = SOLENE.pampa.r;
+  const f = (px: number, py: number) => { for (let j = 0; j < 11; j++) for (let i = 0; i < 15; i++) t.p(px + i, py + j, j === 0 ? r[3] : j > 8 || i > 12 ? r[0] : (i * 5 + j * 3) % 7 === 0 ? r[1] : (i + j * 2) % 5 === 0 ? r[3] : r[2]); for (const i of [4, 10]) t.ret(px + i, py, 1, 11, hex('#a83c2c')); };
+  f(9, H - 22); f(1, H - 12); f(16, H - 12);
+  return fim(k, { sombra: 'caixa' });
+};
+P['carro-de-boi'] = (x) => {
+  const k = kit(x), { t, W, H } = k;
+  t.ret(4, H - 15, W - 14, 3, k.mad[1]); t.ret(4, H - 15, W - 14, 1, k.mad[2]); t.linha(W - 12, H - 13, W - 2, H - 8, k.mad[1], 2);
+  for (let i = 5; i < W - 12; i += 6) { t.ret(i, H - 25, 2, 11, k.mad[1]); t.p(i, H - 25, k.mad[2]); } t.ret(4, H - 22, W - 15, 1, k.mad[2]);
+  for (let i = 7; i < W - 14; i++) for (let j = 0; j < 5 + ((i * 3) % 4); j++) t.p(i, H - 16 - j, SOLENE.pampa.r[(i + j * 2) % 5 === 0 ? 3 : (i * 3 + j) % 7 === 0 ? 1 : 2]);
+  t.esfera(18, H - 9, 8, 8, k.mad); t.ret(17, H - 16, 2, 15, k.mad[0]); t.ret(11, H - 10, 15, 2, k.mad[0]); t.elipse(18, H - 9, 2, 2, k.met[1]);
+  return fim(k, { sombra: 'elipse' });
+};
+P['nevoa-baixa'] = (x) => quatro(x, (k, f) => {
+  const { t, W, H } = k, c = x.spawn.cor === 'ceu' ? [hex('#9cb8e4'), hex('#c4d8f4')] : [hex('#c8c0e0'), hex('#ece8f8')], v = x.spawn.x * 7 + x.spawn.y * 3;
+  for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) {
+    const g = Math.sin((i + v + f) * 0.23 + y * 0.35) + Math.sin(y * 0.8 + v) * 0.6 + 1.1 - Math.pow(Math.abs(i - W / 2 + 0.5) / (W / 2), 3) * 2.6 - Math.pow(Math.abs(y - H / 2 + 0.5) / (H / 2), 2) * 2.2;
+    if (g > 0.95 ? ((i + y) & 1) === 0 : g > 0.35 && (i & 1) === 0 && (y & 1) === 0) t.p(i, y, c[g > 1.5 ? 1 : 0]);
+  }
+}, { sombra: 'nenhuma' }, false);
+/** lava inteira do tile; `margem` = lados sem lava (n s o l + cantos 1 2 3 4 = no ne so se), calculada pela zona */
+P.lava = (x) => {
+  const m = String(x.spawn.margem ?? ''), X0 = x.spawn.x * 16, Y0 = x.spawn.y * 16, h = (x.spawn.x * 13 + x.spawn.y * 29 + ((x.spawn.x * x.spawn.y) % 7)) % 11;
+  const onda = (g: number) => Math.sin(g * 0.42) * 1.1 + Math.sin(g * 0.17 + 1) * 1.3;
+  return quatro(x, (k, f) => {
+    const { t } = k, fase = (f * Math.PI) / 2;
+    for (let y = 0; y < 16; y++) for (let i = 0; i < 16; i++) {
+      const gx = X0 + i, gy = Y0 + y;
+      let d = 99;
+      if (m.includes('n')) d = Math.min(d, y - 1 + onda(gx)); if (m.includes('s')) d = Math.min(d, 15 - y + onda(gx + 9));
+      if (m.includes('o')) d = Math.min(d, i + onda(gy)); if (m.includes('l')) d = Math.min(d, 15 - i + onda(gy + 9));
+      [['1', 0, 0], ['2', 15, 0], ['3', 0, 15], ['4', 15, 15]].forEach(([c, a, b]) => { if (m.includes(c as string)) d = Math.min(d, Math.hypot(i - (a as number), y - (b as number)) + 0.5); });
+      const v = Math.sin(gx * 0.13 + Math.sin(gy * 0.11) * 2.2 + Math.sin(fase) * 0.35) + Math.sin(gy * 0.19 - gx * 0.05 + Math.cos(fase) * 0.4) * 0.9 + Math.sin((gx + gy) * 0.31) * 0.3;
+      let cor = v > 1.45 ? LAVA[4] : v > 0.75 ? LAVA[3] : v > -0.9 ? LAVA[2] : hex('#c4441c');
+      if (d < 1.2) cor = LAVA[0]; else if (d < 2.6) cor = LAVA[1]; else if (d < 4.6 && v < 0.9) cor = hex('#c4441c');
+      t.p(i, y, cor);
+    }
+    if (m) return;
+    if (h === 0 || h === 5) { // placa de crosta boiando
+      const cx = 7 + (h ? 2 : 0), cy = 8 + (f === 1 || f === 2 ? 1 : 0);
+      t.elipse(cx, cy + 1, 6, 3.6, LAVA[1]); t.elipse(cx, cy, 5.5, 3.2, LAVA[0]); t.elipse(cx - 1, cy - 1, 3.5, 1.6, hex('#5c3038')); t.linha(cx - 2, cy - 1, cx + 2, cy + 1, LAVA[2]);
+    } else if (h === 2 || h === 7) { // bolha que cresce e estoura
+      const r0 = [1, 2, 3, 0][(f + h) & 3]; if (r0) { t.elipse(8, 9, r0 + 0.5, r0, LAVA[3]); t.elipse(8, 9, r0 - 0.5, r0 - 0.7, LAVA[4]); } else for (const [a, b] of [[4, 7], [12, 8], [8, 4]]) t.p(a, b, LAVA[4]);
+    }
+  }, { sombra: 'nenhuma' }, false);
+};
+P.brasas = (x) => quatro(x, (k, f) => {
+  const { t } = k, v = (x.spawn.x * 5 + x.spawn.y * 3) % 3, tr = [[[2, 4], [6, 7], [10, 6], [14, 11]], [[3, 13], [7, 9], [8, 5], [12, 2]], [[1, 9], [5, 10], [9, 8], [14, 4]]][v];
+  for (let q = 0; q < 3; q++) { t.linha(tr[q][0], tr[q][1] + 1, tr[q + 1][0], tr[q + 1][1] + 1, LAVA[0]); t.linha(tr[q][0], tr[q][1], tr[q + 1][0], tr[q + 1][1], LAVA[2 + ((f + q) & 1)]); }
+  t.linha(tr[1][0], tr[1][1], tr[1][0] - 2, tr[1][1] + 4, LAVA[1]); t.p(tr[2][0], tr[2][1], LAVA[4]);
+  t.p([4, 5, 5, 4][f] + v, 9 - f * 2, LAVA[3]); t.p(12 - v, 12 - ((f + 2) & 3) * 2, LAVA[4]);
+}, { sombra: 'nenhuma' }, false);
+P.fumarola = (x) => quatro(x, (k, f) => {
+  const { t, H } = k, r = [k.ped[0], k.ped[1], k.ped[2]];
+  t.esfera(8, H - 5, 7, 4.5, r); t.elipse(8, H - 8, 3.5, 1.5, LAVA[1]); t.ret(6, H - 8, 4, 1, LAVA[3 + (f & 1)]);
+  // vapor pontilhado subindo (parado na camada alta, vivo no rodapé)
+  for (let j = 0; j < 19; j++) for (let i = -4; i <= 4; i++) { const m = 1.5 + j * 0.16, cx = 8 + Math.round(Math.sin(j * 0.55) * 1.6); if (Math.abs(i) < m && ((i + j) & 1) === 0) t.p(cx + i, H - 10 - j, hex(j > 11 ? '#a89cb8' : '#d8d0e4')); }
+}, { sombra: 'elipse' }, false);
+P['pedras-queda'] = (x) => {
+  const k = kit(x), { t } = k, r = ['r', 'R', 'q', 'Q'].map(k.c);
+  t.esfera(4, 11, 3.6, 3.4, r); t.esfera(11, 10, 4.2, 4.2, r); t.esfera(8, 13, 3, 2.2, r);
+  k.t.contornar(k.k);
+  for (const [a, b] of [[1, 8], [3, 7], [5, 8], [8, 6], [10, 5], [12, 5], [14, 7], [0, 14], [6, 15], [12, 15], [15, 12]]) t.p(a, b, k.c('E'));
+  return { img: t.img, sombra: 'nenhuma' };
+};
+P.basalto = (x) => {
+  const k = kit(x), { t, H } = k, r = ['#201c2c', '#3c3448', '#645870', '#8c8094'].map(hex);
+  for (const [px, alt] of [[1, 24], [22, 28], [8, 40], [15, 33], [5, 14], [18, 18]]) {
+    const y0 = H - 2 - alt;
+    for (let j = 0; j < alt; j++) t.ret(px, y0 + j, 8, 1, r[1]);
+    t.ret(px, y0, 2, alt, r[2]); t.ret(px + 6, y0, 2, alt, r[0]); t.ret(px + 1, y0, 6, 2, r[3]); t.ret(px, y0 + 1, 8, 2, r[2]);
+    for (let j = 9; j < alt; j += 11) t.ret(px, y0 + j, 8, 1, r[0]);
+  }
+  t.linha(10, H - 26, 12, H - 18, LAVA[2]); t.linha(12, H - 18, 11, H - 10, LAVA[3]); t.linha(19, H - 14, 21, H - 6, LAVA[2]); t.p(12, H - 18, LAVA[4]);
+  return fim(k, { sombra: 'caixa', luzes: [[16, H - 10, 22]] });
+};

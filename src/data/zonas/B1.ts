@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade, obj, objs, entrada, bordas, gente, item, placa } from './_b1-lib';
 
 /**
@@ -102,4 +103,4 @@ const zona: ZonaDef = {
     { x: 3, y: 26, item: 'elixir-andiroba', oculto: true, flag: 'item:B1:3,26' },
   ],
 };
-export default zona;
+export default enfeitar(zona);

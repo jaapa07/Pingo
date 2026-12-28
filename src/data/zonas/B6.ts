@@ -10,6 +10,7 @@
  * pedra do mirante ao lado do Passo da Serra (Escalar). No pátio do curtume, o cipó (Facão).
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, saidas, gente, duelista, item, placa } from './_b2s-lib';
 
 const p = new Pincel(50, 38, '.');
@@ -58,7 +59,7 @@ const zona: ZonaDef = {
   id: 'B6', nome: 'Brejo Roxo', mapa: 'B', tipo: 'cidade', tileset: 'brejo', musica: 'cidade-maracatu', arena: 'brejo', passo: 13, pouso: [16, 18], clima: 'garoa',
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'G', 'ginasio', { cor: '#3d1f52,#7b3fa0,#c48be0' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'K', 'oficina'),
+    obj(g, 'G', 'ginasio', { tema: 'veneno', cor: '#3d1f52,#7b3fa0,#c48be0' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'K', 'oficina'),
     obj(g, 'H', 'casa-d'), obj(g, 'I', 'casa-palafita'), obj(g, 'J', 'casa-palafita'),
     ...placas.map((q) => q.objeto),
     { o: 'poste', x: 23, y: 19 }, { o: 'poste', x: 26, y: 22 }, { o: 'poste', x: 37, y: 19 }, { o: 'poste', x: 12, y: 19 }, { o: 'poste', x: 32, y: 14 },
@@ -108,4 +109,4 @@ const zona: ZonaDef = {
     item(g, '!', 'pt-21'), item(g, '?', 'folha-ancestral'),
   ],
 };
-export default zona;
+export default enfeitar(zona);

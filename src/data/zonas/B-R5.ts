@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, saidas, gente, duelista, item, placa, E } from './_b2n-lib';
 import { B7_PARA_BR5 } from './_b2n-ligacoes';
 
@@ -116,4 +117,4 @@ const zona: ZonaDef = {
     { metodo: 'caverna', taxa: 0.08, todos: [E(32, 64, 66, 22), E(172, 64, 66, 20), E(94, 64, 66, 18), E(31, 64, 66, 16), E(166, 64, 66, 14), E(162, 64, 66, 10)] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

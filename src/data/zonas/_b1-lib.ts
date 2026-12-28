@@ -12,6 +12,7 @@ import type { Dir, NpcDef, ObjetoSpawn, Warp, ItemChao, ZonaDef, Encontro } from
 import { CATALOGO_EXTERIOR } from '../catalogo-objetos';
 import { CATALOGO_INTERIOR } from '../catalogo-interiores';
 import { tr } from '../../i18n';
+import { pessoaEm, portasServico, salaPosto, salaVenda } from './_servicos';
 
 export const ERROS_B1: string[] = [];
 const erro = (s: string) => { ERROS_B1.push(s); console.error('[zonas B1]', s); };
@@ -137,75 +138,37 @@ export function placa(g: Grade, m: string, texto: string): { objeto: ObjetoSpawn
 /** encontro: espécie, nível mínimo, nível máximo, peso */
 export const E = (e: number, a: number, b: number, peso: number): Encontro => ({ e, nv: [a, b], peso });
 
-/* ------------------------------ serviços de cidade (planta comum do Sertão) ------------------------------ */
+/* ------------------------------ serviços de cidade (plantas e estilos regionais em _servicos.ts) ------------------------------ */
 interface Visita { sprite: string; nome: string; fala: string[]; mov?: NpcDef['mov'] }
 /** Posto Guardião: atendente (script `posto`), máquina de cura, Viveiro, rádio e mural. Entrada em (6, 8). */
 export function postoGuardiao(cidade: string, nomeCidade: string, passo: number, arena: string, volta: Ponto, mural: string[], visitas: [Visita, Visita]): ZonaDef {
   const id = `${cidade}-posto`;
-  const g = grade(id, [
-    '##############',
-    '###K######W###',
-    '#R..hh.1...V.#',
-    '#.....BBB....#',
-    '#Q...........#',
-    '#.ss.......2.#',
-    '#..3..aa.....#',
-    '#.....aa....R#',
-    '#............#',
-    '######DD######',
-  ], { K: '#', W: '#', R: '.', h: '.', V: '.', B: '.', s: '.', a: ',', D: '+', Q: '.', '1': '.', '2': '.', '3': '.' });
+  const g = salaPosto(cidade, { mural: { o: 'quadro', texto: mural }, radio: true });
   return {
     id, nome: tr('Posto Guardião de {cidade}', { cidade: nomeCidade }), mapa: 'B', tipo: 'interior', tileset: 'predio', musica: 'posto', arena, passo,
     mapaChars: g.mapa,
-    objetos: [
-      { o: 'tema', x: 0, y: 0, tema: 'posto' },
-      obj(g, 'K', 'quadro', { texto: mural }), obj(g, 'W', 'janela'),
-      ...objs(g, 'R', 'planta'),
-      { o: 'maquina-cura', x: g.todos('h')[0]?.[0] ?? 4, y: g.todos('h')[0]?.[1] ?? 2, texto: ['A máquina de cura do Posto: seis berços de cuia e uma luz verde que dá sono só de olhar.'] },
-      { o: 'balcao', x: g.todos('B')[0]?.[0] ?? 6, y: g.todos('B')[0]?.[1] ?? 3 },
-      obj(g, 'V', 'viveiro', { script: 'viveiro' }),
-      obj(g, 'Q', 'radio', { script: 'radio' }),
-      { o: 'banco-estacao', x: g.todos('s')[0]?.[0] ?? 2, y: g.todos('s')[0]?.[1] ?? 5 },
-      { o: 'tapete-a', x: g.todos('a')[2]?.[0] ?? 6, y: g.todos('a')[2]?.[1] ?? 7 },
-    ],
-    warps: saidas(g, 'D', cidade, volta[0], volta[1], 's', 'porta'),
+    objetos: g.objetos,
+    warps: portasServico(g, cidade, volta),
     npcs: [
-      gente(g, '1', 'atendente', 'npc-atendente-posto', 'Guardiã do Posto', { dir: 's', script: 'posto' }),
-      gente(g, '2', `${id}-a`, visitas[0].sprite, visitas[0].nome, { fala: visitas[0].fala, mov: visitas[0].mov ?? 'olhar' }),
-      gente(g, '3', `${id}-b`, visitas[1].sprite, visitas[1].nome, { fala: visitas[1].fala, mov: visitas[1].mov }),
+      pessoaEm(g.gente('1'), 'atendente', 'npc-atendente-posto', 'Guardiã do Posto', { dir: 's', script: 'posto' }),
+      pessoaEm(g.gente('2'), `${id}-a`, visitas[0].sprite, visitas[0].nome, { fala: visitas[0].fala, mov: visitas[0].mov ?? 'olhar' }),
+      pessoaEm(g.gente('3'), `${id}-b`, visitas[1].sprite, visitas[1].nome, { fala: visitas[1].fala, mov: visitas[1].mov }),
     ],
   };
 }
 /** Venda: vendedor atrás do balcão; `estoques` = [condição, itens] em ordem (vale o primeiro que cumprir). Entrada em (5, 7). */
 export function venda(cidade: string, nomeCidade: string, passo: number, arena: string, volta: Ponto, vendedor: { nome: string; fala: string }, estoques: [string, string[]][], fregues: Visita): ZonaDef {
   const id = `${cidade}-venda`;
-  const g = grade(id, [
-    '############',
-    '##K#####W###',
-    '#PP.PP..1.J#',
-    '#......BBB.#',
-    '#..........#',
-    '#.Js.....2.#',
-    '#.G..aa....#',
-    '#....aa..PP#',
-    '#####DD#####',
-  ], { K: '#', W: '#', P: '.', B: '.', J: '.', s: '.', G: '.', a: ',', D: '+', '1': '.', '2': '.' });
-  const pr = g.todos('P'), [vx, vy] = g.p('1');
+  const g = salaVenda(cidade, { prateleira: ['Prateleiras cheias: cuias, chás, rapadura e um vidro de pequi em conserva que ninguém tem coragem de abrir.'] });
+  const [vx, vy] = g.gente('1');
   return {
     id, nome: tr('Venda de {cidade}', { cidade: nomeCidade }), mapa: 'B', tipo: 'interior', tileset: 'predio', musica: 'venda', arena, passo,
     mapaChars: g.mapa,
-    objetos: [
-      { o: 'tema', x: 0, y: 0, tema: 'venda' },
-      obj(g, 'K', 'quadro'), obj(g, 'W', 'janela'),
-      ...[pr[0], pr[2], pr[4]].filter(Boolean).map(([x, y]) => ({ o: 'prateleira', x, y, texto: ['Prateleiras cheias: cuias, chás, rapadura e um vidro de pequi em conserva que ninguém tem coragem de abrir.'] })),
-      { o: 'balcao', x: g.todos('B')[0]?.[0] ?? 7, y: g.todos('B')[0]?.[1] ?? 3 },
-      ...objs(g, 'J', 'caixote'), obj(g, 's', 'saco-graos'), obj(g, 'G', 'barril'),
-      { o: 'tapete-b', x: g.todos('a')[2]?.[0] ?? 5, y: g.todos('a')[2]?.[1] ?? 7 },
-    ],
-    warps: saidas(g, 'D', cidade, volta[0], volta[1], 's', 'porta'),
+    objetos: g.objetos,
+    warps: portasServico(g, cidade, volta),
     npcs: [
       ...estoques.map(([se, loja], i) => ({ id: `vendedor-${i + 1}`, sprite: 'npc-vendedor', x: vx, y: vy, dir: 's', nome: vendedor.nome, fala: [vendedor.fala], loja, ...(se ? { se } : {}) } as NpcDef)),
-      gente(g, '2', `${id}-a`, fregues.sprite, fregues.nome, { fala: fregues.fala, mov: fregues.mov ?? 'olhar' }),
+      pessoaEm(g.gente('2'), `${id}-a`, fregues.sprite, fregues.nome, { fala: fregues.fala, mov: fregues.mov ?? 'olhar' }),
     ],
   };
 }

@@ -6,6 +6,7 @@ import type { PisoTipo, ParedeTipo } from '../../../src/data/tilesets/casa';
 import { Tela, VAZIO, h, ruido } from '../arenas/nucleo';
 import { capim } from '../arenas/pecas';
 import type { Tema, Ramp } from './tema';
+import type { TemaServico } from './estilos';
 
 export const T = 16;
 export const PRETO = 0x0b0a14;
@@ -41,6 +42,10 @@ export function paredePx(tipo: ParedeTipo, X: number, fy: number, alt: number, t
   if (fy === 0) return teto[3];
   if (fy === 1) return teto[1];
   const rb = alt - fy; // distância até a base
+  // marca dos serviços de cidade: faixa verde-água do Posto, lambrequim listrado da Venda (estilos.ts)
+  const marca = (t.def as TemaServico).marca, a = t.R.tecido;
+  if (marca === 'faixa' && rb >= 8 && rb <= 12) return rb === 12 ? a[3] : rb === 8 ? a[0] : rb === 11 ? a[2] : a[1];
+  if (marca === 'toldo' && alt > 16 && fy <= 9) { const cor = m(Math.floor(X / 6), 2) === 0, px = m(X, 6), franja = fy > 7 && (px === 0 || px === 5); if (!franja && fy < 9) return cor ? a[fy < 4 ? 2 : 1] : t.R.claro[fy < 4 ? 3 : 2]; return t.R.teto[1]; }
   const rodape = (alto: number) => (rb <= alto ? (rb === alto ? rod[3] : rb === 1 ? rod[0] : rod[2]) : -1);
   switch (tipo) {
     case 'reboco': { const b = rodape(4); if (b >= 0) return b; if (rb === 9 || rb === 10) return rod[2]; if (rb === 8) return rod[1]; return fy < 4 ? r[1] : ruido(X, fy, 22, 3) > 0.7 ? r[3] : h(X, fy, 2) < 0.012 ? r[1] : r[2]; }

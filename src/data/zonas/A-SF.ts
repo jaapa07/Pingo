@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade, obj, entrada, saidas, gente, placa } from './_a1-grade';
 
 /**
@@ -48,4 +49,4 @@ const zona: ZonaDef = {
     gente(g, 'K', 'safari-guia', 'cl-observadora', 'Guia Jaci', { mov: 'vagar', script: 'safari-guia' }),
   ],
 };
-export default zona;
+export default enfeitar(zona);

@@ -1,0 +1,39 @@
+/** Enfeites (src/data/zonas/_enfeites.ts): nada do que se alcançava pode ficar preso. Compara a zona com e sem enfeite,
+ *  automático ou posto à mão (peças de catalogo-props), e acusa peça em cima de peça, de água ou de parede. */
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { ZonaDef } from '../../src/core/tipos';
+import { CATALOGO_EXTERIOR } from '../../src/data/catalogo-objetos';
+import { CATALOGO_PROPS } from '../../src/data/catalogo-props';
+import { CATALOGO_INTERIOR } from '../../src/data/catalogo-interiores';
+import { ORIGINAIS } from '../../src/data/zonas/_enfeites';
+
+const DIR = join(import.meta.dirname, '../../src/data/zonas');
+let erros = 0, total = 0, pecas = 0;
+// nome repetido trocaria um móvel de interior por uma peça de rua
+for (const n of Object.keys(CATALOGO_PROPS)) if (n in CATALOGO_INTERIOR) { erros++; console.log(`✗ "${n}" existe nos dois catálogos`); }
+function alcance(z: ZonaDef, x0: number, y0: number): Set<number> {
+  const W = z.mapaChars[0].length, bloq = new Set<number>(), v = new Set<number>([y0 * W + x0]), f = [[x0, y0]];
+  for (const o of z.objetos ?? []) CATALOGO_EXTERIOR[o.o]?.colisao.forEach((l, j, a) => [...l].forEach((c, i) => { if (c === '#') bloq.add((o.y - a.length + 1 + j) * W + o.x + i); }));
+  while (f.length) { const [x, y] = f.pop()!; for (const [i, j] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const a = x + i, b = y + j, k = b * W + a, c = z.mapaChars[b]?.[a]; if (c === undefined || v.has(k) || bloq.has(k) || '#TtbfMC '.includes(c)) continue; v.add(k); f.push([a, b]); } }
+  return v;
+}
+for (const arq of readdirSync(DIR).filter((a) => !a.startsWith('_') && readFileSync(join(DIR, a), 'utf8').includes('enfeitar('))) {
+  const z = (await import(join(DIR, arq))).default as ZonaDef, crua = ORIGINAIS.get(z.id)!, W = z.mapaChars[0].length; total++;
+  const o: ZonaDef = { ...crua, objetos: (crua.objetos ?? []).filter((s) => !(s.o in CATALOGO_PROPS)) };
+  pecas += (z.objetos?.length ?? 0) - (o.objetos?.length ?? 0) + z.mapaChars.reduce((n, l, y) => n + [...l].filter((c, x) => c !== o.mapaChars[y][x] && 'Tb'.includes(c)).length, 0);
+  const w0 = z.warps[0], a = alcance(o, w0.x, w0.y), b = alcance(z, w0.x, w0.y), cobertos = new Set<number>();
+  const dono = new Map<number, string>();
+  for (const s of z.objetos ?? []) CATALOGO_EXTERIOR[s.o]?.colisao.forEach((l, j, c) => [...l].forEach((ch, i) => {
+    const x = s.x + i, y = s.y - c.length + 1 + j, k = y * W + x, chao = z.mapaChars[y]?.[x];
+    if (s.o in CATALOGO_PROPS && (chao === undefined || (ch === '#' && !'.,:;"'.includes(chao)))) { erros++; console.log(`✗ ${z.id}: ${s.o} em (${x}, ${y}) sobre "${chao}"`); }
+    if (ch !== '#') return;
+    if (dono.has(k) && (s.o in CATALOGO_PROPS || dono.get(k)! in CATALOGO_PROPS)) { erros++; console.log(`✗ ${z.id}: ${s.o} e ${dono.get(k)} no mesmo tile (${x}, ${y})`); }
+    dono.set(k, s.o);
+  }));
+  for (const s of (z.objetos ?? []).filter((s) => !(o.objetos ?? []).includes(s))) CATALOGO_EXTERIOR[s.o].colisao.forEach((l, j, c) => [...l].forEach((_, i) => cobertos.add((s.y - c.length + 1 + j) * W + s.x + i)));
+  for (const k of a) { const x = k % W, y = (k / W) | 0; if (!b.has(k) && !cobertos.has(k) && !'Tb'.includes(z.mapaChars[y][x])) { erros++; if (erros < 20) console.log(`✗ ${z.id}: (${x}, ${y}) ficou preso`); } }
+  for (const [q, l] of [['warp', z.warps], ['pessoa', z.npcs ?? []], ['item', z.itens ?? []]] as const) for (const p of l) if (cobertos.has(p.y * W + p.x) || z.mapaChars[p.y][p.x] !== o.mapaChars[p.y][p.x]) { erros++; console.log(`✗ ${z.id}: ${q} em (${p.x}, ${p.y}) coberto`); }
+}
+console.log(`${erros ? '✗' : '✔'} enfeites: ${total} zonas, ${pecas} peças novas, ${erros} erro(s)`);
+if (erros) process.exit(1);

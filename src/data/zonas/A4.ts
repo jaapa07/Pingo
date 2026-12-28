@@ -1,4 +1,5 @@
 import type { ZonaDef, NpcDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade, obj, entrada, saidas, gente, duelista, item, placa } from './_a1-grade';
 
 /**
@@ -82,7 +83,7 @@ const zona: ZonaDef = {
     obj(g, 'A', 'casa-c'), obj(g, 'B', 'casa-b'), obj(g, 'H', 'casa-f'),
     obj(g, 'F', 'fonte'),
     ...g.todos('I').map(([x, y]) => ({ o: 'ipe-amarelo', x, y })), ...g.todos('y').map(([x, y]) => ({ o: 'poste', x, y })),
-    obj(g, 'Y', 'ginasio', { cor: '#1f5f8f,#3f9fd0,#bfe8f5' }),
+    obj(g, 'Y', 'ginasio', { tema: 'rio', cor: '#1f5f8f,#3f9fd0,#bfe8f5' }),
     { o: 'barco', x: 34, y: 42 }, { o: 'saveiro', x: 18, y: 43 }, { o: 'jangada', x: 14, y: 39 }, { o: 'canoa', x: 26, y: 42 },
     { o: 'coqueiro', x: 5, y: 34 }, { o: 'coqueiro', x: 17, y: 34 }, { o: 'coqueiro', x: 41, y: 34 }, { o: 'coqueiro', x: 50, y: 35 }, { o: 'coqueiro', x: 9, y: 37 },
     ...placas.map((p) => p.objeto),
@@ -138,4 +139,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-boa', todos: [{ e: 37, nv: [20, 24], peso: 100 }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

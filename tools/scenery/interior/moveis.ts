@@ -7,19 +7,10 @@ import { Tela, VAZIO, h } from '../arenas/nucleo';
 import { capim } from '../arenas/pecas';
 import type { Tema, Ramp } from './tema';
 import { chamaPx } from './tiles';
+import { bx, pes, bola, tela, type S, type Pintor } from './pincel';
+import { MOVEIS_REGIONAIS, CHATOS_REGIONAIS } from './regionais';
 
-export interface S { t: Tela; W: number; H: number; R: Tema['R']; q: number }
-type Pintor = (s: S) => void;
 
-/** caixa com tampo (topo px) e frente sombreada */
-function bx(t: Tela, x: number, y: number, w: number, hh: number, r: Ramp, topo = 0) {
-  t.ret(x, y, w, hh, r[2]);
-  if (topo) { t.ret(x, y, w, topo, r[3]); t.hl(x, x + w - 1, y + topo, r[1]); }
-  t.vl(x, y + topo, y + hh - 1, r[3]); t.vl(x + w - 1, y + topo, y + hh - 1, r[1]); t.hl(x, x + w - 1, y + hh - 1, r[0]);
-}
-const pes = (t: Tela, xs: number[], y: number, a: number, r: Ramp) => { for (const x of xs) { t.ret(x, y, 2, a, r[1]); t.vl(x, y, y + a - 1, r[2]); } };
-const bola = (t: Tela, x: number, y: number, rx: number, ry: number, r: Ramp) => t.elipse(x, y, rx, ry, (_x, _y, nx, ny) => { const l = -ny * 0.8 - nx * 0.5; return nx * nx + ny * ny > 0.72 && l < 0 ? r[0] : l > 0.4 ? r[3] : l > -0.2 ? r[2] : r[1]; });
-const tela = (t: Tela, x: number, y: number, w: number, hh: number, r: Ramp, q: number) => { t.ret(x, y, w, hh, r[0]); for (let j = 1; j < hh - 1; j++) for (let i = 1; i < w - 1; i++) t.p(x + i, y + j, (j + q) % 3 === 0 ? r[2] : h(i, j, q) > 0.8 ? r[3] : r[1]); };
 function cama(s: S, w: number, colcha: Ramp, motivo: 'retalho' | 'estrela' | 'liso') {
   const { t, R, H } = s, y0 = H - 32;
   bx(t, 1, y0 + 1, w - 2, 30, R.madeira); t.ret(1, y0 + 1, w - 2, 4, R.madeira[3]); t.hl(1, w - 2, y0 + 5, R.madeira[0]);
@@ -135,10 +126,10 @@ export const CHATOS = new Set(['tapete-a', 'tapete-b', 'tapete-c', 'gin-pedestal
 
 /** Sprite completo do objeto no quadro q, já com contorno. */
 export function pintarMovel(nome: string, w: number, hh: number, alto: number, tema: Tema, q: number): Tela | null {
-  const p = MOVEIS[nome];
+  const p = MOVEIS[nome] ?? MOVEIS_REGIONAIS[nome];
   if (!p) return null;
   const t = new Tela(Math.max(1, w * 16), Math.max(1, (hh + alto) * 16));
   p({ t, W: t.w, H: t.h, R: tema.R, q });
-  if (!CHATOS.has(nome)) t.contornar(tema.k);
+  if (!CHATOS.has(nome) && !CHATOS_REGIONAIS.has(nome)) t.contornar(tema.k);
   return t;
 }

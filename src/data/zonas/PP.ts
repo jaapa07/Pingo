@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, saidas, gente, duelista, item, placa, E } from './_b2n-lib';
 import { AMT_PARA_PP, BR4_PARA_PP } from './_b2n-ligacoes';
 
@@ -118,4 +119,4 @@ const zona: ZonaDef = {
     },
   ],
 };
-export default zona;
+export default enfeitar(zona);

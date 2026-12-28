@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar, vida } from './_enfeites';
 import { grade, obj, entrada, saidas, gente, item, placa } from './_a1-grade';
 
 /**
@@ -58,10 +59,21 @@ const zona: ZonaDef = {
   pouso: [15, 15],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'G', 'ginasio', { cor: '#3b6f9a,#6fb4d8,#c9ecf5' }), obj(g, 'A', 'casa-c'), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'H', 'casa-a'), obj(g, 'J', 'casa-d'),
+    obj(g, 'G', 'ginasio', { tema: 'vento', cor: '#3b6f9a,#6fb4d8,#c9ecf5' }), obj(g, 'A', 'casa-c'), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'H', 'casa-a'), obj(g, 'J', 'casa-d'),
     obj(g, 'F', 'fonte'), obj(g, 'j', 'jangada'), obj(g, 'B', 'barco'),
     ...g.todos('I').map(([x, y]) => ({ o: 'coqueiro', x, y })), ...g.todos('y').map(([x, y]) => ({ o: 'poste', x, y })),
     ...placas.map((p) => p.objeto),
+    ...vida(
+      ['varal-bandeiras', 18, 11], ['varal-bandeiras', 19, 26],
+      // ginásio do vento e viveiro do Seu Aroeira
+      ['floreira', 19, 8, 'azul'], ['floreira', 22, 8, 'azul'], ['horta', 28, 7], ['feno-campo', 38, 6], ['joao-de-barro', 40, 7],
+      // feira de peixe junto da fonte
+      ['barraca', 28, 18, 'azul'], ['peixes', 31, 18], ['barris', 32, 16], ['banco', 25, 22], ['mesa-praca', 35, 12],
+      // Dona Maré e a casa dos pipeiros
+      ['horta', 10, 22], ['varal', 18, 22, 'azul'], ['pipa', 36, 24], ['pipa', 39, 13, 'azul'], ['bicicleta', 34, 22, 'amarela'],
+      // praia de trabalho: rede, remos, âncora; e a de descanso mais ao sul
+      ['rede-secando', 8, 11], ['remos-boia', 11, 13], ['ancora-pedra', 10, 6], ['guarda-sol', 7, 17, 'vermelha'], ['guarda-sol', 5, 22, 'amarela'], ['castelo-areia', 8, 22], ['cocos', 8, 27],
+    ),
   ],
   placas: placas.map((p) => p.placa),
   warps: [
@@ -91,4 +103,4 @@ const zona: ZonaDef = {
   ],
   gatilhos: [{ x: 21, y: 8, script: 'faro-chamada', se: 'insignia:1&!flag:faro-missao', umaVez: true }],
 };
-export default zona;
+export default enfeitar(zona);

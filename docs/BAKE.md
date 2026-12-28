@@ -31,7 +31,7 @@ O bake assa TODO arquivo de `src/data/zonas/*.ts` cujo `export default` tenha `m
 - `zona.json`: `{ id, tileset, largura, altura (tiles; também w, h), tile: 16, chunk: 160 (px), chunkTiles: 10, colunas, linhas, periodos, quadros: 4 (= animQuadros), animMs: 250, chunks: [{ cx, cy, alto, anim }], gramaAlta: [[x, y]…], dinamicos: [{ c, x, y }…], luzes: [[xPx, yPx, raio]…] }`.
 
 ## Catálogo (`src/data/catalogo-objetos.ts` → `CATALOGO_EXTERIOR`)
-`{ w, h, alto, colisao, porta?, animado?, luz?, desc }`. Objeto em (x, y) ocupa x..x+w−1 e y−h+1..y; `colisao` tem `h` linhas de cima para baixo (`#` bloqueia, `.` livre); `porta: [dx, dy]` → tile (x+dx, y−dy), sempre livre. O sprite tem (w·16)×((h+alto)·16) px; as `alto·16` linhas de cima vão para a camada alta. Árvores do catálogo podem passar da largura da célula (ficam centradas). `ginasio` aceita `cor: '#escuro,#base,#claro'` no spawn para a cor do tema.
+`{ w, h, alto, colisao, porta?, animado?, luz?, desc }`. Objeto em (x, y) ocupa x..x+w−1 e y−h+1..y; `colisao` tem `h` linhas de cima para baixo (`#` bloqueia, `.` livre); `porta: [dx, dy]` → tile (x+dx, y−dy), sempre livre. O sprite tem (w·16)×((h+alto)·16) px; as `alto·16` linhas de cima vão para a camada alta. Árvores do catálogo podem passar da largura da célula (ficam centradas). `ginasio` aceita `cor: '#escuro,#base,#claro'` no spawn para a cor do tema e `tema: 'vento'` para a fachada (tools/scenery/exterior/ginasios.ts; sem `tema`, sai o templo de pedra).
 O bake junta qualquer export de `src/data/catalogo-interiores.ts` que seja mapa nome → `{ w, h, alto }`.
 
 ## Gancho para interiores

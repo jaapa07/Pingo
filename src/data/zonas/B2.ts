@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, bordas, gente, duelista, item, placa } from './_b1-lib';
 
 /**
@@ -39,7 +40,7 @@ const zona: ZonaDef = {
   pouso: [12, 14],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'Y', 'ginasio', { cor: '#5a3418,#8c5a2c,#d8a868' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'L', 'laboratorio'),
+    obj(g, 'Y', 'ginasio', { tema: 'terra', cor: '#5a3418,#8c5a2c,#d8a868' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'L', 'laboratorio'),
     obj(g, 'A', 'casa-palafita'), obj(g, 'B', 'casa-palafita'), obj(g, 'K', 'casa-palafita'),
     ...objs(g, 'u', 'buriti'), ...objs(g, 'y', 'ipe-amarelo'),
     { o: 'canoa', x: 26, y: 30 }, { o: 'canoa', x: 10, y: 29 }, { o: 'poste', x: 21, y: 13 }, { o: 'poste', x: 24, y: 20 }, { o: 'poste', x: 9, y: 14 },
@@ -69,4 +70,4 @@ const zona: ZonaDef = {
   ],
   itens: [item(g, 'k', 'pedra-lunar'), item(g, 'j', 'cuia-noturna', 2, true), item(g, 'z', 'garapa-com-limao', 2)],
 };
-export default zona;
+export default enfeitar(zona);

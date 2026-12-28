@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, objs, bordas, gente, duelista, item, placa, E } from './_b1-lib';
 
 /**
@@ -77,4 +78,4 @@ const zona: ZonaDef = {
     { metodo: 'rocha', todos: [E(160, 53, 55, 70), E(166, 53, 55, 30)], camadas: [{ apos: 12, todos: [E(160, 52, 54, 70), E(166, 52, 54, 30)] }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade } from './_a2-grade';
 
 /**
@@ -57,7 +58,7 @@ const zona: ZonaDef = {
     { o: 'caverna-entrada', ...g.p('K') },
     { o: 'posto', ...g.p('O') }, { o: 'venda', ...g.p('V') }, { o: 'casa-a', ...g.p('A') },
     { o: 'casa-c', ...g.p('B') }, { o: 'casa-b', ...g.p('D') }, { o: 'casa-d', ...g.p('E') },
-    { o: 'ginasio', ...g.p('G'), cor: '#7c3c8c,#c46cc4,#f4c4ec' },
+    { o: 'ginasio', ...g.p('G'), tema: 'encanto', cor: '#7c3c8c,#c46cc4,#f4c4ec' },
     { o: 'mercado', ...g.p('Q') }, { o: 'fonte', ...g.p('F') }, { o: 'coreto', ...g.p('R') },
     { o: 'saveiro', ...g.p('Y') },
     { o: 'placa', x: 22, y: 6, texto: 'CIDADE CORAL\n"Onde cada onda traz um fio para a renda."' },
@@ -110,4 +111,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-boa', todos: [{ e: 37, nv: [20, 24], peso: 70 }, { e: 117, nv: [21, 25], peso: 30 }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

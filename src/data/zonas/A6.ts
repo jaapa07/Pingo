@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade } from './_a2-grade';
 
 /**
@@ -53,7 +54,7 @@ const zona: ZonaDef = {
   pouso: [22, 14],
   mapaChars: g.mapa,
   objetos: [
-    { o: 'ginasio', ...G, cor: '#8c7a1f,#e8c83c,#fff4b0' },
+    { o: 'ginasio', ...G, tema: 'trovao', cor: '#8c7a1f,#e8c83c,#fff4b0' },
     { o: 'posto', ...g.p('O') }, { o: 'venda', ...g.p('V') },
     { o: 'casa-b', ...g.p('A') }, { o: 'casa-palafita', ...g.p('B') }, { o: 'oficina', ...g.p('Q') },
     { o: 'farol', ...F },
@@ -107,4 +108,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-mestra', todos: [{ e: 117, nv: [30, 31], peso: 45 }, { e: 115, nv: [30, 33], peso: 35 }, { e: 121, nv: [32, 35], peso: 20 }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

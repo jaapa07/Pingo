@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade } from './_a2-grade';
 
 /**
@@ -47,7 +48,7 @@ const zona: ZonaDef = {
   pouso: [16, 13],
   mapaChars: g.mapa,
   objetos: [
-    { o: 'posto', ...g.p('O') }, { o: 'ginasio', ...G, cor: '#5a5f66,#9aa3ad,#e6ebf0' }, { o: 'venda', ...g.p('V') },
+    { o: 'posto', ...g.p('O') }, { o: 'ginasio', ...G, tema: 'ferro', cor: '#5a5f66,#9aa3ad,#e6ebf0' }, { o: 'venda', ...g.p('V') },
     { o: 'forja', ...g.p('F') }, { o: 'oficina', ...g.p('Q') }, { o: 'casa-d', ...g.p('A') }, { o: 'casa-f', ...g.p('B') },
     { o: 'placa', ...g.p('s'), texto: 'VILA FERRUGEM\n"O que enferruja a gente lixa. O que quebra a gente solda."\nNorte: trilha do Monte Tupã · Leste: Estrada do Buriti.' },
     { o: 'placa', ...g.p('u'), texto: 'GINÁSIO DE VILA FERRUGEM\nLíder: Engenheira Bigorna.\n"Favor não se apoiar nas engrenagens. Elas se apoiam de volta."' },
@@ -104,4 +105,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-boa', todos: [{ e: 113, nv: [27, 29], peso: 60 }, { e: 39, nv: [30, 33], peso: 40 }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

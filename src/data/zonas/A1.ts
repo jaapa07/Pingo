@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar, vida } from './_enfeites';
 import { grade, obj, entrada, saidas, gente, item, placa } from './_a1-grade';
 
 /**
@@ -10,18 +11,18 @@ const g = grade('A1', [
   'TTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTT',
   'TTTTTTT...,....tTTfGfTTt...,....~~~~~TTT',
   'TTk.c..........,...::e.........~~~~j~~TT',
-  'TTTTT..,...........::..,.......~~~~~~~TT',
-  'TT..........b......::...........~~~~~.TT',
-  'TT...,.............::......1.....,....TT',
+  'TTTTT..,...........::..,..::...~~~~~~~TT',
+  'TT..........b......::.....::....~~~~~.TT',
+  'TT...,.............::::::::1.....,....TT',
   'TT...........C.C...::.................TT',
   'TT.................::...............t.TT',
   'TT...H.............::.................TT',
   'TT.....:...2....I..::.................TT',
   'TT.q...::::::::::::::..........I......TT',
-  'TT.....,.........y.::..............,..TT',
-  'TT...........B.....::.................TT',
-  'TT..I..............::...L......3......TT',
-  'TT..,..............::::::::r..........TT',
+  'TT.....,.::::....y.::..............,..TT',
+  'TT.......::::B.....::.................TT',
+  'TT..I....::::......::...L......3......TT',
+  'TT..,....::::......::::::::r..........TT',
   'TT.................::.............,...TT',
   'TT...,.......4.....::....,............TT',
   'TT.................::.................TT',
@@ -38,7 +39,7 @@ const g = grade('A1', [
   '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
 ], {
   N: ':', G: ':', H: '.', L: '.', R: '.', Z: '.', k: '.', j: ';', i: ';', o: ';', h: '=', e: '.', q: '.', r: '.', s: '.', u: '.',
-  I: '.', y: '.', B: '.', '1': '.', '2': '.', '3': '.', '4': '.', '5': '.', '6': ';',
+  I: '.', y: '.', B: '.', '1': ':', '2': '.', '3': '.', '4': '.', '5': '.', '6': ';',
 });
 const placas = [
   placa(g, 'e', 'VILA JACARANDÁ\n"Onde a sombra é roxa e o café é forte."'),
@@ -57,6 +58,22 @@ const zona: ZonaDef = {
     obj(g, 'y', 'poste'), obj(g, 'B', 'banco'),
     obj(g, 'h', 'cabeco-amarra', { script: 'm-chapeu-pier' }),
     ...placas.map((p) => p.objeto),
+    ...vida(
+      // rua principal em festa: pórtico na entrada e bandeirinhas de um lado a outro
+      ['portal', 18, 5], ['varal-bandeiras', 17, 16], ['varal-bandeiras', 17, 20],
+      // casa do jogador: horta de um lado, varal do outro; espantalho entre os canteiros
+      ['horta', 2, 9], ['varal', 9, 8], ['vaso', 6, 10, 'amarela'], ['vaso', 8, 10, 'amarela'], ['espantalho', 14, 7],
+      // largo do poço
+      ['poco', 10, 14], ['mesa-praca', 5, 15], ['floreira', 13, 15, 'rosa'],
+      // jardim da Dona Flor, com pergolado e banco virado para a lagoa
+      ['pergolado', 25, 5, 'roxa'], ['banco', 29, 5], ['floreira', 23, 8, 'vermelha'], ['floreira', 25, 8, 'amarela'], ['floreira', 28, 8, 'rosa'], ['hibisco', 23, 5, 'rosa'], ['hibisco', 31, 7, 'branca'], ['hibisco', 30, 4, 'laranja'],
+      // laboratório: experimentos do lado de fora
+      ['cata-vento', 23, 13], ['floreira', 28, 15, 'azul'], ['colmeia', 32, 12], ['horta', 32, 17],
+      // Vó Zica e a casa da campeã
+      ['varal', 11, 20, 'azul'], ['hibisco', 7, 20, 'rosa'], ['vaso', 8, 21, 'branca'], ['vaso', 10, 21, 'branca'], ['balanco', 33, 20], ['bicicleta', 26, 21, 'vermelha'], ['hibisco', 32, 21, 'amarela'],
+      // praia
+      ['barco', 4, 25], ['rede-secando', 9, 25], ['castelo-areia', 17, 25], ['guarda-sol', 22, 25, 'vermelha'], ['guarda-sol', 26, 25, 'azul'], ['cocos', 30, 25],
+    ),
   ],
   placas: placas.map((p) => p.placa),
   warps: [
@@ -82,4 +99,4 @@ const zona: ZonaDef = {
     item(g, 'o', 'A1', 'concha-rara', 1, true),
   ],
 };
-export default zona;
+export default enfeitar(zona);

@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, bordas, saidas, gente, duelista, item, placa } from './_b1-lib';
 
 /**
@@ -67,4 +68,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-boa', todos: [{ e: 114, nv: [52, 54], peso: 40 }, { e: 38, nv: [52, 54], peso: 40 }, { e: 118, nv: [52, 54], peso: 20 }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

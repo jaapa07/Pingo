@@ -7,6 +7,7 @@
  * Áreas de Amuleto: a gruta do mocó (Quebra-pedra) e o nicho da cascata seca (Escalar).
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, E, duelista, gente, item, placa, saidas, objs } from './_b2s-lib';
 
 const p = new Pincel(50, 70, '.');
@@ -88,4 +89,4 @@ const zona: ZonaDef = {
     { metodo: 'arvore', todos: [E(138, 62, 65, 60), E(136, 63, 65, 40)], camadas: [{ apos: 16, todos: [E(138, 67, 70, 60), E(136, 67, 70, 40)] }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

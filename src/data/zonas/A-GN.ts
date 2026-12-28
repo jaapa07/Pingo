@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade, obj, saidas, gente, placa } from './_a1-grade';
 import { RIVAIS } from '../gincana';
 
@@ -73,4 +74,4 @@ const zona: ZonaDef = {
     ...RIVAIS.map((r, i) => gente(g, String(4 + i), r.id, r.sprite, r.nome, { mov: 'vagar' as const, script: `gincana-rival-${i + 1}` })),
   ],
 };
-export default zona;
+export default enfeitar(zona);

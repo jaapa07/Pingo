@@ -1,8 +1,8 @@
 /**
  * Missão "O Encontro das Águas" (spec 6.5, lendário 181 Galo-Manaó) — mecânicas de campo.
  *
- * 1. Zona X-EA (src/data/zonas/X-EA.ts): pinta por cima do bake as duas águas (escura a oeste, barrenta a leste) e a
- *    espuma da linha do encontro; QUEBRA-CABEÇA DE CORRENTEZA: dentro da faixa `FAIXA`, a canoa só pode ficar em água
+ * 1. Zona X-EA (src/data/zonas/X-EA.ts): as duas águas (escura a oeste, barrenta a leste) e a espuma da linha do
+ *    encontro são assadas (tools/scenery/exterior/aguas.ts); QUEBRA-CABEÇA DE CORRENTEZA: dentro da faixa `FAIXA`, a canoa só pode ficar em água
  *    barrenta que encosta (inclusive na diagonal) na escura. Cruzar para a escura ou se afastar dela faz a correnteza
  *    levar a canoa de volta ao último remanso (`REMANSOS`, marcados por folhas de aguapé).
  *    DANÇA DE CORTE: na entrada da arena da ilhota o Galo-Manaó desce e dança; a batalha (evento `vis-galo-batalha`)
@@ -22,7 +22,7 @@ import { pedirAmuleto } from '../campo';
 import { simNao } from '../deps';
 import { rodarEvento } from '../eventos';
 import { M, mundo, Enfeites, cena, falar, avisar, sfx, quadros, recolocar, laco, naZona, TILE } from './_pecas';
-import { FAIXA, MARGEM_ESCURA, REMANSOS, ENTRADA_ARENA, PALCO_GALO, ILHOTA, LARG, ALT } from '../../data/zonas/X-EA';
+import { FAIXA, MARGEM_ESCURA, REMANSOS, ENTRADA_ARENA, PALCO_GALO, ILHOTA, ALT } from '../../data/zonas/X-EA';
 
 const ZONA = 'X-EA';
 const GALO = 181;
@@ -50,11 +50,7 @@ function estilo() {
   const s = document.createElement('style');
   s.textContent = `
 .xea-agua{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
-.xea-escura,.xea-barrenta{position:absolute;left:0;top:0;pointer-events:none}
-.xea-escura{background:rgba(18,10,4,.64)}
-.xea-barrenta{background:rgba(214,140,60,.64)}
-.xea-espuma{position:absolute;left:0;top:0;pointer-events:none;background:#f4ead2;animation:xea-espuma 1.2s steps(2) infinite}
-@keyframes xea-espuma{0%{opacity:.9}100%{opacity:.35}}`;
+.xea-barrenta{position:absolute;left:0;top:0;pointer-events:none;background:rgba(214,140,60,.64)}`;
   document.head.append(s);
 }
 /** retângulo de px no mapa (camada dos sprites, atrás dos atores) */
@@ -66,7 +62,6 @@ function ret(pai: HTMLElement, classe: string, x: number, y: number, w: number, 
 
 /* ------------------------------ X-EA: águas, correnteza e dança ------------------------------ */
 const enf = new Enfeites();
-let pintura: HTMLElement | null = null;
 let remanso: [number, number] = REMANSOS[0];
 let galo: Ator | null = null;
 /** 'longe' (não está), 'pousado' (esperando), 'dancando', 'assustado' (fugiu até o jogador sair da arena) */
@@ -84,29 +79,8 @@ export function naLinha(x: number, y: number): boolean {
 }
 const naArena = (x: number, y: number) => x > ILHOTA.x0 && x < ILHOTA.x1 && y > ILHOTA.y0 + 1 && y < 9;
 
-function pintarAguas() {
-  estilo();
-  pintura?.remove();
-  const p = document.createElement('div'); p.className = 'xea-agua'; pintura = p;
-  for (let y = 0; y < ALT; y++) {
-    // trechos contínuos de água de cada cor nesta linha
-    let x = 0;
-    while (x < LARG) {
-      if (!ehAgua(x, y)) { x++; continue; }
-      const cor = escura(x, y); let x2 = x;
-      while (x2 + 1 < LARG && ehAgua(x2 + 1, y) && escura(x2 + 1, y) === cor) x2++;
-      ret(p, cor ? 'xea-escura' : 'xea-barrenta', x * TILE, y * TILE, (x2 - x + 1) * TILE, TILE);
-      x = x2 + 1;
-    }
-    // espuma da linha: borda vertical entre as duas águas e degrau horizontal quando a margem muda de coluna
-    const m = MARGEM_ESCURA[y];
-    if (ehAgua(m, y) && ehAgua(m - 1, y)) ret(p, 'xea-espuma', m * TILE - 1, y * TILE, 2, TILE, 2);
-    if (y > 0 && MARGEM_ESCURA[y - 1] !== m) {
-      const a = Math.min(m, MARGEM_ESCURA[y - 1]), b = Math.max(m, MARGEM_ESCURA[y - 1]);
-      for (let k = a; k < b; k++) if (ehAgua(k, y) && ehAgua(k, y - 1)) ret(p, 'xea-espuma', k * TILE, y * TILE - 1, TILE, 2, 2);
-    }
-  }
-  M.cena.baixo.append(p);
+/** as duas águas e a espuma da linha já vêm do bake (tools/scenery/exterior/aguas.ts); aqui só as marcas dos remansos */
+function marcarRemansos() {
   // folhas de aguapé nos remansos
   const AGUAPE = [['..gg..', '.gGGg.', 'gGGGGg', 'gGrrGg', '.gGGg.', '..gg..']];
   REMANSOS.forEach(([x, y], i) => enf.pix('remanso' + i, AGUAPE, { g: '#2f6b2a', G: '#6fc24a', r: '#e58ad0' }, x, y, { dx: 10, dy: 1, z: 3 }));
@@ -183,12 +157,12 @@ async function batalhar() {
 
 registrarMecanica(ZONA, {
   entrar() {
-    visita++; enf.esquecer(); pintura = null; galo = null; estadoGalo = 'longe';
+    visita++; enf.esquecer(); galo = null; estadoGalo = 'longe';
     remanso = REMANSOS[0];
-    pintarAguas();
+    marcarRemansos();
     if (galoDisponivel()) porGalo();
   },
-  sair() { enf.esquecer(); pintura = null; galo = null; estadoGalo = 'longe'; },
+  sair() { enf.esquecer(); galo = null; estadoGalo = 'longe'; },
   passo(x, y) {
     const modo = jogo.save.jogador.modo, j = M.jog;
     // correnteza: dentro da faixa, só na linha do encontro

@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, obj, objs, entrada, saidas, bordas, gente, duelista, item, placa, E } from './_b2n-lib';
 
 /**
@@ -50,7 +51,7 @@ const zona: ZonaDef = {
   pouso: [10, 18],
   mapaChars: g.mapa,
   objetos: [
-    obj(g, 'Y', 'ginasio', { cor: '#2a1c4a,#5a3c8c,#b89ce8' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'A', 'casa-colonial-a'), obj(g, 'B', 'casa-c'),
+    obj(g, 'Y', 'ginasio', { tema: 'mente', cor: '#2a1c4a,#5a3c8c,#b89ce8' }), obj(g, 'P', 'posto'), obj(g, 'V', 'venda'), obj(g, 'A', 'casa-colonial-a'), obj(g, 'B', 'casa-c'),
     obj(g, 'O', 'observatorio'),
     obj(g, 'Z', 'coreto'), ...objs(g, 'X', 'poste'),
     { o: 'poste', x: 13, y: 21 }, { o: 'poste', x: 29, y: 21 }, { o: 'poste', x: 41, y: 21 }, { o: 'banco', x: 32, y: 9 }, { o: 'fonte', x: 27, y: 9 },
@@ -105,4 +106,4 @@ const zona: ZonaDef = {
     },
   ],
 };
-export default zona;
+export default enfeitar(zona);

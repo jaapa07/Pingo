@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade } from './_a2-grade';
 
 /**
@@ -53,7 +54,7 @@ const zona: ZonaDef = {
   objetos: [
     { o: 'caverna-entrada', ...g.p('K') },
     { o: 'casa-colonial-a', ...g.p('A') }, { o: 'igreja', ...I }, { o: 'posto', ...g.p('O') }, { o: 'coreto', ...g.p('R') },
-    { o: 'ginasio', ...G, cor: '#3a2a55,#7a5ca8,#d8c8f0' },
+    { o: 'ginasio', ...G, tema: 'assombro', cor: '#3a2a55,#7a5ca8,#d8c8f0' },
     { o: 'casa-colonial-b', ...g.p('B') }, { o: 'venda', ...g.p('V') }, { o: 'casa-colonial-c', ...g.p('D') },
     { o: 'placa', ...g.p('a'), texto: 'GRUTA BREU\nTravessia por baixo do mar até Cidade Coral.\nEscura feito pensamento de segunda-feira: leve o Lampião.' },
     { o: 'placa', ...g.p('s'), texto: 'SERRA FUMAÇA\n"Aqui a neblina chega antes do sol e sai depois da janta."\nLeste: Encosta da Fumaça → Vila Ferrugem.' },
@@ -106,4 +107,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-boa', todos: [{ e: 37, nv: [26, 29], peso: 60 }, { e: 113, nv: [27, 29], peso: 40 }] },
   ],
 };
-export default zona;
+export default enfeitar(zona);
