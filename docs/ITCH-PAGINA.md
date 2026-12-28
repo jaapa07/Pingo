@@ -10,7 +10,7 @@
 - **Genre:** Role Playing · **Tags:** pixel-art, monster-taming, creature-collector, turn-based, rpg, 2d, retro, brazil, offline, singleplayer
 - **Pricing:** demo grátis no navegador; jogo completo de PC pago (ou "No payments" enquanto só houver a demo)
 - **Embed options:** Viewport 960 × 540 · ✔ Mobile friendly (orientação: Automatic) · ✔ Fullscreen button · ✔ Automatically start on page load
-- **Languages:** Portuguese (Brazil) · **Inputs:** Keyboard, Gamepad, Touchscreen, Mouse
+- **Languages:** English, Portuguese (Brazil) · **Inputs:** Keyboard, Gamepad, Touchscreen, Mouse
 - **Accessibility:** não coleta dados · funciona offline (versão PC)
 
 ## Descrição (português)
@@ -47,9 +47,35 @@ Leave home with your first partner — **Mata**, **Brasa** or **Rio** — and tr
 - Day/night clock, fishing, races, rematches and plenty of post-game
 - Play in the browser, on mobile (touch) or on PC — your save moves between them with a code
 
-The demo goes up to the **2nd badge**, and your save carries over to the full game. *The game text is in Brazilian Portuguese.*
+The demo goes up to the **2nd badge**, and your save carries over to the full game. *Playable in English and Brazilian Portuguese.*
 
 ## Imagens para a página
 - Capa: 630 × 500 (PNG)
 - Capturas: 5 a 8 imagens, idealmente 1280 × 720 (título, mapa, batalha, Diário, cidade, mapa B)
 - Fundo e cores da página: verde-mata escuro com texto creme combinam com a arte do jogo
+
+## Novidades da versão 1.4.0 (devlog do itch.io)
+
+**Título (PT):** Atualização 1.4.0 — O mundo de Pingorama ganhou vida nova
+Todo o cenário do jogo foi refeito:
+- Caminhos, rios, lagos e paredões com formas naturais, e chão com luz e sombra
+- Vilas com praça, bandeirinhas, barracas, hortas, poços e varais; o Arraial Brasa agora tem um terreiro de São João de verdade
+- Cada ginásio tem a sua fachada, e Postos e Vendas mudam de acordo com a região
+- A Liga, o Conselho, o Encontro das Águas, a Caverna Vulcânica e o Monte Tupã foram redesenhados
+- Chuva, sol forte, neblina, neve e sombra de nuvens, com som de chuva
+- Borboletas, passarinhos, vaga-lumes, caranguejos e peixes pelo caminho
+- Lava, cristais e cogumelos que brilham no escuro das cavernas
+- Botões maiores e tela melhor posicionada no celular
+Seu jogo salvo continua funcionando.
+
+**Title (EN):** Update 1.4.0 — The world of Pingorama has been redrawn
+All of the game's scenery is new:
+- Paths, rivers, lakes and cliffs with natural shapes, and ground with light and shade
+- Villages with squares, bunting, market stalls, vegetable gardens, wells and clotheslines; Arraial Brasa now has a proper June festival yard
+- Every gym has its own facade, and Guardian Posts and Shops change with the region
+- The League, the Council, Encontro das Águas, Caverna Vulcânica and Monte Tupã were redesigned
+- Rain, strong sun, fog, snow and drifting cloud shadows, with rain sound
+- Butterflies, birds, fireflies, crabs and fish along the way
+- Lava, crystals and mushrooms that glow in dark caves
+- Bigger buttons and a better placed screen on phones
+Your saved game keeps working.
