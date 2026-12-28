@@ -246,12 +246,12 @@ export class Compositor {
     };
     const soma = new Float32Array(10);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const t0 = y * W + x, cod = pr[t0] + 1;
-      let so = duro[t0] === 1;
-      if (!so) { so = true; for (let v = -2; v <= 2 && so; v++) for (let u = -2; u <= 2; u++) { const t = at(x + u, y + v); if (pr[t] !== pr[t0] && !duro[t]) { so = false; break; } } }
+      const t0 = y * W + x, cod = pr[t0] + 1, corte = this.recorte(x, y);
+      let so = duro[t0] === 1 && !corte;
+      if (!so && !corte) { so = true; for (let v = -2; v <= 2 && so; v++) for (let u = -2; u <= 2; u++) { const t = at(x + u, y + v); if (pr[t] !== pr[t0] && !duro[t]) { so = false; break; } } }
       for (let py = 0; py < T; py++) for (let px = 0; px < T; px++) {
         const gx = x * T + px, gy = y * T + py;
-        if (so) { cl[gy * LP + gx] = cod; continue; }
+        if (so || (corte && !corte(px, py))) { cl[gy * LP + gx] = cod; continue; }
         const a = suave(amp, gx, gy), f = Math.min(1, suave(fino, gx, gy) * 1.7), miudo = Math.min(1, a / 2) * 2.6;
         const sx = gx + 0.5 + a * (macio(gx, gy, 29, 61) - 0.5) * 2.5 + (macio(gx, gy, 5, 63) - 0.5) * miudo;
         const sy = gy + 0.5 + a * (macio(gx, gy, 29, 62) - 0.5) * 2.5 + (macio(gx, gy, 5, 64) - 0.5) * miudo;
@@ -268,6 +268,26 @@ export class Compositor {
       }
     }
   }
+  /** vizinho de paredão: 0 = rocha, 1 = chão natural (a beira serpenteia), 2 = obra, ponte ou poço (beira exata) */
+  private beira(x: number, y: number): 0 | 1 | 2 { const c = this.ch(x, y); return MASSA.includes(c) ? 0 : 'x=+'.includes(c) ? 2 : 1; }
+  /**
+   * Recorte de um tile de paredão: quais pixels ficam de fora da rocha e viram o chão vizinho. A beira entra até ~6 px,
+   * serpenteando por ruído, e os cantos livres são redondos. A colisão continua a do tile inteiro.
+   */
+  private recorte(x: number, y: number): ((px: number, py: number) => boolean) | null {
+    if (this.ch(x, y) !== '#') return null;
+    const N = this.beira(x, y - 1), S = this.beira(x, y + 1), O = this.beira(x - 1, y), L = this.beira(x + 1, y);
+    const quinas = ([[-1, -1], [1, -1], [-1, 1], [1, 1]] as const).filter(([i, j]) => this.beira(x + i, y + j) === 1 && !this.beira(x + i, y) && !this.beira(x, y + j));
+    if (N !== 1 && S !== 1 && O !== 1 && L !== 1 && !quinas.length) return null;
+    const fina = (N && S) || (O && L) ? 0.6 : 1;
+    return (px, py) => {
+      const gx = x * T + px, gy = y * T + py, dn = N === 1 ? py + 0.5 : 99, ds = S === 1 ? (T - 0.5 - py) * 2.2 : 99, dv = Math.min(dn, ds), dh = Math.min(O === 1 ? px + 0.5 : 99, L === 1 ? T - 0.5 - px : 99);
+      const r = dn < ds ? 9 : 11;
+      let d = dv < r && dh < r ? r - Math.hypot(r - dv, r - dh) : Math.min(dv, dh);
+      for (const [i, j] of quinas) d = Math.min(d, Math.hypot(i < 0 ? px + 0.5 : T - 0.5 - px, j < 0 ? py + 0.5 : (T - 0.5 - py) * 2.2));
+      return d < (macio(gx, gy, 19, 91) * 5.4 + macio(gx, gy, 6, 92) * 2 - 1) * fina;
+    };
+  }
   /** pinta o chão inteiro a partir das classes de pixel: textura, aro, capim caindo na trilha, barranco e espuma */
   private pintarSolos(q: Img[]) {
     const { W, H, c } = this, LP = W * T, AP = H * T, cl = this.classePx;
@@ -280,8 +300,10 @@ export class Compositor {
         let acima = 0; while (acima < 4 && molha(gx, gy - 1 - acima)) acima++;
         const dos = !molha(gx - 1, gy) || !molha(gx + 1, gy), embaixo = !molha(gx, gy + 1), quase = !molha(gx - 2, gy) || !molha(gx + 2, gy) || !molha(gx, gy + 2);
         const areia = k(gx, gy - 1 - acima) === COD.alt;
+        const pedra = k(gx, gy - 1) === COD.parede ? 2 : k(gx, gy - 2) === COD.parede || k(gx - 1, gy) === COD.parede || k(gx + 1, gy) === COD.parede || k(gx, gy + 1) === COD.parede ? 1 : 0;
         for (let f = 0; f < QUADROS; f++) {
           const onda = (gx + gy * 3 + f * 2) % 8;
+          if (pedra && acima && onda < (pedra === 2 ? 5 : 3)) { q[f].d[i] = c(pedra === 2 ? 'E' : 'e'); continue; }
           q[f].d[i] = acima === 0 ? (areia ? c('s') : c('t')) : acima === 1 ? (areia ? c('t') : c('m')) : acima === 2 ? c('a') : acima === 3 ? (onda < 5 ? c('e') : c('A'))
             : embaixo ? (onda < 6 ? c('E') : c('e')) : dos ? (onda < 5 ? c('E') : c('e')) : quase && onda < 3 ? c('e') : this.texel('agua', gx, gy, f);
         }
@@ -415,16 +437,6 @@ export class Compositor {
       : { f: misturar(f, k, 0.35), F: misturar(F, f, 0.55), v: misturar(v, F, 0.6), V: misturar(V, F, 0.7) };
     return (l) => r[l] ?? c(l);
   }
-  /** vegetação (areia, neve ou ferrugem) pendurada no beiço do paredão */
-  private orla(t: Img, x: number, y: number, continua: boolean) {
-    if (continua || !this.ts.periodos) return;
-    const c = this.c, cores = { chapada: 'UTt', ferrugem: 'LlT', pico: 'Llg', geada: 'ZSs' }[this.ts.nome] ?? 'vFf';
-    for (let px = 0; px < T; px++) {
-      const gx = x * T + px; if (macio(gx, y * T, 34, 81) < 0.42) continue;
-      const h = 2 + Math.floor(macio(gx, y * T, 3.2, 82) * 5);
-      for (let j = 1; j <= h; j++) t.set(px, j, c(j === h ? cores[2] : j < 3 && (gx * 3) % 5 < 2 ? cores[0] : cores[1]));
-    }
-  }
   /** manchas de sol e sombra, trilha batida, areia molhada, água rasa e rocha em placas */
   private tonalizar(q: Img[]) {
     const c = this.c, LP = this.W * T, AP = this.H * T, cl = this.classePx, b = this.ts.base, ceuAberto = this.ts.periodos;
@@ -481,41 +493,70 @@ export class Compositor {
     }
   }
   private massa(x: number, y: number) { return MASSA.includes(this.ch(x, y)); }
-  private pintarParede(q: Img[], x: number, y: number) {
-    const c = this.c, ch = this.ch(x, y);
-    const t = new Img(T, T);
-    if (ch === ' ') { t.ret(0, 0, T, T, PRETO); for (const f of q) f.colar(t, x * T, y * T); return; }
-    const livreN = !this.massa(x, y - 1), livreS = !this.massa(x, y + 1), livreO = !this.massa(x - 1, y), livreL = !this.massa(x + 1, y);
-    const vazioPerto = (i: number, j: number) => this.ch(x + i, y + j) === ' ';
-    const face0 = ch === 'e' || livreS;
-    for (let py = 0; py < T; py++) for (let px = 0; px < T; px++) { const i = (y * T + py) * this.W * T + x * T + px; this.classePx[i] = COD.parede; this.topoPx[i] = face0 ? 0 : 1; }
-    if (ch === 'e' || livreS) {
-      const face = this.img('face', ruido(x, y, 4));
-      t.colar(face, 0, 0);
-      const continuaCima = ch === 'e' && (this.ch(x, y - 1) === 'e');
-      if (continuaCima) for (let py = 0; py < 2; py++) for (let px = 0; px < T; px++) t.set(px, py, face.get(px, py + 5));
-      if (ch === 'e' && !livreS) for (let py = 13; py < T; py++) for (let px = 0; px < T; px++) t.set(px, py, face.get(px, py - 8));
-      this.orla(t, x, y, continuaCima);
-      if (livreN && !continuaCima) t.ret(0, 0, T, 1, c('k'));
-      if (livreO) { t.ret(0, 0, 1, T, c('k')); t.ret(1, 1, 1, T - 2, c('q')); }
-      if (livreL) { t.ret(T - 1, 0, 1, T, c('k')); t.ret(T - 2, 1, 1, T - 2, c('r')); }
-      if (ch === 'e') t.colar(this.img('trepadeira'), 0, 0);
-    } else {
-      for (let py = 0; py < T; py++) for (let px = 0; px < T; px++) t.set(px, py, this.texel('parede', x * T + px, y * T + py, 0));
-      if (livreN) { t.ret(0, 0, T, 1, c('k')); t.ret(0, 1, T, 1, c('Q')); for (let px = 0; px < T; px++) if (ONDA[(x * T + px) % ONDA.length] > 1) t.set(px, 2, c('q')); }
-      if (livreO) { t.ret(0, 0, 1, T, c('k')); t.ret(1, livreN ? 1 : 0, 1, T, c('Q')); }
-      if (livreL) { t.ret(T - 1, 0, 1, T, c('k')); t.ret(T - 2, livreN ? 1 : 0, 1, T, c('r')); }
-      if (!livreN && !livreO && !this.massa(x - 1, y - 1)) t.set(0, 0, c('k'));
-      if (!livreN && !livreL && !this.massa(x + 1, y - 1)) t.set(T - 1, 0, c('k'));
-      // beirada de baixo: a linha de cima da face do tile de baixo já dá o brilho
-      if (!livreO && !this.massa(x - 1, y + 1)) t.ret(0, T - 1, 1, 1, c('k'));
-      if (!livreL && !this.massa(x + 1, y + 1)) t.ret(T - 1, T - 1, 1, 1, c('k'));
-      // some no escuro perto do vazio fora do mapa
-      if (vazioPerto(0, -1)) t.ret(0, 0, T, 3, PRETO);
-      if (vazioPerto(-1, 0)) t.ret(0, 0, 3, T, PRETO);
-      if (vazioPerto(1, 0)) t.ret(T - 3, 0, 3, T, PRETO);
-      if (vazioPerto(0, 1)) t.ret(0, T - 3, T, 3, PRETO);
+  /**
+   * Paredões, pixel a pixel, seguindo o recorte: topo claro, beiço (que sobe nos maciços grossos e ondula), face riscada
+   * com a vegetação do bioma pendurada, contorno e brilho do lado da luz. `e` (parede de escalar) e o vazio seguem retos.
+   */
+  private pintarRochas(q: Img[]) {
+    const { W, H, c } = this, LP = W * T, AP = H * T, cl = this.classePx, tp = this.topoPx, q0 = q[0].d;
+    const rocha = (gx: number, gy: number) => cl[Math.max(0, Math.min(AP - 1, gy)) * LP + Math.max(0, Math.min(LP - 1, gx))] === COD.parede;
+    const face = (x: number, y: number) => x >= 0 && x < W && this.ch(x, y) === '#' && !this.massa(x, y + 1);
+    const grossa = (x: number, y: number) => (face(x, y) && this.ch(x, y - 1) === '#' && y > 1 && this.ch(x, y - 2) === '#' ? 1 : 0);
+    const verde = this.ts.periodos ? ({ chapada: 'UTt', ferrugem: 'LlT', pico: 'Llg', geada: 'ZSs' }[this.ts.nome] ?? 'vFf') : '';
+    /** altura do beiço em cada coluna de pixel das faces, relativa ao topo do tile (negativa = sobe para o tile de cima); mureta de caverna é só face */
+    const negra = this.ts.base.paredeTopo === 'k';
+    const beico = new Int8Array(LP * H).fill(99);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (face(x, y)) for (let px = 0; px < T; px++) {
+      const gx = x * T + px, u = (px + 0.5) / T, m = u < 0.5 ? grossa(x - 1, y) * (0.5 - u) + grossa(x, y) * (0.5 + u) : grossa(x, y) * (1.5 - u) + grossa(x + 1, y) * (u - 0.5);
+      beico[y * LP + gx] = this.massa(x, y - 1) ? Math.round(macio(gx, y * T, 15, 93) * 3.4 - m * (1 + macio(gx, y * T, 27, 94) * 8)) : (negra ? 0 : 5) + Math.round(macio(gx, y * T, 12, 95) * 1.6);
     }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (this.ch(x, y) !== '#') continue;
+      const arte = this.img('face', ruido(x, y, 4)), arteBaixo = this.img('face', ruido(x, y + 1, 4)), baixo = y + 1 < H && face(x, y + 1), eu = face(x, y);
+      for (let py = 0; py < T; py++) for (let px = 0; px < T; px++) {
+        const gx = x * T + px, gy = y * T + py, i = gy * LP + gx; if (cl[i] !== COD.parede) continue;
+        // fundo: linhas abaixo do beiço (< 0 = topo); pe: linhas até o fim do tile da face
+        const fundo = eu ? py - beico[y * LP + gx] : baixo ? py - T - beico[(y + 1) * LP + gx] : -1, pe = eu ? T - 1 - py : T * 2 - 1 - py;
+        let cor: number;
+        if (fundo < 0) { tp[i] = 1; cor = this.texel('parede', gx, gy, 0); } else {
+          tp[i] = 0;
+          cor = (eu ? arte : arteBaixo).get(px, fundo < 9 ? fundo : pe < 6 ? T - 1 - pe : 4 + (fundo % 6));
+          const h = verde && macio(gx, (gy >> 5) * 32, 34, 81) >= 0.42 ? 2 + Math.floor(macio(gx, y * T, 3.2, 82) * 5) : 0;
+          if (fundo >= 1 && fundo <= h) cor = c(fundo === h ? verde[2] : fundo < 3 && (gx * 3) % 5 < 2 ? verde[0] : verde[1]);
+          else if (fundo > 2) { // parte recuada ao lado de um bloco que avança: some na sombra dele
+            const lado = (d: number) => rocha(gx + d, gy) && gx + d >= 0 && gx + d < LP && !face((gx + d) >> 4, y) && !(y + 1 < H && face((gx + d) >> 4, y + 1) && beico[(y + 1) * LP + gx + d] <= py - T);
+            if (px === 0 && lado(-1)) cor = c('k'); else if (px < 3 && lado(-1 - px)) cor = c('r'); else if (px === T - 1 && lado(1)) cor = c('k');
+          }
+        }
+        // contorno e brilho
+        const n = rocha(gx, gy - 1), s = rocha(gx, gy + 1), o = rocha(gx - 1, gy), l = rocha(gx + 1, gy);
+        if (!n || !o || !l) cor = c('k'); else if (!s) cor = c((gx * 7) % 5 < 3 ? 'k' : 'r');
+        else if (!rocha(gx, gy - 2) || (fundo < 0 && !rocha(gx - 1, gy - 1))) cor = c('Q');
+        else if (!rocha(gx - 2, gy)) cor = c(fundo < 0 ? 'Q' : 'q');
+        else if (!rocha(gx + 2, gy)) cor = c('r');
+        else if (fundo < 0 && !rocha(gx, gy - 3) && ONDA[gx % ONDA.length] > 1) cor = c('q');
+        q0[i] = cor;
+      }
+      // some no escuro perto do vazio fora do mapa
+      const vazio = (i: number, j: number) => this.ch(x + i, y + j) === ' ';
+      if (vazio(0, -1)) q[0].ret(x * T, y * T, T, 3, PRETO); if (vazio(-1, 0)) q[0].ret(x * T, y * T, 3, T, PRETO);
+      if (vazio(1, 0)) q[0].ret(x * T + T - 3, y * T, 3, T, PRETO); if (vazio(0, 1)) q[0].ret(x * T, y * T + T - 3, T, 3, PRETO);
+      for (let py = 0; py < T; py++) for (let px = 0; px < T; px++) { const i = (y * T + py) * LP + x * T + px; if (cl[i] === COD.parede) for (const f of q) f.d[i] = q0[i]; }
+    }
+  }
+  /** parede de escalar (`e`) e vazio (espaço) */
+  private pintarParede(q: Img[], x: number, y: number) {
+    const c = this.c, t = new Img(T, T);
+    if (this.ch(x, y) === ' ') { t.ret(0, 0, T, T, PRETO); for (const f of q) f.colar(t, x * T, y * T); return; }
+    const livreN = !this.massa(x, y - 1), livreS = !this.massa(x, y + 1), face = this.img('face', ruido(x, y, 4)), continua = this.ch(x, y - 1) === 'e';
+    for (let py = 0; py < T; py++) for (let px = 0; px < T; px++) { const i = (y * T + py) * this.W * T + x * T + px; this.classePx[i] = COD.parede; this.topoPx[i] = 0; }
+    t.colar(face, 0, 0);
+    if (continua) for (let py = 0; py < 2; py++) for (let px = 0; px < T; px++) t.set(px, py, face.get(px, py + 5));
+    if (!livreS) for (let py = 13; py < T; py++) for (let px = 0; px < T; px++) t.set(px, py, face.get(px, py - 8));
+    if (livreN && !continua) t.ret(0, 0, T, 1, c('k'));
+    if (!this.massa(x - 1, y)) { t.ret(0, 0, 1, T, c('k')); t.ret(1, 1, 1, T - 2, c('q')); }
+    if (!this.massa(x + 1, y)) { t.ret(T - 1, 0, 1, T, c('k')); t.ret(T - 2, 1, 1, T - 2, c('r')); }
+    t.colar(this.img('trepadeira'), 0, 0);
     for (const f of q) f.colar(t, x * T, y * T);
   }
 
@@ -561,27 +602,30 @@ export class Compositor {
     const gramaAlta: [number, number][] = [];
     const dinamicos: { c: string; x: number; y: number }[] = [];
     const luzes: [number, number, number][] = [];
-    const marcaSombra = (gx: number, gy: number) => { if (gx >= 0 && gy >= 0 && gx < W * T && gy < H * T && !this.massa(gx >> 4, gy >> 4)) sombra[gy * W * T + gx] = 1; };
+    const marcaSombra = (gx: number, gy: number) => { if (gx >= 0 && gy >= 0 && gx < W * T && gy < H * T && this.classePx[gy * W * T + gx] !== COD.parede && this.ch(gx >> 4, gy >> 4) !== 'w') sombra[gy * W * T + gx] = 1; };
     const elipseSombra = (cx: number, cy: number, rx: number, ry: number) => {
       for (let yy = -ry; yy <= ry; yy++) for (let xx = -rx; xx <= rx; xx++) if ((xx * xx) / (rx * rx) + (yy * yy) / (ry * ry) <= 1) marcaSombra(cx + xx, cy + yy);
     };
     // 1) chão
-    this.mapearSolos(); this.pintarSolos(q);
+    this.mapearSolos(); this.pintarSolos(q); this.pintarRochas(q);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const ch = this.ch(x, y), k = this.solo(x, y);
-      if (k === 'parede') this.pintarParede(q, x, y);
-      else for (let py = 0; py < T && !animado[y * W + x]; py++) for (let px = 0; px < T; px++) { const v = this.classePx[(y * T + py) * W * T + x * T + px]; if (v === COD.agua || v === COD.perigo) { animado[y * W + x] = 1; break; } }
+      const ch = this.ch(x, y);
+      if (ch === 'e' || ch === ' ') this.pintarParede(q, x, y);
+      for (let py = 0; py < T && !animado[y * W + x]; py++) for (let px = 0; px < T; px++) { const v = this.classePx[(y * T + py) * W * T + x * T + px]; if (v === COD.agua || v === COD.perigo) { animado[y * W + x] = 1; break; } }
       if (ch === 'w') this.pintarCascata(q, x, y);
       if (ch === 'd') for (let f = 0; f < QUADROS; f++) q[f].colar(this.img('funda', f >> 1), x * T, y * T);
       if (ch === '=') {
         this.pintarPonte(q, x, y);
         if (AGUA.includes(this.ch(x, y + 1))) for (let i = 0; i < T; i++) { marcaSombra(x * T + i, (y + 1) * T); marcaSombra(x * T + i, (y + 1) * T + 1); }
       }
-      // sombra dos paredões sobre o chão vizinho (luz de cima-esquerda)
-      if (k !== 'parede') {
-        if (this.ch(x, y - 1) === '#' || this.ch(x, y - 1) === 'e') for (let i = 0; i < T; i++) for (let j = 0; j < 3 + (ONDA[(x * T + i) % ONDA.length] > 1 ? 1 : 0); j++) marcaSombra(x * T + i, y * T + j);
-        if (this.ch(x - 1, y) === '#') for (let j = 0; j < T; j++) for (let i = 0; i < 3; i++) marcaSombra(x * T + i, y * T + j);
-      }
+    }
+    // sombra dos paredões sobre o chão vizinho (luz de cima-esquerda)
+    const LP = W * T, rocha = (i: number) => this.classePx[i] === COD.parede;
+    for (let gy = 0; gy < H * T; gy++) for (let gx = 0; gx < LP; gx++) {
+      const i = gy * LP + gx; if (rocha(i)) continue;
+      const n = 3 + (ONDA[gx % ONDA.length] > 1 ? 1 : 0); let sob = false;
+      for (let j = 1; j <= n && !sob; j++) sob = (gy >= j && rocha(i - j * LP)) || (j < 4 && gx >= j && rocha(i - j));
+      if (sob) marcaSombra(gx, gy);
     }
     // 1b) luz e relevo do chão, depois as miudezas
     this.tonalizar(q);

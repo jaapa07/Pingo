@@ -4,7 +4,7 @@
  */
 import { Img, VAZIO, hex, ruido } from '../../pixel/tile';
 import type { Rampa } from './pintor';
-import { PINTORES_PROPS as P, fim, kit, lampiao, rampa, type CtxObjeto, type K } from './objetos';
+import { PINTORES_PROPS as P, fim, kit, lampiao, quatro, rampa, type CtxObjeto, type K } from './objetos';
 
 const FLORES: Record<string, [string, string, string]> = {
   rosa: ['#a83a6a', '#f2668c', '#ffc0d4'], amarela: ['#b8842a', '#ffd33c', '#fff2a0'], branca: ['#a8a8c0', '#f4f0ff', '#ffffff'],
@@ -341,3 +341,70 @@ P['boneco-neve'] = (x) => {
 };
 export const NOMES_PROPS = Object.keys(P);
 void Img;
+
+/* ------------------------------ gruta ------------------------------ */
+const BRILHOS: Record<string, [string, string, string]> = { azul: ['#1f6fa8', '#4fc8f0', '#d0faff'], verde: ['#2a8a4c', '#74e884', '#e6ffd2'], rosa: ['#9c3a90', '#f07cdc', '#ffe2fa'] };
+P['cogumelo-luz'] = (x) => {
+  const k = kit(x), { t, H } = k, r = (BRILHOS[String(x.spawn.cor ?? '')] ?? BRILHOS.azul).map(hex), pe: Rampa = rampa('#8c94b0', '#ccd4e4', '#f4f8ff');
+  t.esfera(8, H - 3, 7, 2.4, k.ped);
+  for (const [cx, base, alt, rx, ry] of [[4, H - 3, 5, 3.4, 2.4], [12, H - 3, 4, 3, 2], [8, H - 2, 8, 4.6, 3.4]] as const) {
+    t.ret(cx - 1, base - alt, 2, alt, pe[1]); t.ret(cx, base - alt, 1, alt, pe[0]);
+    for (let j = -Math.ceil(ry); j <= 1; j++) for (let i = -Math.ceil(rx); i <= Math.ceil(rx); i++) { const d = (i / rx) ** 2 + (j / ry) ** 2; if (j <= 0 ? d <= 1.05 : Math.abs(i) <= rx - 1) t.p(cx + i, base - alt + j, j === 1 ? r[0] : i + j < -rx * 0.45 ? r[2] : i > rx * 0.55 ? r[0] : r[1]); }
+    t.p(cx + 1, base - alt - 1, r[2]);
+  }
+  return fim(k, { sombra: 'nenhuma', luzes: [[8, H - 8, 22]] });
+};
+P.estalagmites = (x) => {
+  const k = kit(x), { t, H } = k, r = k.ped;
+  const cone = (cx: number, base: number, alt: number, l: number) => { for (let j = 0; j < alt; j++) { const u = j / alt, m = l * (1 - u) ** 0.75; for (let i = -Math.round(m); i <= Math.round(m); i++) t.p(cx + i, base - j, i < -m * 0.35 ? r[2] : i > m * 0.4 || (j + cx) % 5 === 0 ? r[0] : r[1]); } };
+  const v = ruido(x.spawn.x, x.spawn.y, 96) % 3; t.esfera(8, H - 3, 7, 2.6, r);
+  cone(v === 1 ? 9 : 7, H - 4, [22, 25, 18][v], 3.4); cone(v === 1 ? 4 : 12, H - 3, [13, 11, 15][v], 2.6); cone(v === 2 ? 3 : v ? 13 : 3, H - 2, [8, 9, 10][v], 2);
+  return fim(k, { sombra: 'elipse' });
+};
+P.poca = (x) => {
+  const k = kit(x), { t } = k, fundo = hex('#1c4a68'), agua = hex('#2e7496'), claro = hex('#7cc4dc'), v = ruido(x.spawn.x, x.spawn.y, 97) % 2;
+  t.elipse(v ? 14 : 17, 9, 12, 4.6, fundo); t.elipse(v ? 22 : 9, 10, 7, 3.4, fundo); t.elipse(v ? 14 : 17, 9.6, 10.6, 3.6, agua); t.elipse(v ? 22 : 9, 10.6, 5.8, 2.6, agua);
+  for (const [a, b, w] of [[9, 8, 5], [17, 11, 4], [22, 9, 3]] as const) t.ret(a + v * 2, b, w, 1, claro);
+  t.p(12, 7, hex('#e8fbff')); t.p(24, 10, hex('#e8fbff'));
+  return { img: t.img, sombra: 'nenhuma' };
+};
+
+/* ------------------------------ fundo do mar ------------------------------ */
+P.algas = (x) => quatro(x, (k, f) => {
+  const { t, H } = k, r = ['#125848', '#23905c', '#74d070'].map(hex), s = ruido(x.spawn.x, x.spawn.y, 98) % 4;
+  for (const [i, [cx, alt]] of ([[3, 17], [6, 25], [9, 21], [12, 27], [14, 14]] as const).entries()) for (let j = 0; j < alt; j++) {
+    const u = j / alt, on = Math.sin(j * 0.34 + i * 1.3 + ((f + s) * Math.PI) / 2) * 1.9 * u, px = cx + Math.round(on), y = H - 3 - j;
+    t.p(px, y, r[1]); if (j < alt - 2) t.p(px + 1, y, r[0]); if ((j + i) % 4 === 0 && j > 2) t.p(px + ((j >> 2) % 2 ? -1 : 2), y, r[2]); if (j > alt - 4) t.p(px, y, r[2]);
+  }
+  t.esfera(8, H - 3, 7, 2.2, k.ped);
+}, { sombra: 'nenhuma' });
+P.anemona = (x) => { const r = cor(x); return quatro(x, (k, f) => {
+  const { t, H } = k; t.esfera(8, H - 4, 5.6, 3, [r[0], r[0], r[1]]);
+  for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.06 + (i / 8) * 0.88), l = i % 2 ? 9 : 7.4, on = Math.sin(i * 1.7 + (f * Math.PI) / 2) * 0.9; for (let j = 2; j < l; j++) t.p(8 + Math.cos(a) * j * 0.85 + (on * j) / l, H - 5 + Math.sin(a) * j, j > l - 2 ? r[2] : j % 3 ? r[1] : r[0]); }
+}, { sombra: 'nenhuma' }); };
+P.esponja = (x) => {
+  const k = kit(x), { t, H } = k, r = cor(x, 'amarela');
+  for (const [cx, alt, l] of [[4, 13, 2], [12, 16, 2], [8, 23, 3]] as const) {
+    for (let j = 0; j < alt; j++) for (let i = -l; i <= l; i++) t.p(cx + i, H - 3 - j, i === -l ? r[2] : i >= l - 0 ? r[0] : (i * 2 + j * 3 + cx) % 7 === 0 ? r[0] : r[1]);
+    t.elipse(cx, H - 3 - alt, l, 1, r[2]); t.ret(cx - l + 1, H - 3 - alt, l * 2 - 1, 1, r[0]);
+  }
+  t.esfera(8, H - 3, 7, 2.2, k.ped);
+  return fim(k, { sombra: 'elipse' });
+};
+P.naufragio = (x) => {
+  const k = kit(x), { t, W, H } = k, m = ['#33261f', '#574030', '#7d5f44', '#a88a62'].map(hex), limo = ['#1e6a50', '#3fa468'].map(hex), breu = hex('#141822');
+  const topo = (i: number) => Math.round(H - 33 + 13 * Math.sin((Math.PI * i) / (W - 6)) ** 1.3 - (i > W - 26 ? (i - W + 26) * 0.42 : 0)), base = (i: number) => H - 3 - Math.round(i < 16 ? (16 - i) ** 2 / 26 : i > W - 30 ? (i - W + 30) ** 2 / 34 : 0);
+  // mastro partido, inclinado, com um trapo de vela
+  for (let j = 0; j < 34; j++) t.ret(Math.round(33 + j * 0.34), H - 20 - j, 3, 1, m[1 + (j % 7 ? 0 : 1)]), t.p(Math.round(33 + j * 0.34), H - 20 - j, m[3]);
+  t.linha(36, H - 44, 58, H - 40, m[1], 2); for (let i = 0; i < 17; i++) for (let j = 0; j < 9 + ((i * 5) % 6); j++) if ((i * 3 + j * 5) % 23) t.p(39 + i, H - 42 + Math.round(i * 0.18) + j, j < 2 ? hex('#cfd8d8') : (i + j) % 5 ? hex('#9cb0b4') : hex('#6c8890'));
+  for (let i = 3; i < W - 3; i++) for (let y = topo(i); y <= base(i); y++) {
+    const d = y - topo(i), tabua = d % 5, furo = Math.hypot((i - 30) / 15, (y - H + 17) / 8) < 1 + Math.sin(i * 1.9) * 0.12, furo2 = Math.hypot((i - 70) / 5, (y - H + 15) / 4) < 1;
+    let c = d < 2 ? m[3] : tabua === 4 ? m[0] : tabua === 0 ? m[2] : (i * 7 + (d / 5 | 0) * 13) % 31 === 0 ? m[0] : m[d > 18 ? 1 : 2 - ((i + d) % 9 === 0 ? 1 : 0)];
+    if (furo) c = i % 8 < 2 ? (i % 8 ? m[1] : m[2]) : breu; else if (furo2) c = breu;
+    if (!furo && d > 1 && ruido(i >> 2, y >> 1, 99) % 7 === 0) c = limo[(i + y) % 3 ? 0 : 1];
+    t.p(i, y, c);
+  }
+  for (let i = 8; i < W - 8; i += 11) { const h = 4 + ((i * 3) % 5); for (let j = 0; j < h; j++) t.p(i + Math.round(Math.sin(j)), topo(i) + 1 + j, limo[j % 2]); }
+  for (let i = 2; i < W - 2; i++) { const h = 2 + Math.round(1.6 + Math.sin(i * 0.31) * 1.6); t.ret(i, H - h, 1, h - 1, (i + h) % 5 ? k.c('S') : k.c('s')); } // areia acumulada
+  return fim(k, { sombra: 'elipse' });
+};

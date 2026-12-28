@@ -50,4 +50,13 @@ export const CATALOGO_PROPS: Record<string, ObjetoCatalogo> = {
   tambores: b(1, 1, 0, 'tambores de óleo'),
   engrenagem: b(2, 1, 1, 'engrenagem gigante em monumento'),
   'boneco-neve': b(1, 1, 1, 'boneco de neve'),
+  /* gruta */
+  'cogumelo-luz': b(1, 1, 0, 'cogumelos que brilham no escuro (`cor`: azul, verde, rosa)', { luz: true }),
+  estalagmites: b(1, 1, 1, 'grupo de estalagmites'),
+  poca: b(2, 1, 0, 'poça rasa com pingos do teto (só enfeite)', { colisao: ['..'] }),
+  /* fundo do mar */
+  algas: b(1, 1, 1, 'touceira de algas compridas, balançando', { animado: true }),
+  anemona: b(1, 1, 0, 'anêmona (`cor`)', { animado: true }),
+  esponja: b(1, 1, 1, 'esponjas em tubo (`cor`)'),
+  naufragio: b(6, 2, 2, 'casco de barco de madeira afundado, com o mastro partido'),
 };

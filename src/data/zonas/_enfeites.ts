@@ -29,6 +29,12 @@ const BIOMAS: Record<string, Bioma> = {
   planalto: { nobres: ['ipe-roxo', 'ipe-amarelo'], quintal: ['floreira', 'bicicleta', 'horta', 'varal', 'barris'], solto: ['mesa-praca', 'banco', 'relogio-praca'], campo: ['pedra', 'hibisco', 'toco'] },
   pico: { nobres: ['araucaria'], quintal: ['pilha-lenha', 'barris', 'boneco-neve'], solto: ['pilha-lenha', 'boneco-neve'], campo: ['pedra', 'toco'] },
 };
+/** lugares fechados: `luz` são as peças que brilham no escuro, `beira` encosta no paredão, `solto` vai no meio dos salões */
+interface Toca { luz: [string, string?][]; beira: [string, string?][]; solto: [string, string?][] }
+const TOCAS: Record<string, Toca> = {
+  caverna: { luz: [['cogumelo-luz', 'azul'], ['cristal', 'nevoa'], ['cogumelo-luz', 'verde'], ['cristal', 'pampa'], ['cogumelo-luz', 'rosa'], ['cristal', 'mar']], beira: [['estalagmites'], ['pedra'], ['T'], ['estalagmites'], ['pedra-grande']], solto: [['poca'], ['estalagmites'], ['poca'], ['pedra']] },
+  submerso: { luz: [['anemona', 'rosa'], ['esponja', 'amarela'], ['anemona', 'laranja'], ['esponja', 'roxa'], ['anemona', 'azul']], beira: [['algas'], ['coral'], ['algas'], ['pedra'], ['T'], ['algas']], solto: [['concha'], ['algas'], ['coral'], ['anemona', 'roxa']] },
+};
 /** arranjos de mata: atrás a árvore, na frente o que é baixo; a primeira peça é a âncora */
 const BOSQUES: Grupo[] = [
   [['T', 0, 0], ['T', 1, 0], ['b', 2, 0], ['b', 0, 1], ['samambaia', 1, 1]],
@@ -52,7 +58,7 @@ export const vida = (...l: [string, number, number, string?][]): ObjetoSpawn[] =
 export const ORIGINAIS = new Map<string, ZonaDef>();
 export function enfeitar(z: ZonaDef): ZonaDef {
   ORIGINAIS.set(z.id, z);
-  const bio = BIOMAS[z.tileset]; if (!bio) return z;
+  const bio = BIOMAS[z.tileset], toca = TOCAS[z.tileset]; if (!bio && !toca) return z;
   const H = z.mapaChars.length, W = z.mapaChars[0].length, s = semente(z.id), cidade = z.tipo === 'cidade';
   const g = z.mapaChars.map((l) => [...l]), novos: ObjetoSpawn[] = [], fl = new Uint8Array(W * H), intocavel = new Set<number>();
   const em = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H;
@@ -115,6 +121,28 @@ export function enfeitar(z: ZonaDef): ZonaDef {
     return true;
   };
 
+  const pronta = (): ZonaDef => ({ ...z, mapaChars: g.map((l) => l.join('')), objetos: [...(z.objetos ?? []), ...novos] });
+  if (toca) {
+    // gruta e fundo do mar: luzes espalhadas, pedras no pé do paredão e um ou outro enfeite no meio dos salões
+    const chao = '.,%', muro = (x: number, y: number) => !em(x, y) || g[y][x] === '#', pes: [number, number, number][] = [], meios: [number, number, number][] = [], postas: [number, number][] = [];
+    let area = 0;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      if (!chao.includes(g[y][x])) continue; area++;
+      if (!liso(x, y, chao)) continue;
+      const n = muro(x, y - 1), dos = muro(x - 1, y) || muro(x + 1, y);
+      if (n || dos) pes.push([x, y, (ruido(x, y, s + 11) % 1000) - (n ? 300 : 0) - (n && dos ? 300 : 0)]); else if (!muro(x, y + 1)) meios.push([x, y, ruido(x, y, s + 12) % 1000]);
+    }
+    const espalhar = (cand: [number, number, number][], pecas: [string, string?][], quantas: number, longe: number, minhas: [number, number][] = []) => {
+      let vez = s; cand.sort((a, b) => a[2] - b[2]);
+      for (const [x, y] of cand) {
+        if (minhas.length >= quantas) return;
+        if (minhas.some(([a, b]) => Math.hypot(a - x, b - y) < longe) || postas.some(([a, b]) => Math.max(Math.abs(a - x), Math.abs(b - y)) < 2)) continue;
+        const [peca, cor] = pecas[vez % pecas.length]; if (poe(peca, x, y, { chao, cor })) { vez++; minhas.push([x, y]); postas.push([x, y]); }
+      }
+    };
+    espalhar(pes, toca.luz, Math.max(3, Math.round(area / 48)), 6.5); espalhar(pes, toca.beira, Math.round(area / 20), 3.2); espalhar(meios, toca.solto, Math.round(area / 45), 5);
+    return pronta();
+  }
   // 1) praça: chão calçado em volta de cada fonte que estava solta na grama, com um vaso em cada quina
   if (cidade) for (const o of z.objetos ?? []) if (o.o === 'fonte') {
     for (let y = o.y - 3; y <= o.y + 2; y++) for (let x = o.x - 2; x <= o.x + 3; x++) {
@@ -189,5 +217,5 @@ export function enfeitar(z: ZonaDef): ZonaDef {
     if (!ok) ok = poe('b', x, y);
     if (ok) postos.push([x, y]);
   }
-  return { ...z, mapaChars: g.map((l) => l.join('')), objetos: [...(z.objetos ?? []), ...novos] };
+  return pronta();
 }

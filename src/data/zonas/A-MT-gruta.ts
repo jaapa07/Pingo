@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade } from './_a2-grade';
 
 /**
@@ -43,4 +44,4 @@ const zona: ZonaDef = {
   ],
   habitats: [{ metodo: 'caverna', taxa: 0.09, todos: [{ e: 166, nv: [66, 69], peso: 30 }, { e: 172, nv: [66, 69], peso: 25 }, { e: 164, nv: [66, 69], peso: 20 }, { e: 32, nv: [67, 70], peso: 15 }, { e: 162, nv: [66, 69], peso: 10 }] }],
 };
-export default zona;
+export default enfeitar(zona);

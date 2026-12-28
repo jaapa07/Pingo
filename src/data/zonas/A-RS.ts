@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade } from './_a2-grade';
 
 /**
@@ -46,6 +47,7 @@ const fundo = [{ e: 121, nv: [48, 49], peso: 22 }, { e: 126, nv: [48, 52], peso:
 const zona: ZonaDef = {
   id: 'A-RS', nome: 'Recife Submerso', mapa: 'A', tipo: 'agua', tileset: 'submerso', musica: 'mergulho', arena: 'recife', submerso: true, passo: 10,
   mapaChars: g.mapa,
+  objetos: [{ o: 'naufragio', x: 28, y: 23 }],
   warps: [
     { ...U, para: { zona: 'A-BA', x: 42, y: 11 } },
     { ...V, para: { zona: 'A-BA', x: 66, y: 23 } },
@@ -70,4 +72,4 @@ const zona: ZonaDef = {
   ],
   habitats: [{ metodo: 'mergulho', taxa: 0.1, todos: fundo, noite: fundo.map((q) => (q.e === 126 ? { ...q, peso: 24 } : q)) }],
 };
-export default zona;
+export default enfeitar(zona);

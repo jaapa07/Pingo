@@ -6,6 +6,7 @@
  * As clareiras de luz (`,` com warp; A para subir à tona) são as saídas. As salas sem saída guardam os tesouros.
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, E, duelista, item, saidas } from './_b2s-lib';
 
 const p = new Pincel(60, 30, '#');
@@ -51,4 +52,4 @@ const zona: ZonaDef = {
     },
   ],
 };
-export default zona;
+export default enfeitar(zona);

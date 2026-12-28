@@ -699,7 +699,7 @@ const OURO: Rampa = ['#8a5c1c', '#d8a434', '#ffe890'].map(hex);
 const LAVA = ['#3a1c24', '#a02c1c', '#e0601c', '#ffa030', '#ffe878'].map(hex);
 /** pedra clara das obras cerimoniais (cor da fachada do bioma) */
 const marmore = (k: K): Rampa => [k.par[0], k.par[1], k.par[2]];
-const quatro = (x: CtxObjeto, fn: (k: K, f: number) => void, extra: Partial<ObjetoPintado> = {}, contorno = true): ObjetoPintado => {
+export const quatro = (x: CtxObjeto, fn: (k: K, f: number) => void, extra: Partial<ObjetoPintado> = {}, contorno = true): ObjetoPintado => {
   const quadros = [0, 1, 2, 3].map((f) => { const k = kit(x); fn(k, f); if (contorno) k.t.contornar(k.k); return k.t.img; });
   return { img: quadros[0], quadros, ...extra };
 };

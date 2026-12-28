@@ -28,7 +28,7 @@ for (const arq of readdirSync(DIR).filter((a) => !a.startsWith('_') && readFileS
   const dono = new Map<number, string>();
   for (const s of z.objetos ?? []) CATALOGO_EXTERIOR[s.o]?.colisao.forEach((l, j, c) => [...l].forEach((ch, i) => {
     const x = s.x + i, y = s.y - c.length + 1 + j, k = y * W + x, chao = z.mapaChars[y]?.[x];
-    if (s.o in CATALOGO_PROPS && (chao === undefined || (ch === '#' && !'.,:;"'.includes(chao)))) { erros++; console.log(`✗ ${z.id}: ${s.o} em (${x}, ${y}) sobre "${chao}"`); }
+    if (s.o in CATALOGO_PROPS && (chao === undefined || (ch === '#' && !'.,:;"%'.includes(chao)))) { erros++; console.log(`✗ ${z.id}: ${s.o} em (${x}, ${y}) sobre "${chao}"`); }
     if (ch !== '#') return;
     if (dono.has(k) && (s.o in CATALOGO_PROPS || dono.get(k)! in CATALOGO_PROPS)) { erros++; console.log(`✗ ${z.id}: ${s.o} e ${dono.get(k)} no mesmo tile (${x}, ${y})`); }
     dono.set(k, s.o);

@@ -5,6 +5,7 @@
  * Cachoeira (insígnia 12) se sobe à piscina do leste, de onde se mergulha para o trecho que sai no Brejo Roxo.
  */
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { Pincel, grade, E, duelista, gente, item, placa, saidas, obj } from './_b2s-lib';
 
 const p = new Pincel(44, 26, '#');
@@ -56,4 +57,4 @@ const zona: ZonaDef = {
     { metodo: 'pesca-mestra', todos: [E(40, 62, 64, 55), E(114, 61, 63, 30), E(112, 63, 64, 15)] },
   ],
 };
-export default zona;
+export default enfeitar(zona);

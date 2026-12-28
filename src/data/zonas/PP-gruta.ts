@@ -1,4 +1,5 @@
 import type { ZonaDef } from '../../core/tipos';
+import { enfeitar } from './_enfeites';
 import { grade, saidas, item, E } from './_b2n-lib';
 
 /**
@@ -37,4 +38,4 @@ const zona: ZonaDef = {
     todos: [E(31, 69, 71, 24), E(172, 69, 71, 20), E(166, 69, 71, 18), E(162, 69, 71, 16), E(94, 69, 71, 12), E(32, 70, 72, 10)],
   }],
 };
-export default zona;
+export default enfeitar(zona);
