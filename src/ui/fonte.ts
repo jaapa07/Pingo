@@ -10,6 +10,7 @@
  */
 import kit from './gerado/kit.json';
 import { tela } from '../i18n';
+import { cjkDe, eCjk } from './fonte-cjk';
 
 export type Tamanho = 8 | 12;
 export type CorTexto = 'branco' | 'creme' | 'tinta' | 'cinza' | 'chumbo' | 'vermelho' | 'verde' | 'azul' | 'amarelo' | 'laranja' | 'roxo' | 'rosa' | 'marrom' | 'ouro' | 'agua';
@@ -37,7 +38,11 @@ function letras(str: string, f: MetaFonte): Letra[] {
   por(str.slice(ult));
   return r;
 }
-const larguraDe = (f: MetaFonte, ch: string) => (ch === ' ' ? f.espaco : (f.glifos[ch] ?? f.glifos['?'])[1]);
+const larguraDe = (f: MetaFonte, ch: string) => (ch === ' ' ? f.espaco : f.glifos[ch]?.[1] ?? cjkDe(ch, f === FONTES['12'] ? 12 : 8)?.w ?? f.glifos['?'][1]);
+
+/** japonês e chinês não têm espaço: a linha pode quebrar entre dois caracteres, menos antes de pontuação/kana pequeno e depois de abre-aspas */
+const NAO_COMECA = new Set('、。，．！？：；」』）】》〉”’・ー…—～〜々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ,.!?:;)]%'), NAO_TERMINA = new Set('「『（【《〈“‘([');
+const podeQuebrar = (a: string, b: string) => (eCjk(a) || eCjk(b)) && !NAO_COMECA.has(b) && !NAO_TERMINA.has(a);
 
 /** quebra em linhas de no máximo `largura` px (palavra a palavra; `\n` força a quebra) */
 function linhasDe(ls: Letra[], f: MetaFonte, largura: number): Letra[][] {
@@ -52,6 +57,7 @@ function linhasDe(ls: Letra[], f: MetaFonte, largura: number): Letra[][] {
   for (const l of ls) {
     if (l.ch === '\n') { fecharPalavra(); linhas.push([]); x = 0; continue; }
     if (l.ch === ' ') { fecharPalavra(); if (linhas[linhas.length - 1].length) { linhas[linhas.length - 1].push(l); x += f.espaco + 1; } continue; }
+    if (palavra.length && podeQuebrar(palavra[palavra.length - 1].ch, l.ch)) fecharPalavra();
     palavra.push(l); wp += larguraDe(f, l.ch) + 1;
   }
   fecharPalavra();
@@ -80,6 +86,12 @@ export function escrever(el: HTMLElement, str: string, o?: OpTexto): HTMLElement
     const y = j * entre - f.topo;
     for (const g of l) {
       if (g.ch === ' ') { x += f.espaco + 1; continue; }
+      const cj = f.glifos[g.ch] ? null : cjkDe(g.ch, tam);
+      if (cj) {
+        const c = f.cores[g.cor >= 0 ? g.cor : corBase] as CorTexto;
+        html += `<i class="gc ${cj.classe}" style="left:${x}px;top:${j * entre + cj.dy}px;--p:-${cj.x}px -${cj.y}px;--c:${CORES_TEXTO[c]};--s:${sombra ? SOMBRAS_TEXTO[c] : 'transparent'}"></i>`;
+        x += cj.w + 1; n++; continue;
+      }
       const [i, w] = f.glifos[g.ch] ?? f.glifos['?'];
       const v = (g.cor >= 0 ? g.cor : corBase) * 2 + (sombra ? 1 : 0);
       const bx = (v % f.vcols) * f.bw + (i % f.cols) * f.cw, by = Math.floor(v / f.vcols) * f.bh + Math.floor(i / f.cols) * f.ch;
@@ -108,3 +120,4 @@ export function revelar(el: HTMLElement, n: number): number {
 export function em<T extends HTMLElement>(el: T, x: number, y: number): T { el.style.position = 'absolute'; el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; return el; }
 /** cores da fonte em hexadecimal (para fundos que precisam combinar com o texto) */
 export const CORES_TEXTO = kit.coresTexto as Record<CorTexto, string>;
+const SOMBRAS_TEXTO = kit.sombrasTexto as Record<CorTexto, string>;

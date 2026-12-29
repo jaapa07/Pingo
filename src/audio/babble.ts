@@ -77,11 +77,13 @@ function silabas(texto: string): Silaba[] {
   const s = texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const out: Silaba[] = [];
   let cons = '';
-  for (const ch of s) {
+  for (const bruto of s) {
+    const ch = bruto === '。' ? '.' : bruto === '！' ? '!' : bruto === '？' ? '?' : bruto;
     if (ch in VOG) { out.push({ v: ch, cons, pausa: 0, fim: '' }); cons = ''; }
     else if (/[a-z]/.test(ch)) cons += ch;
+    else if (ch >= '\u3041' && ch <= '\u9fff') { out.push({ v: 'aeiou'[ch.charCodeAt(0) % 5], cons: 'tkmns'[ch.charCodeAt(0) % 7] ?? '', pausa: 0, fim: '' }); cons = ''; } // japonês/chinês: uma sílaba por caractere
     else if (ch === ' ') { if (out.length) out[out.length - 1].pausa = Math.max(out[out.length - 1].pausa, 0.35); }
-    else if (ch === ',' || ch === ';' || ch === ':') { if (out.length) out[out.length - 1].pausa = 0.8; }
+    else if (ch === ',' || ch === '、' || ch === '，' || ch === ';' || ch === ':') { if (out.length) out[out.length - 1].pausa = 0.8; }
     else if (ch === '.' || ch === '!' || ch === '?') {
       if (out.length) { const u = out[out.length - 1]; u.pausa = 1.3; if (u.fim !== '?' && u.fim !== '!') u.fim = ch as '.' | '!' | '?'; }
     }

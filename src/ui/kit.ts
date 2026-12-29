@@ -6,7 +6,7 @@ import kit from './gerado/kit.json';
 import type { Bolso, StatusId, TipoId } from '../core/tipos';
 import { precarregar } from '../core/assets';
 import { texto, em, type CorTexto, type Tamanho } from './fonte';
-import { t as traduz, emIngles } from '../i18n';
+import { t as traduz, foraDoPt } from '../i18n';
 export { em } from './fonte';
 
 export type TipoMoldura = 'madeira' | 'cipo' | 'azulejo' | 'texto' | 'placa' | 'tinta' | 'botao' | 'botao-foco' | 'botao-ap' | 'trilho' | 'selecao' | 'bisel';
@@ -68,7 +68,7 @@ export const iconeTipo = (t: TipoId) => spr('tipo-' + t);
 /** etiqueta de status com a sigla (QMD… em português, BRN… em inglês) ou o mini 9×9, que não tem texto */
 export function iconeStatus(s: StatusId | 'desmaiado', mini = false): HTMLElement {
   if (mini) return spr(`status-${s}-mini`);
-  return spr(emIngles() && SPR[`status-${s}-en`] ? `status-${s}-en` : `status-${s}`);
+  return spr(foraDoPt() && SPR[`status-${s}-en`] ? `status-${s}-en` : `status-${s}`);
 }
 /** insígnia 1..16; `tem = false` mostra a silhueta */
 export const insignia = (n: number, tem = true) => spr(`insignia-${n}${tem ? '' : '-vazia'}`);

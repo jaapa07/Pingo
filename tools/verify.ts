@@ -20,6 +20,7 @@ import { niveis, sprites } from './verify/niveis';
 import { buildLimpo, type ResultadoLimpo } from './verify/build-limpo';
 import { pacote } from './verify/pacote';
 import { checarCatalogo } from './i18n/checar';
+import { checarCjk, letrasForaDaFolha } from './i18n/cjk';
 
 const args = process.argv.slice(2);
 const TUDO = args.includes('--tudo'), OFFLINE = args.includes('--offline'), RAPIDO = args.includes('--rapido'), SO_HEAD = args.includes('--so-head');
@@ -149,6 +150,11 @@ async function i18n(): Promise<Achado> {
   for (const e of r.erros) a.erros.push(`src/i18n/en/${e.area}.json: ${JSON.stringify(e.pt.slice(0, 70))} — ${e.motivo}`);
   for (const x of r.porArea) if (x.faltam) a.avisos.push(`src/i18n/en/${x.area}.json: ${x.faltam} de ${x.entradas} entradas sem tradução (${x.palavrasFaltam} palavras) — em inglês esses textos aparecem em português`);
   if (r.largos.length) a.avisos.push(`src/i18n/en: ${r.largos.length} texto(s) em inglês mais largos que o PT — confira as caixas fixas (npm run i18n:faltando -- --largura)`);
+  for (const c of checarCjk()) {
+    for (const e of c.erros) a.erros.push(`src/i18n/${c.lingua}: ${e}`);
+    if (c.faltam.length) a.avisos.push(`src/i18n/${c.lingua}: ${c.faltam.length} de ${c.total} textos sem tradução (aparecem em inglês)`);
+    const fora = letrasForaDaFolha(c.lingua); if (fora.length) a.erros.push(`src/ui/gerado/cjk-${c.lingua}.json: faltam letras (${fora.slice(0, 20).join('')}) — rode tools/i18n/fontes-cjk.py`);
+  }
   if (r.montagens.length > 7) a.avisos.push(`src/i18n/en/_montagens.txt: ${r.montagens.length} frase(s) montadas no código fora de tr() — converta (docs/I18N.md)`);
   const t = r.porArea.reduce((s, x) => s + x.traduzidas, 0), n = r.porArea.reduce((s, x) => s + x.entradas, 0);
   a.info.push(`${n} entradas em ${r.porArea.length} áreas · ${t} traduzidas (${n ? Math.floor((100 * t) / n) : 0}%) · ${r.erros.length} erro(s)`);
@@ -174,7 +180,7 @@ if (quer('servicos')) filhos.push(medir('servicos', 'Postos e Vendas (verifica-s
 if (!RAPIDO && quer('limpo')) filhos.push(medir('limpo', 'Build limpo (git clone do HEAD + npm run build, como no GitHub)', async () => (limpo = await buildLimpo(SO_HEAD))));
 if (quer('palavras')) await medir('palavras', 'Palavras proibidas, acaso e canvas', palavras);
 if (quer('integridade')) await medir('integridade', 'Integridade de dados (ids referenciados)', integridade);
-if (quer('i18n')) await medir('i18n', 'Catálogo de idiomas (inglês)', i18n);
+if (quer('i18n')) await medir('i18n', 'Catálogos de idiomas (inglês, japonês e chinês)', i18n);
 let prog: ResultadoProgressao | undefined;
 if (quer('progressao') || quer('progressao-b') || quer('niveis') || quer('sprites')) {
   const l = await medir('progressao', 'Progressão do mapa A (quarto → Liga)', async () => (prog = await progressao({ mapaB: true })));

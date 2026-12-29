@@ -10,7 +10,7 @@ import { Lista } from '../componentes/lista';
 import { input } from '../../core/input';
 import type { Idioma } from '../../i18n';
 
-const NOMES: [Idioma, string][] = [['pt', 'Português'], ['en', 'English']];
+const NOMES: [Idioma, string][] = [['pt', 'Português'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文']];
 
 /** `inicial`: idioma pré-selecionado; `aoEscolher` recebe o idioma (ou null se voltou com B, quando `podeVoltar`) */
 export function criarTelaIdioma(args: { inicial: Idioma; podeVoltar?: boolean; aoEscolher(i: Idioma | null): void }): Tela {
@@ -25,8 +25,8 @@ export function criarTelaIdioma(args: { inicial: Idioma; podeVoltar?: boolean; a
     aoEscolher: (k) => escolher(NOMES[k][0]),
     aoCancelar: () => { if (args.podeVoltar) escolher(null); },
   });
-  el.append(em(nome, 0, 34), em(pergunta, 0, 56), em(lista.el, Math.floor((320 - lista.largura) / 2), 80));
+  el.append(em(nome, 0, 34), em(pergunta, 0, 56), em(lista.el, Math.floor((320 - lista.largura) / 2), 74));
   const dica = texto(input.modo === 'toque' ? '' : '↑↓  ·  Z / Enter', { cor: 'cinza', largura: 320, alinhar: 'centro' });
-  el.append(em(dica, 0, 160));
+  el.append(em(dica, 0, 164));
   return { el, atualizar(dt) { lista.atualizar(dt); } };
 }

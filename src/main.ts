@@ -32,7 +32,8 @@ import { criarVitrine } from './ui/telas/vitrine';
 import { DEMO } from './core/demo';
 import { criarTelaIdioma } from './ui/telas/idioma';
 import { aplicarIdioma } from './i18n/carga';
-import { idiomaAtual, idiomaDoNavegador, t, tr, type Idioma } from './i18n';
+import { carregarLetras } from './ui/fonte-cjk';
+import { idiomaAtual, idiomaDoNavegador, eIdioma, t, tr, type Idioma } from './i18n';
 import * as i18n from './i18n';
 
 type Modulo = Record<string, unknown>;
@@ -57,12 +58,15 @@ function irAoTitulo() {
   void telas.trocar(criarTela('titulo', { aoJogar: irAosSaves, aoOpcoes: () => void dialogo.abrirTela('opcoes'), aoIdioma: trocarIdioma }));
   musicaDoTitulo();
 }
+/** a tela de idioma mostra cada nome na própria escrita: precisa das letras japonesas e chinesas em qualquer idioma */
+const letrasDosIdiomas = () => Promise.all([carregarLetras('ja'), carregarLetras('zh')]).catch((e) => console.warn('[i18n] letras', e));
 /** idioma (docs/I18N.md): escolhido na 1ª abertura ou pela tela de título, antes de entrar num jogo; vale até o fim */
 /**
  * Troca pela tela de título: grava e recarrega a página. Os dados do jogo (eventos, itens, zonas) montam alguns textos
  * com `tr` quando são carregados, depois de o idioma ser aplicado em `iniciar`; recarregar refaz tudo no idioma novo.
  */
-function trocarIdioma() {
+async function trocarIdioma() {
+  await letrasDosIdiomas();
   void telas.trocar(criarTela('idioma', { inicial: idiomaAtual(), podeVoltar: true, aoEscolher: async (i: Idioma | null) => {
     if (!i || i === idiomaAtual()) { irAoTitulo(); return; }
     jogo.opcoes.idioma = i; await save.gravarOpcoesAgora(); location.reload();
@@ -112,7 +116,7 @@ async function iniciar() {
   const q = new URLSearchParams(location.search);
   // idioma: o das opções (opções antigas sem o campo: português); `?idioma=en` força só nesta visita (testes)
   const idiomaUrl = q.get('idioma');
-  if (idiomaUrl === 'pt' || idiomaUrl === 'en') jogo.opcoes.idioma = idiomaUrl;
+  if (eIdioma(idiomaUrl)) jogo.opcoes.idioma = idiomaUrl;
   // 1ª abertura: começa no idioma do navegador (o que a tela de idioma vai sugerir)
   // (os atalhos de teste por URL e o save recebido por link não passam pela tela de idioma: ficam no padrão)
   else if (save.primeiraAbertura && !['zona', 'batalha', 'tela'].some((k) => q.has(k)) && !location.hash.includes('pingo=')) jogo.opcoes.idioma = idiomaDoNavegador();
@@ -168,6 +172,7 @@ async function iniciar() {
   if (pendenteQr) { irAosSaves(); return; }
   if (save.primeiraAbertura && !idiomaUrl && !pendenteQr) {
     // 1ª abertura: o idioma vem antes de tudo (pré-selecionado pelo navegador)
+    await letrasDosIdiomas();
     telas.empilhar(criarTela('idioma', { inicial: idiomaAtual(), aoEscolher: async (i: Idioma | null) => {
       const novo = i ?? idiomaAtual();
       jogo.opcoes.idioma = novo; await save.gravarOpcoesAgora();

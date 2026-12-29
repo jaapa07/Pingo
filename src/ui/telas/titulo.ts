@@ -9,7 +9,7 @@ import { camada } from '../kit';
 import { Lista } from '../componentes/lista';
 import { plataforma } from '../../core/plataforma';
 import { DEMO, TEXTOS_DEMO } from '../../core/demo';
-import { emIngles } from '../../i18n';
+import { idiomaAtual } from '../../i18n';
 
 function faixa(nome: string, y: number, pai: HTMLElement, altura?: number): HTMLElement {
   const c = camada(nome), d = div('', pai);
@@ -38,7 +38,7 @@ export function criarTitulo(args: { aoJogar(): void; aoOpcoes(): void; aoIdioma?
   solto('logo-pingo', Math.floor((320 - lPingo.w) / 2), 27, logo);
   // o idioma só se troca aqui, antes de entrar num jogo (docs/I18N.md); o rótulo aparece na língua atual
   const acoes: [string, () => void][] = [['Jogar', args.aoJogar], ['Opções', args.aoOpcoes]];
-  if (args.aoIdioma) acoes.push([emIngles() ? 'Language: English' : 'Idioma: Português', args.aoIdioma]);
+  if (args.aoIdioma) acoes.push([{ pt: 'Idioma: Português', en: 'Language: English', ja: '言語: 日本語', zh: '语言: 简体中文' }[idiomaAtual()], args.aoIdioma]);
   if (plataforma.podeSair) acoes.push(['Sair', () => plataforma.sair()]);
   const menu = new Lista({ itens: acoes.map((a) => a[0]), tamanho: 12, circular: true, aoEscolher: (i) => acoes[i][1]() });
   em(menu.el, Math.floor((320 - menu.largura) / 2), 176 - parseInt(menu.el.style.height) - 2);

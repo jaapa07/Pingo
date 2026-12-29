@@ -13,7 +13,7 @@ import { texto, escrever, revelar, em, type CorTexto } from './fonte';
 import { moldura, spr, som } from './kit';
 import { Lista } from './componentes/lista';
 import { criarTelaNome } from './telas/nome';
-import { tela as traduzir, t, nomesFixos } from '../i18n';
+import { tela as traduzir, t, nomesFixos, emCjk } from '../i18n';
 
 export interface Quem { nome?: string; retrato?: string; expressao?: 'neutro' | 'feliz' | 'bravo'; voz?: string }
 
@@ -60,7 +60,7 @@ export class CaixaTexto {
   atualizar(dt: number, rapido = false) {
     if (this.completa) return;
     const gl = this.paginas[this.pag], antes = Math.floor(this.n);
-    this.n = Math.min(gl.length, this.n + dt * VEL[(jogo.opcoes.velTexto ?? 2) - 1] * (rapido ? 3 : 1));
+    this.n = Math.min(gl.length, this.n + dt * VEL[(jogo.opcoes.velTexto ?? 2) - 1] * (rapido ? 3 : 1) * (emCjk() ? 0.6 : 1));
     for (let i = antes; i < Math.floor(this.n); i++) gl[i].style.visibility = '';
     if (this.n >= gl.length) this.completa = true;
   }

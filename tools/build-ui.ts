@@ -283,6 +283,7 @@ const kit = {
   atlas: { src: 'assets/ui/ui.png', w: atlas.w, h: atlas.h },
   sprites: pos, molduras, camadas: camadasTitulo, toque: TOQUE.medidas,
   coresTipo: CORES_TIPO, paleta: PALETA,
+  sombrasTexto: Object.fromEntries(Object.entries(CORES_TEXTO).map(([k, [, c]]) => [k, PALETA[c]])),
   coresTexto: Object.fromEntries(Object.entries(CORES_TEXTO).map(([k, [c]]) => [k, PALETA[c]])),
 };
 mkdirSync(join(RAIZ, 'src/ui/gerado'), { recursive: true });

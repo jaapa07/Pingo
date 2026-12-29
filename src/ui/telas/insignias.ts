@@ -8,7 +8,7 @@ import { Grade } from '../componentes/grade';
 import { faixaDica, placaTitulo, caixa, rotulo } from './comum';
 import { LIDERES, T } from '../../data/textos-ui';
 import { em } from '../fonte';
-import { emIngles, t, tr } from '../../i18n';
+import { foraDoPt, t, tr } from '../../i18n';
 
 export const TIPO_INSIGNIA: TipoId[] = ['vento', 'inseto', 'rio', 'mata', 'terra', 'encanto', 'trovao', 'assombro', 'pedra', 'brasa', 'ginga', 'ferro', 'veneno', 'geada', 'mente', 'lenda'];
 export function criarInsignias(): Tela {
@@ -33,7 +33,7 @@ export function criarInsignias(): Tela {
     corpo.replaceChildren();
     const nomeIns = `Insígnia ${/^[AEO]/.test(NOME_INSIGNIA[i]) ? 'do' : 'da'} ${NOME_INSIGNIA[i]}`.replace('do Estrela', 'da Estrela').replace('do Engrenagem', 'da Engrenagem').replace('do Escama', 'da Escama').replace('da Casulo', 'do Casulo').replace('da Barro', 'do Barro').replace('da Raio', 'do Raio').replace('da Cristal', 'do Cristal').replace('da Berimbau', 'do Berimbau').replace('da Floco', 'do Floco').replace('da Espinho', 'do Espinho'); // i18n-ok
     // em inglês: "Badge" + o nome da insígnia traduzido (catálogo: os nomes de NOME_INSIGNIA)
-    rotulo(corpo, `${i + 1}. ${emIngles() ? tr('Insígnia {nome}', { nome: NOME_INSIGNIA[i] }) : nomeIns}`, 0, 1, 'amarelo', { sombra: true }); // i18n-ok
+    rotulo(corpo, `${i + 1}. ${foraDoPt() ? tr('Insígnia {nome}', { nome: NOME_INSIGNIA[i] }) : nomeIns}`, 0, 1, 'amarelo', { sombra: true }); // i18n-ok
     corpo.append(em(chipTipo(TIPO_INSIGNIA[i], 56), 208, 0));
     rotulo(corpo, tr('Líder: {c:agua}{lider}{/c}, de {cidade}', { lider: l.lider, cidade: l.cidade }), 0, 14, 'creme');
     rotulo(corpo, tem(i + 1) ? `"${t(l.frase)}"` : T.insignias.falta, 0, 26, tem(i + 1) ? 'creme' : 'cinza');

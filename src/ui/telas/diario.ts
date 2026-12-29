@@ -26,7 +26,7 @@ import { habitatsDe, NOME_MEIO, type PeriodoTabela } from './dados';
 import { ESPECIES } from '../../data/criaturas';
 import { caber } from './mochila';
 import { T } from '../../data/textos-ui';
-import { t as traduz, tr, emIngles } from '../../i18n';
+import { t as traduz, tr, foraDoPt } from '../../i18n';
 
 const CUIA = ['........', '..kkkk..', '.kooook.', 'koollook', 'kooooook', 'kddddddk', '.kddddk.', '..kkkk..'];
 const OLHO = ['........', '........', '..kkkk..', '.kwkkwk.', 'kwwkkwwk', '.kwkkwk.', '..kkkk..', '........'];
@@ -41,7 +41,7 @@ const PEGADAS: Record<string, string[]> = {
 };
 const pegadaDe = (t: TipoId): keyof typeof PEGADAS => (t === 'vento' ? 'ave' : t === 'rio' || t === 'geada' ? 'agua' : t === 'inseto' || t === 'veneno' ? 'inseto' : t === 'terra' || t === 'pedra' || t === 'ferro' ? 'casco' : 'pata');
 const NOME_PER: Record<PeriodoTabela, string> = { manha: 'manhã', dia: 'dia', noite: 'noite' };
-const num1 = (n: number) => { const s = String(Math.round(n * 10) / 10); return emIngles() ? s : s.replace('.', ','); }
+const num1 = (n: number) => { const s = String(Math.round(n * 10) / 10); return foraDoPt() ? s : s.replace('.', ','); }
 function condEvolucao(ev: Evolucao): string {
   const p: string[] = [];
   if (ev.nivel) p.push(tr('Nv {nivel}', { nivel: ev.nivel }));

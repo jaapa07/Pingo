@@ -10,8 +10,9 @@
  * Este módulo não toca no DOM nem em `import.meta.glob` (o motor de batalha roda também no Node, nos testes);
  * a carga do catálogo fica em `i18n/carga.ts`.
  */
-export type Idioma = 'pt' | 'en';
-export const IDIOMAS: Idioma[] = ['pt', 'en'];
+export type Idioma = 'pt' | 'en' | 'ja' | 'zh';
+export const IDIOMAS: Idioma[] = ['pt', 'en', 'ja', 'zh'];
+export const eIdioma = (x: unknown): x is Idioma => IDIOMAS.includes(x as Idioma);
 
 let idioma: Idioma = 'pt';
 const catalogo = new Map<string, string>();
@@ -21,8 +22,12 @@ const faltas = new Set<string>();
 const DEV = !!(import.meta as { env?: { DEV?: boolean } }).env?.DEV;
 
 export const idiomaAtual = (): Idioma => idioma;
-export const emIngles = () => idioma === 'en';
-export function definirIdioma(i: Idioma) { idioma = i === 'en' ? 'en' : 'pt'; }
+/** qualquer idioma que não seja o português (números com ponto decimal, siglas de status e ordem das frases do catálogo) */
+export const foraDoPt = () => idioma !== 'pt';
+export const emCjk = () => idioma === 'ja' || idioma === 'zh';
+export function definirIdioma(i: Idioma) { idioma = eIdioma(i) ? i : 'pt'; }
+/** catálogo EN como reserva do japonês/chinês: anota quais nomes já têm título (`classeDe`) */
+export function anotarTitulos(pares: Record<string, string>) { for (const [k, v] of Object.entries(pares)) if (TITULO_EN.test(v)) comTitulo.add(k); }
 /** acrescenta traduções ao catálogo (valores vazios são ignorados: caem para o PT) */
 export function instalarCatalogo(pares: Record<string, string>) { for (const [k, v] of Object.entries(pares)) if (v) { catalogo.set(k, v); if (DEV) guardarPalavras(v); } }
 /**
@@ -34,10 +39,10 @@ export const tamanhoCatalogo = () => catalogo.size;
 /** textos que apareceram em inglês sem tradução nesta sessão (só em desenvolvimento; os testes leem por window.__pingo.i18n) */
 export const semTraducao = () => [...faltas];
 
-/** idioma sugerido pelo navegador: "pt…" → português; o resto → inglês */
+/** idioma sugerido pelo navegador: português, japonês ou chinês se for um deles; o resto → inglês */
 export function idiomaDoNavegador(): Idioma {
   const n = typeof navigator !== 'undefined' ? navigator.languages?.[0] ?? navigator.language ?? '' : '';
-  return /^pt\b/i.test(n) ? 'pt' : 'en';
+  return /^pt\b/i.test(n) ? 'pt' : /^ja\b/i.test(n) ? 'ja' : /^zh\b/i.test(n) ? 'zh' : 'en';
 }
 
 /*
@@ -85,7 +90,7 @@ const MARCADOR = /\{([A-Za-z][A-Za-z0-9_]*)\}/g;
 function valorEn(v: string) { const e = catalogo.get(v); if (e !== undefined) return e; faltou(v); return v; }
 /** frase montada: troca o modelo (se houver tradução) e preenche os marcadores; valores de texto também são traduzidos */
 export function tr(modelo: string, valores?: Valores): string {
-  const ing = idioma === 'en';
+  const ing = idioma !== 'pt';
   let m = modelo;
   if (ing) { const e = catalogo.get(modelo); if (e !== undefined) m = e; else faltou(modelo); }
   let vazio = false;
@@ -100,13 +105,18 @@ export function tr(modelo: string, valores?: Valores): string {
  * sai quando o nome traduzido já começa com um título (Líder fica: "Leader Sailor Netuno Silva"). Em português, a classe.
  */
 const TITULO_EN = /^(Ranch Hand|Drover|Climber|Mountaineer|Smith|Blacksmith|Scout|Diver|Fisher|Prospector|Woodswoman|Hiker|Apprentice Guardian) /;
+/** nomes (PT) que já trazem um título, segundo o catálogo EN: a mesma regra vale em japonês e chinês */
+const comTitulo = new Set<string>();
 export function classeDe(tr: { classe: string; nome: string }): string {
   if (idioma === 'pt' || tr.classe === 'Líder') return tr.classe;
   const c = catalogo.get(tr.classe) ?? tr.classe, n = catalogo.get(tr.nome) ?? tr.nome;
+  if (emCjk()) return n.startsWith(c) || comTitulo.has(tr.nome) ? '' : tr.classe;
   return n.startsWith(c + ' ') || TITULO_EN.test(n) ? '' : tr.classe;
 }
 /** junta uma lista como na fala: "A, B e C" / "A, B and C" (`conj` 'ou' → "ou"/"or"); os itens já vêm traduzidos */
 export function juntar(itens: string[], conj: 'e' | 'ou' = 'e'): string {
+  if (idioma === 'ja') return itens.join(conj === 'e' ? 'と' : 'か');
+  if (idioma === 'zh') return itens.length < 2 ? (itens[0] ?? '') : itens.slice(0, -1).join('、') + (conj === 'e' ? '和' : '或') + itens[itens.length - 1];
   const c = idioma === 'en' ? (conj === 'e' ? 'and' : 'or') : conj;
   return itens.length < 2 ? (itens[0] ?? '') : itens.slice(0, -1).join(', ') + ' ' + c + ' ' + itens[itens.length - 1];
 }

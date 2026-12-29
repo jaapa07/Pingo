@@ -21,7 +21,7 @@ import { Lista, type ItemLista } from '../componentes/lista';
 import { input } from '../../core/input';
 import { elTela, retirar } from '../base';
 import type { Tela } from '../telas';
-import { t, tr, emIngles } from '../../i18n';
+import { t, tr, foraDoPt } from '../../i18n';
 
 /* ------------------------------ espécies (tolerante a lotes ainda não entregues) ------------------------------ */
 // os Visitantes (181–182, spec 6.5) também têm nome, figura e ficha, fora do total de 180
@@ -35,7 +35,7 @@ export const vidaMaxDe = (c: CriaturaInst) => (esp(c.especie) ? atributos(c).vid
 export const sexoTxt = (c: CriaturaInst) => (c.ovo ? '' : c.sexo === 'F' ? '{c:rosa}♀{/c}' : c.sexo === 'M' ? '{c:azul}♂{/c}' : '');
 export const n3 = (n: number) => String(n).padStart(3, '0');
 /** milhar com ponto em português (1.250) e vírgula em inglês (1,250) */
-export const patacas = (n: number) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, emIngles() ? ',' : '.');
+export const patacas = (n: number) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, foraDoPt() ? ',' : '.');
 
 /* ------------------------------ pixel art por grade ------------------------------ */
 /** desenho de 1 px por caractere (sombras de 1 px); `escala` inteira amplia sem suavizar */
