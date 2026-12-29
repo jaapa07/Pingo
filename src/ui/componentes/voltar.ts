@@ -44,7 +44,7 @@ export function botaoVoltar(o: OpVoltar = {}): HTMLElement {
  */
 export function separarDicaB(s: string): [resto: string, rotulo: string | null] {
   s = t(s); // traduz a dica inteira antes de separar (docs/I18N.md)
-  const m = /(^|\s)(?<!ou |or )B: ([A-Za-zÀ-ú]+)[^]*?(?=\s{2,}|$)/.exec(s);
+  const m = /(^|\s)(?<!ou |or )B: ([^\s:]+)[^]*?(?=\s{2,}|$)/.exec(s);
   if (!m) return [s, null];
   const palavra = m[2];
   const resto = (s.slice(0, m.index) + s.slice(m.index + m[0].length)).replace(/\s+$/, '').replace(/^\s+/, '');

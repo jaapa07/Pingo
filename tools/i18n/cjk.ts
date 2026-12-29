@@ -83,6 +83,10 @@ if (process.argv[1]?.endsWith('cjk.ts')) {
       saidas[parte] += `${cur}@${idDe(pt)}${quem && !/^(f\(\)|fala)$/.test(quem) ? ` [${quem}]` : ''} ${esc(pt)}\n`;
     }
     saidas.forEach((s, i) => { const f = join(dir, `${a}-${i + 1}.txt`); writeFileSync(f, s); console.log(f, s.split('\n').length - 1, 'linhas', s.length, 'letras'); });
+  } else if (cmd === 'faltam') { // o que ainda falta de um lote: cjk.ts faltam <arquivo do lote>
+    const feito = Object.fromEntries(LINGUAS.map((l) => [l, new Set(AREAS.flatMap((a) => Object.keys(lerPlano(l, a)).map(idDe)))]));
+    const l = readFileSync(args[0], 'utf8').split('\n').filter((x) => x[0] === '@' && LINGUAS.some((g) => !feito[g].has(x.slice(1, 9))));
+    console.log(l.join('\n')); console.log(`# faltam ${l.length}`);
   } else if (cmd === 'aplicar') {
     const onde = new Map<string, [Area, string, string]>(); for (const a of AREAS) for (const [pt, v] of Object.entries(lerArea(a))) onde.set(idDe(pt), [a, pt, v.en]);
     const planos = new Map<string, Plano>(); let ok = 0, ruins = 0; const av: string[] = [];

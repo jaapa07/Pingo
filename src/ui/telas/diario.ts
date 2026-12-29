@@ -26,7 +26,7 @@ import { habitatsDe, NOME_MEIO, type PeriodoTabela } from './dados';
 import { ESPECIES } from '../../data/criaturas';
 import { caber } from './mochila';
 import { T } from '../../data/textos-ui';
-import { t as traduz, tr, foraDoPt } from '../../i18n';
+import { t as traduz, tr, foraDoPt, emCjk } from '../../i18n';
 
 const CUIA = ['........', '..kkkk..', '.kooook.', 'koollook', 'kooooook', 'kddddddk', '.kddddk.', '..kkkk..'];
 const OLHO = ['........', '........', '..kkkk..', '.kwkkwk.', 'kwwkkwwk', '.kwkkwk.', '..kkkk..', '........'];
@@ -110,7 +110,7 @@ export function criarDiario(args: { especie?: number } = {}): Tela {
   async function medalhas() {
     if (ocupado) return; ocupado = true;
     const prox = nMedalhas < 6 ? tr('Faltam {n} capturas para a {medalha}.', { n: (nMedalhas + 1) * 30 - nCap, medalha: T.diario.medalhas[nMedalhas] }) : 'Diário completo. A Profª Ipê chorou de alegria!';
-    await informar(`${nMedalhas ? T.diario.medalhas.slice(0, nMedalhas).join(', ') + '. ' : 'Nenhuma medalha ainda. '}${prox}`);
+    await informar(`${nMedalhas ? T.diario.medalhas.slice(0, nMedalhas).join(emCjk() ? '、' : ', ') + (emCjk() ? '。' : '. ') : 'Nenhuma medalha ainda. '}${prox}`);
     ocupado = false;
   }
 
@@ -184,7 +184,7 @@ export function criarDiario(args: { especie?: number } = {}): Tela {
     rotulo(corpo, 'Costa do Sol', 2, 63, 'marrom'); rotulo(corpo, 'Sertão das Névoas', 2, 63, 'marrom', { largura: 186, alinhar: 'dir' });
     if (!hs.length) { rotulo(corpo, T.diario.semHabitat, 2, 78, 'chumbo', { largura: 186 }); return; }
     hs.slice(0, 5).forEach((h, i) => {
-      const per = h.periodos.length >= 3 ? '' : `, ${h.periodos.map((p) => traduz(NOME_PER[p])).join('/')}`;
+      const per = h.periodos.length >= 3 ? '' : `${emCjk() ? '、' : ', '}${h.periodos.map((p) => traduz(NOME_PER[p])).join('/')}`;
       rotulo(corpo, '•', 2, 76 + i * 10, 'vermelho'); rotulo(corpo, caber(`${traduz(local(h.local)?.nome ?? h.local)}: ${traduz(NOME_MEIO[h.metodos[0]])}${per}`, 176), 10, 76 + i * 10, 'tinta');
     });
     if (hs.length > 5) rotulo(corpo, tr(hs.length - 5 === 1 ? 'e mais {n} lugar' : 'e mais {n} lugares', { n: hs.length - 5 }), 2, 126, 'chumbo');

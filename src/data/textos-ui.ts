@@ -110,6 +110,7 @@ export const CREDITOS: (string | [string, string])[] = [
   ['secao', 'AS 180 CRIATURAS'], 'Inspiradas na fauna do Brasil', 'do tamanduá ao boto-cor-de-rosa', '',
   ['secao', 'ARTE EM PIXEL'], 'Modelos, cenários e interface', 'desenhados à mão, ponto por ponto', '',
   ['secao', 'MÚSICA E SONS'], 'Choro, baião, frevo, catira e maracatu', 'sintetizados dentro do próprio jogo', '',
+  ['secao', 'LETRAS JAPONESAS E CHINESAS'], 'Fusion Pixel Font, de TakWolf', 'licença SIL Open Font 1.1', '',
   ['secao', 'BATALHAS'], '17 tipos, 16 insígnias', 'e um Conselho de Guardiões', '',
   ['secao', 'AGRADECIMENTOS'], 'À Profª Ipê, pelo Diário de Campo', 'À Mãe, pelo casaco e pelo chá', 'Ao Seu Aroeira, pelo Faro', 'À Tainá, pela teimosia', 'E a você, que cuidou de cada parceira', '',
   ['secao', 'LEMBRETE DA PROFESSORA'], 'Bicho solto é bicho feliz.', 'Na natureza de verdade, só se leva foto', 'e só se deixa pegada.', '', '',

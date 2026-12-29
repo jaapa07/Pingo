@@ -19,7 +19,7 @@ import { pedirQuantidade } from './quantidade';
 import { caber } from './mochila';
 import { CATEGORIAS, pecasDe, temPeca, decoracaoAtual, type CategoriaDeco } from '../../data/decoracao';
 import { CARTAS, T } from '../../data/textos-ui';
-import { t, tr } from '../../i18n';
+import { t, tr, emCjk } from '../../i18n';
 
 const ARTE: Record<CategoriaDeco, string[]> = {
   tapete: ['............', '............', '.f.f.f.f.f.f', 'kkkkkkkkkkkk', 'kabababababk', 'kbabababab.k', 'kabababababk', 'kbabababab.k', 'kkkkkkkkkkkk', '.f.f.f.f.f.f', '............', '............'],
@@ -102,7 +102,7 @@ export function criarPcQuarto(): Tela {
       if (ic < 0) return;
       const cat = CATEGORIAS[ic], pecas = pecasDe(cat.id), atual = decoracaoAtual(cat.id);
       const ops2 = [...pecas.map((p) => ({ rotulo: caber(p.nome, 130), valor: p.id === atual ? '★' : '', cor: temPeca(p) ? undefined : ('marrom' as const) })), { rotulo: cat.vazio, valor: atual === '' ? '★' : '' }];
-      const ip = await escolherEm(t(cat.nome).toUpperCase(), ops2, { inicial: Math.max(0, pecas.findIndex((p) => p.id === atual)), descricao: (k) => { if (!pecas[k]) return 'Deixa o lugar vazio.'; const d = t(pecas[k].desc); return `${t(pecas[k].nome)}\n\n${d[0].toUpperCase() + d.slice(1)}.\n\n${temPeca(pecas[k]) ? t('Na sua coleção.') : t('Ainda não é sua.') + ' ' + t(pecas[k].origem)}`; } });
+      const ip = await escolherEm(t(cat.nome).toUpperCase(), ops2, { inicial: Math.max(0, pecas.findIndex((p) => p.id === atual)), descricao: (k) => { if (!pecas[k]) return 'Deixa o lugar vazio.'; const d = t(pecas[k].desc); return `${t(pecas[k].nome)}\n\n${d[0].toUpperCase() + d.slice(1)}${emCjk() ? '。' : '.'}\n\n${temPeca(pecas[k]) ? t('Na sua coleção.') : t('Ainda não é sua.') + ' ' + t(pecas[k].origem)}`; } });
       if (ip < 0) continue;
       const p = pecas[ip];
       if (p && !temPeca(p)) { som('ui-erro'); await informar(`${t(T.pc.naoTem)} ${t(p.origem)}`); continue; }

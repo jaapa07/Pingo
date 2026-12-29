@@ -21,7 +21,7 @@ import { Lista, type ItemLista } from '../componentes/lista';
 import { input } from '../../core/input';
 import { elTela, retirar } from '../base';
 import type { Tela } from '../telas';
-import { t, tr, foraDoPt } from '../../i18n';
+import { t, tr, foraDoPt, emCjk } from '../../i18n';
 
 /* ------------------------------ espécies (tolerante a lotes ainda não entregues) ------------------------------ */
 // os Visitantes (181–182, spec 6.5) também têm nome, figura e ficha, fora do total de 180
@@ -258,7 +258,7 @@ export async function usarItemEm(id: string, c: CriaturaInst): Promise<Resultado
   if (!fez) return nada();
   if (it.bolso === 'remedios') amizadePor(c, 'remedio');
   som('cura-posto');
-  return { ok: true, msg: partes.join(' '), gasta: true };
+  return { ok: true, msg: partes.join(emCjk() ? '' : ' '), gasta: true };
 }
 /** o item pede a escolha de uma criatura da equipe? */
 export const itemPedeCriatura = (it: ItemInfo) => { const u = it.uso; return !!u && !!(u.cura || u.curaStatus || u.reanima || u.pg || u.nivel || u.amizade || u.evolui || u.golpe || u.esforco); };

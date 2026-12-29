@@ -1163,65 +1163,77 @@
   "en": "synthesized inside the game itself",
   "ctx": "src/data/textos-ui.ts:112"
  },
+ "LETRAS JAPONESAS E CHINESAS": {
+  "en": "JAPANESE AND CHINESE LETTERS",
+  "ctx": "src/data/textos-ui.ts:113"
+ },
+ "Fusion Pixel Font, de TakWolf": {
+  "en": "Fusion Pixel Font, by TakWolf",
+  "ctx": "src/data/textos-ui.ts:113"
+ },
+ "licença SIL Open Font 1.1": {
+  "en": "SIL Open Font License 1.1",
+  "ctx": "src/data/textos-ui.ts:113"
+ },
  "BATALHAS": {
   "en": "BATTLES",
-  "ctx": "src/data/textos-ui.ts:113"
+  "ctx": "src/data/textos-ui.ts:114"
  },
  "17 tipos, 16 insígnias": {
   "en": "17 types, 16 badges",
-  "ctx": "src/data/textos-ui.ts:113"
+  "ctx": "src/data/textos-ui.ts:114"
  },
  "e um Conselho de Guardiões": {
   "en": "and a Council of Guardians",
-  "ctx": "src/data/textos-ui.ts:113"
+  "ctx": "src/data/textos-ui.ts:114"
  },
  "AGRADECIMENTOS": {
   "en": "THANKS",
-  "ctx": "src/data/textos-ui.ts:114"
+  "ctx": "src/data/textos-ui.ts:115"
  },
  "À Profª Ipê, pelo Diário de Campo": {
   "en": "To Prof. Ipê, for the Field Journal",
-  "ctx": "src/data/textos-ui.ts:114"
+  "ctx": "src/data/textos-ui.ts:115"
  },
  "À Mãe, pelo casaco e pelo chá": {
   "en": "To Mom, for the coat and the tea",
-  "ctx": "src/data/textos-ui.ts:114"
+  "ctx": "src/data/textos-ui.ts:115"
  },
  "Ao Seu Aroeira, pelo Faro": {
   "en": "To Seu Aroeira, for Scent",
-  "ctx": "src/data/textos-ui.ts:114"
+  "ctx": "src/data/textos-ui.ts:115"
  },
  "À Tainá, pela teimosia": {
   "en": "To Tainá, for her stubbornness",
-  "ctx": "src/data/textos-ui.ts:114"
+  "ctx": "src/data/textos-ui.ts:115"
  },
  "E a você, que cuidou de cada parceira": {
   "en": "And to you, who cared for every partner",
-  "ctx": "src/data/textos-ui.ts:114"
+  "ctx": "src/data/textos-ui.ts:115"
  },
  "LEMBRETE DA PROFESSORA": {
   "en": "A NOTE FROM THE PROFESSOR",
-  "ctx": "src/data/textos-ui.ts:115"
+  "ctx": "src/data/textos-ui.ts:116"
  },
  "Bicho solto é bicho feliz.": {
   "en": "A free critter is a happy critter.",
-  "ctx": "src/data/textos-ui.ts:115"
+  "ctx": "src/data/textos-ui.ts:116"
  },
  "Na natureza de verdade, só se leva foto": {
   "en": "In real nature, take nothing but photos",
-  "ctx": "src/data/textos-ui.ts:115"
+  "ctx": "src/data/textos-ui.ts:116"
  },
  "e só se deixa pegada.": {
   "en": "and leave nothing but footprints.",
-  "ctx": "src/data/textos-ui.ts:115"
+  "ctx": "src/data/textos-ui.ts:116"
  },
  "OBRIGADO POR JOGAR!": {
   "en": "THANKS FOR PLAYING!",
-  "ctx": "src/data/textos-ui.ts:116"
+  "ctx": "src/data/textos-ui.ts:117"
  },
  "A trilha continua…": {
   "en": "The trail goes on…",
-  "ctx": "src/data/textos-ui.ts:116"
+  "ctx": "src/data/textos-ui.ts:117"
  },
  "Baía Azul": {
   "en": "Baía Azul",
@@ -1341,35 +1353,35 @@
  },
  "O lugar \"{zona}\" não foi encontrado neste pacote do jogo.": {
   "en": "The place \"{zona}\" wasn't found in this game package.",
-  "ctx": "src/main.ts:84 · dialogo.falar()"
+  "ctx": "src/main.ts:88 · dialogo.falar()"
  },
  "Escolha a dificuldade da aventura.\nDá para mudar depois, em Opções.": {
   "en": "Choose the adventure's difficulty.\nYou can change it later in Options.",
-  "ctx": "src/main.ts:90 · dialogo.escolher()"
+  "ctx": "src/main.ts:94 · dialogo.escolher()"
  },
  "Explorador: batalhas leves": {
   "en": "Explorer: easy battles",
-  "ctx": "src/main.ts:90 · dialogo.escolher()"
+  "ctx": "src/main.ts:94 · dialogo.escolher()"
  },
  "Aventureiro (Recomendado)": {
   "en": "Adventurer (Recommended)",
-  "ctx": "src/main.ts:90 · dialogo.escolher() | src/ui/telas/opcoes.ts:26 · campo aventureiro"
+  "ctx": "src/main.ts:94 · dialogo.escolher() | src/ui/telas/opcoes.ts:26 · campo aventureiro"
  },
  "Veterano: rivais espertos": {
   "en": "Veteran: clever rivals",
-  "ctx": "src/main.ts:90 · dialogo.escolher()"
+  "ctx": "src/main.ts:94 · dialogo.escolher()"
  },
  "Este jogo não pôde ser aberto.": {
   "en": "This game couldn't be opened.",
-  "ctx": "src/main.ts:102 · dialogo.falar()"
+  "ctx": "src/main.ts:106 · dialogo.falar()"
  },
  "Código {tem} de {total} recebido. Leia os outros.": {
   "en": "Code {tem} of {total} received. Scan the others.",
-  "ctx": "src/main.ts:154 · dialogo.avisar()"
+  "ctx": "src/main.ts:158 · dialogo.avisar()"
  },
  "Qual é o seu nome?": {
   "en": "What's your name?",
-  "ctx": "src/main.ts:161 · campo titulo | src/world/eventos.ts:101 · pedirNome()"
+  "ctx": "src/main.ts:165 · campo titulo | src/world/eventos.ts:101 · pedirNome()"
  },
  "Chuva": {
   "en": "Rain",
@@ -2013,6 +2025,14 @@
  },
  "English": {
   "en": "English",
+  "ctx": "src/ui/telas/idioma.ts:13"
+ },
+ "ja": {
+  "en": "ja",
+  "ctx": "src/ui/telas/idioma.ts:13"
+ },
+ "zh": {
+  "en": "zh",
   "ctx": "src/ui/telas/idioma.ts:13"
  },
  "Idioma · Language": {
@@ -3163,13 +3183,13 @@
   "en": "Play",
   "ctx": "src/ui/telas/titulo.ts:40"
  },
- "Language: English": {
-  "en": "Language: English",
-  "ctx": "src/ui/telas/titulo.ts:41 · acoes.push()"
- },
  "Idioma: Português": {
   "en": "Idioma: Português",
-  "ctx": "src/ui/telas/titulo.ts:41 · acoes.push()"
+  "ctx": "src/ui/telas/titulo.ts:41 · campo pt"
+ },
+ "Language: English": {
+  "en": "Language: English",
+  "ctx": "src/ui/telas/titulo.ts:41 · campo en"
  },
  "Caixa {n}": {
   "en": "Box {n}",

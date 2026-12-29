@@ -32,7 +32,7 @@ export function cjkDe(ch: string, tam: Tamanho): { classe: string; x: number; y:
   for (const p of prontos) {
     const i = p.pos.get(ch); if (i === undefined) continue;
     const m = p.meta.tam[tam];
-    return { classe: `gc-${p.id}-${tam}`, x: (i % p.meta.cols) * m.cel, y: Math.floor(i / p.meta.cols) * m.cel, w: m.larg.charCodeAt(i) - 49, dy: tam === 8 ? -1 : 1 };
+    return { classe: `gc-${p.id}-${tam}`, x: (i % p.meta.cols) * m.cel, y: Math.floor(i / p.meta.cols) * m.cel, w: m.larg.charCodeAt(i) - 49, dy: tam === 8 ? 0 : 1 };
   }
   return null;
 }

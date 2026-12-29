@@ -20,6 +20,7 @@ import { abrirTela } from '../dialogo';
 import { iconeCriatura, nomeCri, sexoTxt, vidaMaxDe, esp, faixaDica, placaTitulo, usarItemEm, type Icone, estrelaRara } from './comum';
 import { T } from '../../data/textos-ui';
 import { t, tr } from '../../i18n';
+import { caber } from './mochila';
 
 export interface ArgsEquipe { modo?: 'menu' | 'escolher' | 'usar'; item?: string; titulo?: string; pode?(c: CriaturaInst, i: number): boolean | string }
 interface Cartao { el: HTMLElement; ic: Icone; vida?: Barra; tag: HTMLElement; pintar(animar?: boolean): void }
@@ -60,7 +61,7 @@ export function criarEquipe(args: ArgsEquipe = {}): Tela {
       vida!.definir(c.vida / max, animar);
       if (!animar) escrever(num, `${c.vida}/${max}`);
       const s = c.vida <= 0 ? 'desmaiado' : c.status; if (s) st.append(iconeStatus(s));
-      const n = nota(c); escrever(obs, n || (c.item && temItemDef(c.item) ? `{c:agua}${t(itemDef(c.item).nome).slice(0, 11)}{/c}` : ''));
+      const n = nota(c); escrever(obs, n || (c.item && temItemDef(c.item) ? `{c:agua}${caber(itemDef(c.item).nome, 62)}{/c}` : ''));
       obs.style.left = 142 - parseInt(obs.style.width) + 'px';
     };
     pintar();
