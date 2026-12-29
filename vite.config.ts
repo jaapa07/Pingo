@@ -18,6 +18,10 @@ function catalogoEnxuto(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [catalogoEnxuto()],
-  build: { target: 'es2022', chunkSizeWarningLimit: 4000, assetsInlineLimit: 0 },
+  build: {
+    target: 'es2022', chunkSizeWarningLimit: 4000, assetsInlineLimit: 0,
+    // o idioma no nome do arquivo: tools/build-sw.ts deixa japonês e chinês fora do primeiro download
+    rollupOptions: { output: { chunkFileNames: (c) => { const l = /[\\/](?:i18n|gerado)[\\/](?:cjk-)?(ja|zh)\b/.exec(c.facadeModuleId ?? '')?.[1]; return `assets/${l ? `idioma-${l}-` : ''}[name]-[hash].js`; } } },
+  },
   server: { host: true, port: 5173 },
 });

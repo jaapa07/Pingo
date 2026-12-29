@@ -5,7 +5,7 @@
  *
  * Grupos:
  *  - `n` núcleo: página, código, interface, tilesets, FX, ícones. Entra na instalação do SW (em lotes).
- *  - `r` resto: sprites, arenas e zonas. A página baixa em lotes logo depois (src/core/offline.ts),
+ *  - `r` resto: sprites, arenas, zonas e os textos/letras de japonês e chinês. A página baixa em lotes logo depois (src/core/offline.ts),
  *    com retomada: o que já está no cache não é baixado de novo.
  *  - `d` demanda: zonas de demonstração; enquanto o mapa B estiver fechado (`MAPA_B_ABERTO = false` em
  *    src/core/progresso.ts), os bakes das zonas que só se alcançam por ele (B*, PP*, X-EA): ninguém chega lá, então
@@ -38,15 +38,17 @@ function andar(dir: string, saida: string[] = []): string[] {
   return saida;
 }
 
+/** textos e letras de japonês e chinês: só interessam a quem escolhe o idioma; vêm logo depois da abertura (e na hora, quando usados) */
+const ehIdiomaExtra = (c: string) => /^assets\/(idioma-(ja|zh)-|ui\/cjk-)/.test(c);
 const ehNucleo = (c: string) =>
-  !c.includes('/') || c.startsWith('icones/') || /^assets\/[^/]+$/.test(c) || /^assets\/(ui|tiles|fx)\//.test(c);
+  !ehIdiomaExtra(c) && (!c.includes('/') || c.startsWith('icones/') || /^assets\/[^/]+$/.test(c) || /^assets\/(ui|tiles|fx)\//.test(c));
 const ehDemo = (c: string) => /^assets\/zonas\/_/.test(c);
 const ehMapaA = (c: string) => !/^assets\/zonas\//.test(c) || /^assets\/zonas\/A/.test(c);
 /** bakes de zonas só alcançáveis pelo mapa B: Sertão (B*), Pico (PP*) e o Encontro das Águas (X-EA, 16 insígnias) */
 const soPeloMapaB = (c: string) => /^assets\/zonas\/(B|PP|X-)/.test(c);
 /** ordem do download do resto: gente, zonas na ordem da viagem, criaturas, arenas */
 function prioridade(c: string): number {
-  if (c.startsWith('assets/sprites/pessoa/')) return 0;
+  if (ehIdiomaExtra(c) || c.startsWith('assets/sprites/pessoa/')) return 0;
   const z = /^assets\/zonas\/(A\d+|A-[A-Z0-9]+)/.exec(c)?.[1];
   if (z) { const n = /^A(\d+)/.exec(z); return n ? 1 + Number(n[1]) : 6; }
   if (c.startsWith('assets/sprites/criatura/')) return /-rara\.png$/.test(c) ? 22 : 20;
