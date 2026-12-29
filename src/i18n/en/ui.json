@@ -3631,6 +3631,22 @@
   "en": "Gg",
   "ctx": "src/world/pixel.ts:52"
  },
+ "IHDR": {
+  "en": "IHDR",
+  "ctx": "src/world/pixel.ts:123 · pedaco()"
+ },
+ "PLTE": {
+  "en": "PLTE",
+  "ctx": "src/world/pixel.ts:123 · pedaco()"
+ },
+ "IDAT": {
+  "en": "IDAT",
+  "ctx": "src/world/pixel.ts:123 · pedaco()"
+ },
+ "IEND": {
+  "en": "IEND",
+  "ctx": "src/world/pixel.ts:123 · pedaco()"
+ },
  "Cipós grossos fecham a passagem. Só um bom facão daria jeito.": {
   "en": "Thick vines block the way. Only a good machete would do.",
   "ctx": "src/world/vivo.ts:56 · campo obst"

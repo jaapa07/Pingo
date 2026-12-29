@@ -7597,83 +7597,83 @@
  },
  "Um capoeirista abre os braços na porteira da Trilha da Roda:\n— Ê, camarada! A roda da trilha é para quem já passou pelo fogo da Labareda.\f— Volte com a Insígnia da Chama que o berimbau toca para você passar.": {
   "en": "A capoeirista spreads his arms at the Trilha da Roda gate:\n\"Hey, comrade! The trail's roda is for those who've been through Labareda's fire.\"\f\"Come back with the Flame Badge and the berimbau will play you through.\"",
-  "ctx": "src/data/zonas/B4.ts:59 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:61 · campo fala"
  },
  "Festeira Dona Quentão": {
   "en": "Party Host Dona Quentão",
-  "ctx": "src/data/zonas/B4.ts:64 · gente()"
+  "ctx": "src/data/zonas/B4.ts:66 · gente()"
  },
  "Sanfoneiro Zé Fole": {
   "en": "Accordionist Zé Fole",
-  "ctx": "src/data/zonas/B4.ts:65 · gente()"
+  "ctx": "src/data/zonas/B4.ts:67 · gente()"
  },
  "Toda noite de sábado tem quadrilha no terreiro. A fogueira acende sozinha quando a sanfona puxa o baião.": {
   "en": "Every Saturday night there's a square dance in the yard. The bonfire lights itself when the accordion strikes up the baião.",
-  "ctx": "src/data/zonas/B4.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
  },
  "Sozinha não: é a Ferreira Labareda que acende com o Calangão dela. Mas a gente finge que é milagre.": {
   "en": "Not by itself: Smith Labareda lights it with her Calangão. But we pretend it's a miracle.",
-  "ctx": "src/data/zonas/B4.ts:65 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
  },
  "Carvoeiro Tição": {
   "en": "Charcoal Maker Tição",
-  "ctx": "src/data/zonas/B4.ts:66 · gente()"
+  "ctx": "src/data/zonas/B4.ts:68 · gente()"
  },
  "Carvão daqui vai para as forjas e as forjas fazem ferradura, faca e sino.": {
   "en": "Charcoal from here goes to the forges, and the forges make horseshoes, knives and bells.",
-  "ctx": "src/data/zonas/B4.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
  },
  "O Cartel queria comprar todo o ferro da vila para fazer gaiola. A Labareda pôs eles para correr com um martelo em cada mão.": {
   "en": "The Cartel wanted to buy all the town's iron to make cages. Labareda ran them off with a hammer in each hand.",
-  "ctx": "src/data/zonas/B4.ts:66 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
  },
  "Contramestre Arame-Liso": {
   "en": "Contramestre Arame-Liso",
-  "ctx": "src/data/zonas/B4.ts:67 · gente()"
+  "ctx": "src/data/zonas/B4.ts:69 · gente()"
  },
  "Insígnia da Chama no peito! Pode passar, camarada. A Trilha da Roda leva a Cidade Ginga.": {
   "en": "Flame Badge on your chest! Go on through, comrade. The Trilha da Roda leads to Cidade Ginga.",
-  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
  },
  "Lá o Mestre Gingado espera. Treine a ginga: no ginásio dele, o berimbau manda.": {
   "en": "Master Gingado waits there. Practice your ginga: in his gym, the berimbau is the boss.",
-  "ctx": "src/data/zonas/B4.ts:67 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
  },
  "Aprendiz Fagulha": {
   "en": "Apprentice Fagulha",
-  "ctx": "src/data/zonas/B4.ts:68 · gente()"
+  "ctx": "src/data/zonas/B4.ts:70 · gente()"
  },
  "A Ferreira Labareda acende as fogueiras do ginásio numa ordem de música. Errou a nota, apaga tudo.": {
   "en": "Smith Labareda lights the gym's bonfires in the order of a song. Miss a note and everything goes out.",
-  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:70 · campo fala"
  },
  "Bicho de Brasa sofre com Rio, Terra e Pedra. Mas a Labareda tem Calangão de Pedra no meio para enganar.": {
   "en": "Ember critters suffer against River, Earth and Stone. But Labareda keeps a Stone Calangão in the middle to trick you.",
-  "ctx": "src/data/zonas/B4.ts:68 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:70 · campo fala"
  },
  "Bandeirinha": {
   "en": "Bandeirinha",
-  "ctx": "src/data/zonas/B4.ts:69 · gente()"
+  "ctx": "src/data/zonas/B4.ts:71 · gente()"
  },
  "Eu recorto bandeirinha de papel para a festa. Já fiz quinhentas!": {
   "en": "I cut out paper bunting for the party. I've made five hundred!",
-  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:71 · campo fala"
  },
  "O vento levou trezentas. Sobrou duzentas e um resfriado.": {
   "en": "The wind took three hundred. I've got two hundred left and a cold.",
-  "ctx": "src/data/zonas/B4.ts:69 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:71 · campo fala"
  },
  "Seu Basalto": {
   "en": "Seu Basalto",
-  "ctx": "src/data/zonas/B4.ts:70 · gente()"
+  "ctx": "src/data/zonas/B4.ts:72 · gente()"
  },
  "A Caverna Vulcânica fica no terceiro degrau da Chapada dos Paredões, descendo daqui.": {
   "en": "The Caverna Vulcânica is on the third step of the Chapada dos Paredões, going down from here.",
-  "ctx": "src/data/zonas/B4.ts:70 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:72 · campo fala"
  },
  "O Boitatá de lá só aparece para quem tem a Insígnia do Cristal. E só fica com quem tem paciência e Cuia de Ouro.": {
   "en": "The Boitatá in there only shows up for those with the Crystal Badge. And it only stays with those with patience and a Gold Gourd.",
-  "ctx": "src/data/zonas/B4.ts:70 · campo fala"
+  "ctx": "src/data/zonas/B4.ts:72 · campo fala"
  },
  "Sobrado dos Sapateado": {
   "en": "Sapateado Family Townhouse",

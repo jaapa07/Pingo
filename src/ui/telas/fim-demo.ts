@@ -25,7 +25,7 @@ export function criarFimDemo(): Tela {
     [nome(TEXTOS_DEMO.agradecimento), 'creme'],
     [TEXTOS_DEMO.completo, 'creme'],
     [TEXTOS_DEMO.lojas, 'ouro'],
-    ...comLink.map((l) => [`${l.nome}: ${l.url}`, 'ouro'] as [string, 'ouro']),
+    ...comLink.map((l) => [l.url, 'ouro'] as [string, 'ouro']),
     [TEXTOS_DEMO.save, 'creme'],
     [TEXTOS_DEMO.seguir, 'creme'],
   ];

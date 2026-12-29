@@ -34,9 +34,7 @@ export const zonaNaDemo = (id: string): boolean => !DEMO || ZONAS_DEMO.includes(
  * Quando as páginas existirem, preencha o `url` aqui e gere a demo de novo.
  */
 export const LOJAS: { nome: string; url: string }[] = [
-  { nome: 'App Store', url: '' },
-  { nome: 'Google Play', url: '' },
-  { nome: 'PC', url: '' },
+  { nome: 'itch.io', url: 'advpingo.itch.io/adventures-of-pingo-full-version' },
 ];
 
 /** textos da demo (tela de fim, guarda da gruta, recusas de save). `{JOGADOR}` vira o nome do jogador. */
@@ -46,16 +44,16 @@ export const TEXTOS_DEMO = {
   titulo: 'FIM DA DEMO',
   agradecimento: 'Obrigado por jogar, {JOGADOR}! Você venceu a Lia Teia e ganhou a Insígnia Casulo.',
   completo: 'A aventura continua no jogo completo: mais 14 insígnias, a Liga dos Guardiões, o Sertão das Névoas e muito mais.',
-  lojas: 'Em breve na App Store, no Google Play e no PC.',
+  lojas: 'Já disponível no itch.io para Windows, Mac, Linux e Android:',
   save: 'Seu jogo continua de onde parou: no menu de jogos use "Copiar código" ou "Exportar arquivo .pingo" e abra no jogo completo.',
   seguir: 'Até lá, dá para continuar explorando, capturando e treinando por aqui.',
   rodape: 'A: continuar explorando',
   /** fala do guarda na entrada da Gruta do Eco (A-R3) */
-  guarda: 'Fim da demo!\fA Gruta do Eco, Porto Sereia e o resto de Pingorama estão no jogo completo, em breve na App Store, no Google Play e no PC.\fSeu jogo vai junto: no menu de jogos, use "Copiar código" ou "Exportar arquivo .pingo".\fAté lá, a Trilha dos Cipós e o Bosque Alto são todos seus!',
+  guarda: 'Fim da demo!\fA Gruta do Eco, Porto Sereia e o resto de Pingorama estão no jogo completo, já à venda no itch.io para Windows, Mac, Linux e Android.\fSeu jogo vai junto: no menu de jogos, use "Copiar código" ou "Exportar arquivo .pingo".\fAté lá, a Trilha dos Cipós e o Bosque Alto são todos seus!',
   /** recusa de troca de zona fora da demo (rede de segurança; o caminho normal para no guarda) */
   zonaFechada: 'Fim da demo! Este caminho fica para o jogo completo.',
   /** save que já passou do limite da demo (importado do jogo completo) */
-  saveCompleto: 'Este jogo já passou do fim da demo (2ª insígnia). Ele abre no jogo completo, na App Store, no Google Play e no PC. Nada foi apagado.',
+  saveCompleto: 'Este jogo já passou do fim da demo (2ª insígnia). Ele abre no jogo completo, à venda no itch.io. Nada foi apagado.',
 };
 
 /** motivo para a demo NÃO abrir este save (null = pode abrir). Nunca altera o save. */

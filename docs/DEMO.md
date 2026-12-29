@@ -17,7 +17,7 @@ As pastas e os .zip ficam fora do git (`.gitignore`). O script é `tools/build-p
   insígnia-limite, zonas liberadas, textos e as lojas.
 - **Limite:** a demo vai até a **2ª insígnia** (Lia Teia, Bosque Alto). Ao ganhá-la, assim que o jogador fica livre,
   aparece uma vez a tela **"Fim da demo"** (`src/ui/telas/fim-demo.ts`): agradece, diz que o jogo completo vai estar
-  na App Store, no Google Play e no PC e explica como levar o save ("Copiar código" ou "Exportar arquivo .pingo").
+  no itch.io (com o endereço) e explica como levar o save ("Copiar código" ou "Exportar arquivo .pingo").
 - Depois disso o jogador continua livre nas 24 zonas de `ZONAS_DEMO` (Vila inicial → Bosque Alto e Trilha dos Cipós):
   captura, treina, corta os cipós. O único caminho adiante, a **Gruta do Eco**, tem um guarda (portão `requer: '!demo'`
   em `src/data/zonas/A-R3.ts`; no jogo completo ele não existe).

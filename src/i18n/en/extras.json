@@ -1,55 +1,47 @@
 {
- "App Store": {
-  "en": "App Store",
-  "ctx": "src/core/demo.ts:37 · campo nome"
- },
- "Google Play": {
-  "en": "Google Play",
-  "ctx": "src/core/demo.ts:38 · campo nome"
- },
  "Demo": {
   "en": "Demo",
-  "ctx": "src/core/demo.ts:45 · campo selo"
+  "ctx": "src/core/demo.ts:43 · campo selo"
  },
  "FIM DA DEMO": {
   "en": "END OF DEMO",
-  "ctx": "src/core/demo.ts:46 · campo titulo"
+  "ctx": "src/core/demo.ts:44 · campo titulo"
  },
  "Obrigado por jogar, {JOGADOR}! Você venceu a Lia Teia e ganhou a Insígnia Casulo.": {
   "en": "Thanks for playing, {JOGADOR}! You beat Lia Teia and earned the Cocoon Badge.",
-  "ctx": "src/core/demo.ts:47 · campo agradecimento"
+  "ctx": "src/core/demo.ts:45 · campo agradecimento"
  },
  "A aventura continua no jogo completo: mais 14 insígnias, a Liga dos Guardiões, o Sertão das Névoas e muito mais.": {
   "en": "The adventure continues in the full game: 14 more badges, the League of Guardians, Sertão das Névoas and much more.",
-  "ctx": "src/core/demo.ts:48 · campo completo"
+  "ctx": "src/core/demo.ts:46 · campo completo"
  },
- "Em breve na App Store, no Google Play e no PC.": {
-  "en": "Coming soon to the App Store, Google Play and PC.",
-  "ctx": "src/core/demo.ts:49 · campo lojas"
+ "Já disponível no itch.io para Windows, Mac, Linux e Android:": {
+  "en": "Out now on itch.io for Windows, Mac, Linux and Android:",
+  "ctx": "src/core/demo.ts:47 · campo lojas"
  },
  "Seu jogo continua de onde parou: no menu de jogos use \"Copiar código\" ou \"Exportar arquivo .pingo\" e abra no jogo completo.": {
   "en": "Your game picks up where you left off: in the games menu, use \"Copy code\" or \"Export .pingo file\" and open it in the full game.",
-  "ctx": "src/core/demo.ts:50 · campo save"
+  "ctx": "src/core/demo.ts:48 · campo save"
  },
  "Até lá, dá para continuar explorando, capturando e treinando por aqui.": {
   "en": "Until then, you can keep exploring, catching and training here.",
-  "ctx": "src/core/demo.ts:51 · campo seguir"
+  "ctx": "src/core/demo.ts:49 · campo seguir"
  },
  "A: continuar explorando": {
   "en": "A: keep exploring",
-  "ctx": "src/core/demo.ts:52 · campo rodape"
+  "ctx": "src/core/demo.ts:50 · campo rodape"
  },
- "Fim da demo!\fA Gruta do Eco, Porto Sereia e o resto de Pingorama estão no jogo completo, em breve na App Store, no Google Play e no PC.\fSeu jogo vai junto: no menu de jogos, use \"Copiar código\" ou \"Exportar arquivo .pingo\".\fAté lá, a Trilha dos Cipós e o Bosque Alto são todos seus!": {
-  "en": "End of the demo!\fGruta do Eco, Porto Sereia and the rest of Pingorama are in the full game, coming soon to the App Store, Google Play and PC.\fYour game comes along: in the games menu, use \"Copy code\" or \"Export .pingo file\".\fUntil then, Trilha dos Cipós and Bosque Alto are all yours!",
-  "ctx": "src/core/demo.ts:54 · campo guarda"
+ "Fim da demo!\fA Gruta do Eco, Porto Sereia e o resto de Pingorama estão no jogo completo, já à venda no itch.io para Windows, Mac, Linux e Android.\fSeu jogo vai junto: no menu de jogos, use \"Copiar código\" ou \"Exportar arquivo .pingo\".\fAté lá, a Trilha dos Cipós e o Bosque Alto são todos seus!": {
+  "en": "End of the demo!\fGruta do Eco, Porto Sereia and the rest of Pingorama are in the full game, on sale now on itch.io for Windows, Mac, Linux and Android.\fYour game comes along: in the games menu, use \"Copy code\" or \"Export .pingo file\".\fUntil then, Trilha dos Cipós and Bosque Alto are all yours!",
+  "ctx": "src/core/demo.ts:52 · campo guarda"
  },
  "Fim da demo! Este caminho fica para o jogo completo.": {
   "en": "End of the demo! This path is saved for the full game.",
-  "ctx": "src/core/demo.ts:56 · campo zonaFechada"
+  "ctx": "src/core/demo.ts:54 · campo zonaFechada"
  },
- "Este jogo já passou do fim da demo (2ª insígnia). Ele abre no jogo completo, na App Store, no Google Play e no PC. Nada foi apagado.": {
-  "en": "This game is already past the end of the demo (2nd badge). It opens in the full game, on the App Store, Google Play and PC. Nothing was deleted.",
-  "ctx": "src/core/demo.ts:58 · campo saveCompleto"
+ "Este jogo já passou do fim da demo (2ª insígnia). Ele abre no jogo completo, à venda no itch.io. Nada foi apagado.": {
+  "en": "This game is already past the end of the demo (2nd badge). It opens in the full game, on sale on itch.io. Nothing was deleted.",
+  "ctx": "src/core/demo.ts:56 · campo saveCompleto"
  },
  "Corrida da Vereda": {
   "en": "Vereda Dash",
