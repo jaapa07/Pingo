@@ -54,7 +54,7 @@ jobs:
 
   mac:
     needs: versao
-    runs-on: macos-latest
+    runs-on: macos-15-intel # a fila das máquinas arm64 vive cheia; o app sai universal do mesmo jeito
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
