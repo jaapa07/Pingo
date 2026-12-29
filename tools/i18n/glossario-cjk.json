@@ -1,836 +1,3462 @@
 {
- "Pingo": ["ピンゴ","平戈"],
- "Pingorama": ["ピンゴラマ","平戈拉玛"],
- "Faroleiro Volta": ["灯台守ボルタ","守塔人沃塔"],
- "Garimpeiro Topázio": ["金掘りトパージオ","淘金客黄玉"],
- "Doutor Peçonha": ["ペソーニャ博士","毒牙博士"],
- "Peçonha": ["ペソーニャ","毒牙"],
- "Coronel Garrote": ["ガホッチ大佐","加罗特上校"],
- "Guardião-Mor Arandu": ["守り人頭アランドゥ","总守护者阿兰杜"],
- "Mestre Gaivota": ["カモメ師匠","海鸥师傅"],
- "Marujo Netuno Silva": ["船乗りネトゥーノ","水手内图诺"],
- "Engenheira Bigorna": ["技師ビゴルナ","工程师铁砧"],
- "Boiadeira Zefa": ["牛追いゼファ","牧牛娘泽法"],
- "Ferreira Labareda": ["鍛冶屋ラバレーダ","铁匠烈焰"],
- "Mestre Gingado": ["ジンガード師匠","金加多师傅"],
- "Gaúcha Pinhão": ["高原娘ピニャン","高乔女松子"],
- "Astrônoma Jaci": ["天文学者ジャシ","天文学家雅茜"],
- "Pajé Trovão-Velho": ["祈祷師いかずち翁","萨满老雷"],
- "Pajé Neblina": ["祈祷師ネブリーナ","萨满雾娜"],
- "Cacique Aracê": ["族長アラセ","酋长阿拉塞"],
- "Profª Ipê": ["イペー先生","伊佩教授"],
- "Profª Ipê Amarelo": ["イペー・アマレロ先生","伊佩·阿玛雷洛教授"],
- "Tenente Lata": ["ラタ中尉","铁皮中尉"],
- "Tenente Rebite": ["ヘビッチ中尉","铆钉中尉"],
- "Tenente Arame": ["アラーメ中尉","铁丝中尉"],
- "Professora Mica": ["ミーカ先生","云母老师"],
- "Capitão": ["船長","船长"],
- "Costa do Sol": ["太陽海岸","太阳海岸"],
- "Sertão das Névoas": ["霧の荒野","迷雾荒原"],
- "Vila Jacarandá": ["ジャカランダ村","蓝花楹村"],
- "Vila Caiçara": ["カイサラ村","凯萨拉村"],
- "Bosque Alto": ["こずえの森","高林镇"],
- "Porto Sereia": ["人魚港","人鱼港"],
- "Cidade Coral": ["珊瑚の町","珊瑚城"],
- "Ilha do Farol": ["灯台島","灯塔岛"],
- "Serra Fumaça": ["煙山","烟岭"],
- "Vila Ferrugem": ["さび村","铁锈村"],
- "Vila Buriti": ["ブリチ村","布里蒂村"],
- "Aldeia Tupã": ["トゥパンの里","图潘村"],
- "Vila Cascavel": ["カスカベル村","响尾村"],
- "Pantanal Grande": ["大湿原","大湿地"],
- "Chapada Rubra": ["赤の台地","红岩台地"],
- "Arraial Brasa": ["おき火の里","炭火镇"],
- "Cidade Ginga": ["ジンガの町","战舞城"],
- "Brejo Roxo": ["紫沼","紫沼"],
- "Serra da Geada": ["霜の山","霜岭"],
- "Planalto Lume": ["ほのか高原","微光高原"],
- "Porto Pantaneiro": ["湿原港","湿地港"],
- "Pico Pingorama": ["ピンゴラマ峰","平戈拉玛峰"],
- "Platô da Liga": ["リーグ台地","联盟高地"],
- "Trilha do Ipê": ["イペーの小道","伊佩小径"],
- "Campos de Restinga": ["海辺の草原","海滨沙原"],
- "Trilha dos Cipós": ["つるの小道","藤蔓小径"],
- "Estrada da Usina": ["発電所街道","电厂路"],
- "Encosta da Fumaça": ["煙の斜面","烟岭山坡"],
- "Rio Cachoeira-Véu": ["ベール滝の川","纱瀑河"],
- "Estrada do Buriti": ["ブリチ街道","布里蒂路"],
- "Baía Azul": ["青の湾","蓝湾"],
- "Mata dos Sabiás": ["サビアの森","画眉林"],
- "Manguezal": ["マングローブ","红树林"],
- "Praia das Tartarugas": ["ウミガメ浜","海龟滩"],
- "Recife Submerso": ["海底サンゴ礁","海底珊瑚礁"],
- "Monte Tupã": ["トゥパン山","图潘山"],
- "Gruta do Monte Tupã": ["トゥパン山の洞窟","图潘山洞窟"],
- "Gruta do Eco": ["こだま洞","回声洞"],
- "Gruta Breu": ["まっくら洞","漆黑洞"],
- "Gruta do Fôlego": ["息つぎ洞","换气洞"],
- "Gruta do Pico": ["峰の洞窟","山峰洞窟"],
- "Usina Velha": ["旧発電所","旧电厂"],
- "Mina Velha": ["旧鉱山","旧矿山"],
- "Campos de Altitude": ["高地の原","高山草原"],
- "Caminho das Névoas": ["霧の道","迷雾路"],
- "Subida da Serra": ["山の登り道","上山路"],
- "Trilha da Roda": ["輪の小道","圆舞小径"],
- "Estrada Vermelha": ["赤土街道","红土路"],
- "Túnel Alagado": ["水没トンネル","水淹隧道"],
- "Vale do Veneno": ["毒の谷","毒之谷"],
- "Cerrado Aberto": ["セラード草原","塞拉多草原"],
- "Chapada dos Paredões": ["絶壁台地","峭壁台地"],
- "Caverna Vulcânica": ["火山洞窟","火山洞"],
- "Floresta Ancestral": ["太古の森","远古森林"],
- "Lagoa Gelada": ["氷の湖","冰湖"],
- "Pantanal Alagado": ["水没湿原","水漫湿地"],
- "Vereda dos Buritis": ["ブリチの水辺","布里蒂水畔"],
- "Vale do Buriti-Alto": ["高ブリチの谷","高布里蒂谷"],
- "Vale Verde": ["みどりの谷","绿谷"],
- "Encontro das Águas": ["川の出会い","双河汇流处"],
- "Ilhota do Encontro das Águas": ["川の出会いの小島","双河汇流处小岛"],
- "Poço do Breu": ["まっくら淵","漆黑潭"],
- "Serra Gelada": ["氷の山","冰岭"],
- "Pantanal das Araras": ["アララの湿原","金刚鹦湿地"],
- "Parque Safári": ["サファリパーク","探险公园"],
- "Lagoa das Garças": ["サギの湖","白鹤湖"],
- "Mata Ciliar": ["川べりの森","河岸林"],
- "Toca dos Troncos Ocos": ["うろ穴の巣","空心木窝"],
- "Lagoa do Berimbau": ["ビリンバウ湖","弓琴湖"],
- "Lagoa Roxa": ["紫の湖","紫湖"],
- "Ginásio de Treino": ["練習道場","练习馆"],
- "Salão do Conselho": ["評議会の間","议会大厅"],
- "Salão da Raizeira": ["薬草師の館","草药师之屋"],
- "Estação de Pesquisa": ["研究ステーション","研究站"],
- "Venda do Galho": ["小枝のよろず屋","树枝杂货铺"],
- "Laboratório do Cartel": ["赤さび団の研究所","铁锈帮实验室"],
- "Oficina do Volta": ["ボルタの工房","沃塔工坊"],
- "Forja Grande": ["大鍛冶場","大铁匠铺"],
- "Cais do Saveiro": ["帆船の船着き場","帆船码头"],
- "Observatório do Lume": ["ほのか天文台","微光天文台"],
- "Casa das Casuleiras": ["まゆ作りの家","养茧娘之家"],
- "Casa dos Pipeiros": ["凧あげの家","风筝手之家"],
- "Centro de Reabilitação de Fauna": ["動物リハビリ所","野生动物康复中心"],
- "Horto": ["薬草園","药草园"],
- "Vila de Pingorama": ["ピンゴラマの村","平戈拉玛村"],
- "Rádio Cipó": ["つるラジオ","藤蔓电台"],
- "Cartel Ferrugem": ["赤さび団","铁锈帮"],
- "Posto Guardião": ["守り人の家","守护驿站"],
- "Liga dos Guardiões": ["守り人リーグ","守护者联盟"],
- "Conselho dos Guardiões": ["守り人評議会","守护者议会"],
- "Viveiro de Cuias": ["ひさご棚","葫芦园"],
- "Trem Serra-Sol": ["山と太陽号","山阳列车"],
- "Saveiro do Rio Grande": ["大河の帆船","大河帆船"],
- "Maria-Fumaça": ["蒸気機関車","蒸汽火车"],
- "Capoeirista": ["カポエイラ使い","战舞者"],
- "Contramestra": ["師範代","教头"],
- "Cego Aderaldo Neto": ["盲目のアデラルド二世","盲歌手小阿德"],
- "Zé Banco-de-Areia": ["砂州のゼ","沙洲泽"],
- "Tonho da Porteira": ["牧門のトーニョ","栅门托尼"],
- "Jurema do Cerrado": ["草原のジュレマ","草原茹蕾玛"],
- "Severina Bigorna": ["金床のセベリーナ","铁砧赛维"],
- "Zabé do Pandeiro": ["パンデイロのザベー","铃鼓扎贝"],
- "Toninho Busca-Pé": ["ねずみ花火のトニーニョ","窜天猴小托尼"],
- "Chico Rima-Rica": ["名韻のシコ","金韵奇科"],
- "Jogo-de-Dentro": ["内技","内圈"],
- "Rabo-de-Arraia": ["エイの尾","魟尾"],
- "Tonho Cascalho": ["砂利のトーニョ","碎石托尼"],
- "Clarinha Pisca": ["ぱちぱちクラリーニャ","眨眼小克拉"],
- "Tonho Aboiador": ["牛追いトーニョ","牧歌托尼"],
- "Tonho Berrante": ["角笛のトーニョ","牛角托尼"],
- "Bigode de Fogo": ["火のひげ","火胡子"],
- "Pedrinho Bagre": ["なまずのペドリーニョ","鲶鱼小佩"],
- "Pedra-Lascada": ["打ち石","石片"],
- "Zé da Tarrafa": ["投網のゼ","撒网泽"],
- "Zé do Cercado": ["柵のゼ","栅栏泽"],
- "Juca Cascalho": ["砂利のジュカ","碎石茹卡"],
- "Tiago Minuano": ["寒風のチアゴ","寒风蒂亚"],
- "Zeca Saltador": ["跳ね上手ゼカ","跳跳泽卡"],
- "Trovão-Velho": ["いかずち翁","老雷"],
- "Tatu-Bolinha": ["ダンゴムシ","圆滚滚"],
- "Flor-de-Maio": ["さつき","五月花"],
- "Chico Faísca": ["火花のシコ","火花奇科"],
- "Yara-do-Alto": ["高みのヤーラ","高处亚拉"],
- "Curumim Raio": ["いなずま小僧","闪电娃"],
- "Bia Joaninha": ["てんとう虫のビア","瓢虫比娅"],
- "Zeca Medroso": ["こわがりゼカ","胆小泽卡"],
- "Tchê Barbosa": ["チェ・バルボーザ","切巴博萨"],
- "Coruja-Mirim": ["豆ふくろう","小猫头鹰"],
- "Rosa Paredão": ["絶壁のホーザ","峭壁罗莎"],
- "Mandingueira": ["マンジンゲイラ","巫舞娘"],
- "Lina Ligeira": ["俊足リーナ","飞毛腿丽娜"],
- "Iracema Lua": ["イラセマ・ルア","伊拉月"],
- "Lanterninha": ["ちびカンテラ","小灯笼"],
- "Chico Aboio": ["牛追い歌のシコ","牧歌奇科"],
- "Kiki Espuma": ["泡のキキ","泡沫琪琪"],
- "Porca-Solta": ["ゆるナット","松螺帽"],
- "Cipó-d'Água": ["水づる","水藤"],
- "Juju Trilha": ["小道のジュジュ","小径茹茹"],
- "Nico Girino": ["おたまのニコ","蝌蚪尼科"],
- "Tonho Solda": ["溶接のトーニョ","焊花托尼"],
- "Chico Viola": ["ギターのシコ","琴弦奇科"],
- "Nonô Sucata": ["くず鉄のノノ","废铁诺诺"],
- "Tonha Malho": ["大槌トーニャ","大锤托娘"],
- "Buritizinho": ["ブリチジーニョ","小布里蒂"],
- "Jaguatirica": ["ジャグァチリカ","豹猫"],
- "Juca Bateia": ["砂金ざらのジュカ","淘盘茹卡"],
- "Tião Pepita": ["金塊のチアン","金块蒂昂"],
- "Lia Quartzo": ["石英のリア","石英莉亚"],
- "Zé Cascavel": ["ガラガラのゼ","响尾泽"],
- "Juca Cometa": ["ほうき星のジュカ","彗星茹卡"],
- "Bandeirinha": ["こばた","小彩旗"],
- "Aroeirinha": ["アロエイリーニャ","小阿罗"],
- "Maré-Mansa": ["なぎさ","静潮"],
- "Sabiazinha": ["サビアジーニャ","小画眉"],
- "Trepadeira": ["トレパデイラ","爬藤"],
- "Zé do Laço": ["投げ縄のゼ","套索泽"],
- "Marola Jr.": ["マローラJr.","小浪二世"],
- "Escafandro": ["潜水服","潜水盔"],
- "Glub glub…": ["ごぼごぼ…","咕噜咕噜…"],
- "Juca Coral": ["珊瑚のジュカ","珊瑚茹卡"],
- "Breno Breu": ["闇のブレーノ","漆黑布雷诺"],
- "Bagre-Cego": ["めくらまし","洞鲶"],
- "Zé Marreta": ["大槌のゼ","大锤泽"],
- "Rio-Abaixo": ["川くだり","顺流"],
- "Cristalino": ["クリスタリーノ","晶晶"],
- "Iara Funda": ["深みのイアラ","深水亚拉"],
- "Guto Polia": ["滑車のグト","滑轮古托"],
- "Faísquinha": ["ファイスキーニャ","小火花"],
- "Buritirana": ["ブリチラーナ","布里蒂娜"],
- "Beija-Flor": ["ハチドリ","蜂鸟"],
- "Iara Costa": ["イアラ・コスタ","亚拉海岸"],
- "Chico Rima": ["韻ふみのシコ","押韵奇科"],
- "Brasa-Viva": ["赤おき","红炭"],
- "Iara Mirim": ["ちびイアラ","小亚拉"],
- "Zé do Fole": ["ふいごのゼ","风箱泽"],
- "Ubirajara": ["ウビラジャラ","乌比拉"],
- "Margarida": ["マルガリーダ","雏菊"],
- "Vaga-Lume": ["ホタル","萤火"],
- "Zé Bateia": ["砂金ざらのゼ","淘盘泽"],
- "Zé do Eco": ["こだまのゼ","回声泽"],
- "Samambaia": ["サマンバイア","蕨叶"],
- "Lama-Fina": ["こまか泥","细泥"],
- "Glub-Glub": ["ごぼごぼ","咕噜咕噜"],
- "Pico-Fino": ["とがり峰","尖峰"],
- "Tico Pipa": ["凧のチコ","风筝蒂科"],
- "Duda Maré": ["潮のドゥーダ","潮汐杜达"],
- "Estelinha": ["エステリーニャ","小星星"],
- "Zé Rebite": ["リベットのゼ","铆钉泽"],
- "Marezinha": ["マレジーニャ","小潮"],
- "Porquinha": ["ポルキーニャ","小螺帽"],
- "Relâmpago": ["いなびかり","闪电"],
- "Lã-Grossa": ["厚毛","厚羊毛"],
- "Araucária": ["アラウカリア","南洋杉"],
- "Maré-Fria": ["寒しお","寒潮"],
- "Zé Cordel": ["語り絵のゼ","唱本泽"],
- "Zé Trilho": ["レールのゼ","铁轨泽"],
- "Davizinho": ["ダビジーニョ","小达维"],
- "Cachoeira": ["カショエイラ","瀑布"],
- "Neto Dudu": ["孫のドゥドゥ","孙子杜杜"],
- "Lia Teia": ["リア・テイア","莉亚蛛丝"],
- "Ferrolho": ["フェホーリョ","铁闩"],
- "Ferrolha": ["フェホーリャ","小铁闩"],
- "Juquinha": ["ジュキーニャ","小茹卡"],
- "Bromélia": ["ブロメリア","凤梨花"],
- "Tico Fio": ["糸のチコ","线头蒂科"],
- "Bilrinha": ["ビウリーニャ","小纺锤"],
- "Rasteira": ["ハステイラ","扫堂"],
- "Coralina": ["コラリーナ","珊瑚"],
- "Sardinha": ["サルジーニャ","沙丁"],
- "Clarinha": ["クラリーニャ","小克拉"],
- "Bentinho": ["ベンチーニョ","小本托"],
- "Geadinha": ["ジェアジーニャ","小霜"],
- "Ventania": ["ベンタニア","狂风"],
- "Benedita": ["ベネジータ","贝妮塔"],
- "Saracura": ["サラクーラ","秧鸡"],
- "Alvorada": ["アウボラーダ","黎明"],
- "Tiquinho": ["チキーニョ","一丁点"],
- "Malhinho": ["マリーニョ","小锤"],
- "Tibiriçá": ["チビリサ","蒂比里萨"],
- "Meia-Lua": ["半月","半月"],
- "Jandira": ["ジャンジーラ","冉吉拉"],
- "Violeta": ["ビオレッタ","紫罗兰"],
- "Sumaúma": ["スマウマ","木棉"],
- "Zé Rima": ["韻ふみのゼ","押韵泽"],
- "Eco-Eco": ["こだまっこ","回声声"],
- "Bigorna": ["ビゴルナ","铁砧"],
- "Neblino": ["ネブリーノ","雾生"],
- "Serrano": ["セハーノ","山生"],
- "Rebarba": ["ヘバルバ","毛刺"],
- "Pepitão": ["ペピタン","大金块"],
- "Abissal": ["しんかい","深海"],
- "Caetano": ["カエターノ","卡埃塔诺"],
- "Celeste": ["セレステ","天蓝"],
- "Tavinho": ["タビーニョ","小塔维"],
- "Cecília": ["セシリア","塞西莉"],
- "Jaciara": ["ジャシアーラ","雅西娅"],
- "Azulina": ["アズリーナ","蓝蓝"],
- "Garrote": ["ガホッチ","加罗特"],
- "Jandaia": ["ジャンダイア","詹黛"],
- "Zé Laço": ["投げ縄のゼ","套索泽"],
- "Calango": ["カランゴ","蜥蜴"],
- "Neblina": ["ネブリーナ","雾娜"],
- "Halvard": ["ハルヴァル","哈尔瓦"],
- "Zezinho": ["ゼジーニョ","小泽"],
- "Ritinha": ["ヒチーニャ","小丽塔"],
- "Luzinha": ["ルジーニャ","小光"],
- "Fagulha": ["ファグーリャ","火星"],
- "Corisco": ["電光","电光"],
- "Buriti": ["ブリチ","布里蒂"],
- "Jurema": ["ジュレマ","茹蕾玛"],
- "Jacira": ["ジャシーラ","雅西拉"],
- "Embira": ["エンビーラ","树皮绳"],
- "Faísca": ["ファイスカ","火花"],
- "Rebite": ["ヘビッチ","铆钉"],
- "Trilha": ["トリーリャ","小径"],
- "Marina": ["マリーナ","玛丽娜"],
- "Aurora": ["アウローラ","曙光"],
- "Juçara": ["ジュサーラ","茹萨拉"],
- "Vereda": ["ベレーダ","小溪"],
- "Paçoca": ["パソカ","花生糖"],
- "Maiara": ["マイアラ","麦娅拉"],
- "Gralha": ["グラーリャ","蓝鸦"],
- "Moacir": ["モアシール","莫阿西"],
- "Arandu": ["アランドゥ","阿兰杜"],
- "Tonico": ["トニコ","托尼科"],
- "Ingrid": ["イングリッド","英格丽"],
- "Sigrid": ["シグリッド","西格丽"],
- "Safira": ["サフィーラ","蓝宝石"],
- "Girino": ["ジリーノ","蝌蚪"],
- "Raquel": ["ハケウ","拉克尔"],
- "Potira": ["ポチーラ","波蒂拉"],
- "Pipoca": ["ポップ","爆米花"],
- "Bigode": ["ひげちゃん","小胡子"],
- "Marola": ["さざなみ","小浪"],
- "Pinhão": ["ピニャン","松子"],
- "Tainá": ["タイナ","泰娜"],
- "Bento": ["ベント","本托"],
- "Araci": ["アラシ","阿拉茜"],
- "Grilo": ["グリロ","蟋蟀"],
- "Dalva": ["ダウバ","晨星"],
- "Garoa": ["ガロア","细雨"],
- "Moema": ["モエマ","莫埃玛"],
- "Arame": ["アラーメ","铁丝"],
- "Luzia": ["ルジーア","露西娅"],
- "Iracy": ["イラシ","伊拉茜"],
- "Tição": ["チサン","炭头"],
- "Vulto": ["ブウト","魅影"],
- "Pampa": ["パンパ","潘帕"],
- "Eirik": ["エイリク","埃里克"],
- "Ágata": ["アガタ","玛瑙"],
- "Iberê": ["イベレ","伊贝雷"],
- "Caetê": ["カエテ","卡埃特"],
- "Brasa": ["ブラーザ","炭火"],
- "Geada": ["ジェアーダ","霜霜"],
- "Pequi": ["ペキ","佩基"],
- "Kauê": ["カウエ","卡乌"],
- "Ayra": ["アイラ","艾拉"],
- "Naná": ["ナナ","娜娜"],
- "Tubo": ["トゥーボ","水管"],
- "Lata": ["ラタ","铁皮"],
- "Mola": ["モラ","弹簧"],
- "Nico": ["ニコ","尼科"],
- "Tico": ["チコ","蒂科"],
- "Lili": ["リリ","莉莉"],
- "Maré": ["マレー","潮汐"],
- "Bela": ["ベラ","贝拉"],
- "Nina": ["ニーナ","妮娜"],
- "Duda": ["ドゥーダ","杜达"],
- "Cauã": ["カウアン","考昂"],
- "Neve": ["ネーベ","小雪"],
- "Cuca": ["クーカ","库卡"],
- "Lodo": ["ロード","烂泥"],
- "Laço": ["ラッソ","套索"],
- "Jaci": ["ジャシ","雅茜"],
- "Kai": ["カイ","凯"],
- "Biu": ["ビウ","比乌"],
- "Lua": ["ルア","月月"],
- "Seu Quarto-Crescente": ["みかづきさん","弯月大叔"],
- "Seu Pé-de-Moleque": ["豆板あめさん","花生脆大叔"],
- "Seu Ondas-Curtas": ["短波さん","短波大叔"],
- "Seu Tchê Barbosa": ["チェ・バルボーザさん","切巴博萨大叔"],
- "Seu Pinhão-Manso": ["ピニャンマンソさん","小松子大叔"],
- "Seu Floco-Velho": ["古雪さん","老雪花大叔"],
- "Seu Piraputanga": ["ピラプタンガさん","红尾鱼大叔"],
- "Seu Bento Pequi": ["ベント・ペキさん","佩基本托大叔"],
- "Seu Ferro-Velho": ["くず鉄屋さん","废铁大叔"],
- "Seu Aroeirinha": ["アロエイリーニャさん","小阿罗大叔"],
- "Seu Maré-Cheia": ["みちしおさん","满潮大叔"],
- "Seu Cristalino": ["クリスタリーノさん","晶晶大叔"],
- "Seu Maré-Baixa": ["ひきしおさん","退潮大叔"],
- "Seu Lampadário": ["ランパダリオさん","灯架大叔"],
- "Seu Jacaré-Açu": ["大ワニさん","大黑鳄大叔"],
- "Seu Crepúsculo": ["たそがれさん","黄昏大叔"],
- "Seu Robalinho": ["ロバリーニョさん","小鲈鱼大叔"],
- "Seu Relâmpago": ["いなびかりさん","闪电大叔"],
- "Seu Lã-Grossa": ["厚毛さん","厚羊毛大叔"],
- "Seu Obsidiana": ["オブシディアナさん","黑曜大叔"],
- "Seu Pacu-Frio": ["ひえパクーさん","冷水鱼大叔"],
- "Seu Dito Pacu": ["ジット・パクーさん","银板迪托大叔"],
- "Seu Jequitibá": ["ジェキチバさん","巨木大叔"],
- "Seu Feldspato": ["フェウズパトさん","长石大叔"],
- "Seu Valdomiro": ["バウドミーロさん","瓦多米大叔"],
- "Seu Capim-Açu": ["大草さん","大草大叔"],
- "Seu Penhasco": ["ペニャスコさん","悬崖大叔"],
- "Seu Lamparão": ["ランパランさん","大油灯大叔"],
- "Seu Cascalho": ["カスカーリョさん","碎石大叔"],
- "Seu Graviola": ["グラビオラさん","刺果大叔"],
- "Seu Parafuso": ["パラフーゾさん","螺丝大叔"],
- "Seu Tucunaré": ["トゥクナレさん","孔雀鲈大叔"],
- "Seu Ametista": ["アメチスタさん","紫晶大叔"],
- "Seu Altitude": ["アルチトゥージさん","高岭大叔"],
- "Seu Juazeiro": ["ジュアゼイロさん","枣树大叔"],
- "Seu Agasalho": ["アガザーリョさん","棉袄大叔"],
- "Seu Aroeira": ["アロエイラさん","阿罗大叔"],
- "Seu Lambari": ["ランバリさん","小银鱼大叔"],
- "Seu Neblino": ["ネブリーノさん","雾生大叔"],
- "Seu Tarrafa": ["タハーファさん","撒网大叔"],
- "Seu Cambará": ["カンバラさん","坎巴拉大叔"],
- "Seu Orvalho": ["オルバーリョさん","露珠大叔"],
- "Seu Pintado": ["ピンタードさん","斑鲶大叔"],
- "Seu Lunário": ["ルナーリオさん","月历大叔"],
- "Seu Ubiratã": ["ウビラタンさん","乌比拉坦大叔"],
- "Seu Jiboião": ["ジボイアンさん","大蟒大叔"],
- "Seu Gravatá": ["グラバタさん","凤梨大叔"],
- "Seu Granito": ["グラニートさん","花岗大叔"],
- "Seu Anarriê": ["アナヒエさん","阿纳列大叔"],
- "Seu Basalto": ["バザウトさん","玄武大叔"],
- "Seu Gonçalo": ["ゴンサロさん","贡萨洛大叔"],
- "Seu Traíra": ["トライーラさん","虎鱼大叔"],
- "Seu Lajedo": ["ラジェードさん","石板大叔"],
- "Seu Caniço": ["カニッソさん","鱼竿大叔"],
- "Seu Arraia": ["アハイアさん","魟鱼大叔"],
- "Seu Jatobá": ["ジャトバさん","雅托巴大叔"],
- "Seu Babaçu": ["ババスさん","巴巴苏大叔"],
- "Seu Angico": ["アンジコさん","安吉科大叔"],
- "Seu Tarumã": ["タルマンさん","塔鲁芒大叔"],
- "Seu Galena": ["ガレナさん","方铅大叔"],
- "Seu Arapuã": ["アラプアンさん","阿拉蜂大叔"],
- "Seu Zabelê": ["ザベレさん","扎贝雷大叔"],
- "Seu Gaspar": ["ガスパルさん","加斯帕大叔"],
- "Seu Quiabo": ["キアーボさん","秋葵大叔"],
- "Seu Luneta": ["ルネッタさん","望远镜大叔"],
- "Seu Bento": ["ベントさん","本托大叔"],
- "Seu Bagre": ["バグレさん","鲶鱼大叔"],
- "Seu Tucum": ["トゥクンさん","图昆大叔"],
- "Seu Pavio": ["パビオさん","灯芯大叔"],
- "Seu Turno": ["トゥルノさん","轮班大叔"],
- "Seu Aboio": ["アボイオさん","牧歌大叔"],
- "Seu Muçum": ["ムスンさん","黄鳝大叔"],
- "Seu Lauro": ["ラウロさん","劳罗大叔"],
- "Seu Puçá": ["プサーさん","抄网大叔"],
- "Seu Dito": ["ジットさん","迪托大叔"],
- "Seu Lume": ["ルーメさん","微光大叔"],
- "Seu Nico": ["ニコさん","尼科大叔"],
- "Seu Tião": ["チアンさん","蒂昂大叔"],
- "Seu Nonô": ["ノノさん","诺诺大叔"],
- "Seu Cajá": ["カジャさん","黄酸枣大叔"],
- "Seu Dedé": ["デデさん","德德大叔"],
- "Seu Pacu": ["パクーさん","银板鱼大叔"],
- "Seu Lua": ["ルアさん","月月大叔"],
- "Dona Benta Sombra": ["影のベンタさん","影子本塔阿姨"],
- "Dona Estalactite": ["つらら石さん","钟乳石阿姨"],
- "Dona Piraputanga": ["ピラプタンガさん","红尾鱼阿姨"],
- "Dona Gavião-Real": ["オオワシさん","大角雕阿姨"],
- "Dona Pixinguinha": ["ピシンギーニャさん","皮辛吉阿姨"],
- "Dona Maré-Cheia": ["みちしおさん","满潮阿姨"],
- "Dona Colhereira": ["コリェレイラさん","粉羽阿姨"],
- "Dona Beija-Flor": ["ハチドリさん","蜂鸟阿姨"],
- "Dona Brasa-Fria": ["冷えおきさん","冷炭阿姨"],
- "Dona Lembrança": ["レンブランサさん","回忆阿姨"],
- "Dona Urubu-Rei": ["ウルブヘイさん","王鹫阿姨"],
- "Dona Quartzita": ["クアルチータさん","石英阿姨"],
- "Dona Plumária": ["プルマリアさん","羽毛阿姨"],
- "Dona Araponga": ["アラポンガさん","钟雀阿姨"],
- "Dona Sucupira": ["スクピーラさん","苏库皮阿姨"],
- "Dona Quitéria": ["キテリアさん","基黛阿姨"],
- "Dona Brejeira": ["ブレジェイラさん","沼娘阿姨"],
- "Dona Hematita": ["エマチータさん","赤铁阿姨"],
- "Dona Clarinda": ["クラリンダさん","克拉琳阿姨"],
- "Dona Jandira": ["ジャンジーラさん","冉吉拉阿姨"],
- "Dona Arrepio": ["アヘピオさん","寒毛阿姨"],
- "Dona Macaúba": ["マカウーバさん","刺椰阿姨"],
- "Dona Carandá": ["カランダさん","蜡棕阿姨"],
- "Dona Cotinha": ["コチーニャさん","科蒂阿姨"],
- "Dona Cambará": ["カンバラさん","坎巴拉阿姨"],
- "Dona Enseada": ["エンセアーダさん","海湾阿姨"],
- "Dona Candeia": ["カンデイアさん","灯盏阿姨"],
- "Dona Catraca": ["カトラカさん","棘轮阿姨"],
- "Dona Limalha": ["リマーリャさん","铁屑阿姨"],
- "Dona Carcará": ["カルカラさん","卡拉鹰阿姨"],
- "Dona Cumbuca": ["クンブーカさん","小陶罐阿姨"],
- "Dona Zefinha": ["ゼフィーニャさん","小泽法阿姨"],
- "Dona Mangaba": ["マンガバさん","曼加巴阿姨"],
- "Dona Pamonha": ["パモーニャさん","玉米粽阿姨"],
- "Dona Nazinha": ["ナジーニャさん","娜吉阿姨"],
- "Dona Marocas": ["マロッカスさん","玛罗卡丝阿姨"],
- "Dona Açucena": ["アスセーナさん","百合阿姨"],
- "Dona Marreta": ["マヘッタさん","大锤阿姨"],
- "Dona Quentão": ["ケンタンさん","热甜酒阿姨"],
- "Dona Buriti": ["ブリチさん","布里蒂阿姨"],
- "Dona Jurema": ["ジュレマさん","茹蕾玛阿姨"],
- "Dona Juriti": ["ジュリチさん","鸽子阿姨"],
- "Dona Coruja": ["コルージャさん","猫头鹰阿姨"],
- "Dona Tucana": ["トゥカーナさん","巨嘴鸟阿姨"],
- "Dona Harpia": ["アルピーアさん","角雕阿姨"],
- "Dona Aurora": ["アウローラさん","曙光阿姨"],
- "Dona Arruda": ["アフーダさん","芸香阿姨"],
- "Dona Graúna": ["グラウーナさん","黑莺阿姨"],
- "Dona Tainha": ["タイーニャさん","乌鱼阿姨"],
- "Dona Âncora": ["アンコラさん","船锚阿姨"],
- "Dona Maroca": ["マロッカさん","玛罗卡阿姨"],
- "Dona Sereno": ["セレーノさん","夜露阿姨"],
- "Dona Aguapé": ["アグアペさん","水葫芦阿姨"],
- "Dona Gralha": ["グラーリャさん","蓝鸦阿姨"],
- "Dona Tuiuiú": ["トゥイウイウさん","裸颈鹳阿姨"],
- "Dona Urutau": ["ウルタウさん","林鸱阿姨"],
- "Dona Babosa": ["バボーザさん","芦荟阿姨"],
- "Dona Laguna": ["ラグーナさん","潟湖阿姨"],
- "Dona Cocada": ["コカーダさん","椰子糖阿姨"],
- "Dona Arnica": ["アルニカさん","山金车阿姨"],
- "Dona Benta": ["ベンタさん","本塔阿姨"],
- "Dona Bilro": ["ビウロさん","纺锤阿姨"],
- "Dona Garça": ["ガルサさん","白鹤阿姨"],
- "Dona Saíra": ["サイーラさん","彩雀阿姨"],
- "Dona Solda": ["ソウダさん","焊花阿姨"],
- "Dona Garoa": ["ガロアさん","细雨阿姨"],
- "Dona Arara": ["アララさん","金刚鹦阿姨"],
- "Dona Piúva": ["ピウーバさん","紫铃木阿姨"],
- "Dona Taboa": ["タボアさん","香蒲阿姨"],
- "Dona Ágata": ["アガタさん","玛瑙阿姨"],
- "Dona Linha": ["リーニャさん","线线阿姨"],
- "Dona Dendê": ["デンデさん","棕油阿姨"],
- "Dona Fiota": ["フィオッタさん","菲奥塔阿姨"],
- "Dona Íris": ["イリスさん","鸢尾阿姨"],
- "Dona Socó": ["ソコーさん","苇鸟阿姨"],
- "Dona Nair": ["ナイールさん","奈尔阿姨"],
- "Dona Zizi": ["ジジさん","吉吉阿姨"],
- "Dona Bilu": ["ビルさん","比露阿姨"],
- "Dona Flor": ["フロールさん","花花阿姨"],
- "Dona Maré": ["マレーさん","潮汐阿姨"],
- "Dona Alga": ["アウガさん","海藻阿姨"],
- "Dona Laje": ["ラージェさん","石板阿姨"],
- "Dona Cuca": ["クーカさん","库卡阿姨"],
- "Dona Laia": ["ライアさん","莱娅阿姨"],
- "Dona Ingá": ["インガさん","因加阿姨"],
- "Dona Seda": ["セーダさん","丝绸阿姨"],
- "Dona Uçá": ["ウサーさん","泥蟹阿姨"],
- "Dona Lia": ["リアさん","莉亚阿姨"],
- "Dona Rã": ["ハンさん","青蛙阿姨"],
- "Comadre Restinga": ["ヘスチンガさん","海滨大姐"],
- "Comadre Vereda": ["ベレーダさん","小溪大姐"],
- "Vó Sapateado": ["サパテアードばあちゃん","踢踏奶奶"],
- "Vó Querência": ["ケレンシアばあちゃん","故乡奶奶"],
- "Vó Candinha": ["カンジーニャばあちゃん","坎迪奶奶"],
- "Vó Jaciara": ["ジャシアーラばあちゃん","雅西娅奶奶"],
- "Vó Serrana": ["セハーナばあちゃん","山婆奶奶"],
- "Vó Arruda": ["アフーダばあちゃん","芸香奶奶"],
- "Vó Zica": ["ジカばあちゃん","吉卡奶奶"],
- "Vô Jangadeiro": ["ジャンガデイロじいちゃん","木筏爷爷"],
- "Vô Cedro": ["セドロじいちゃん","雪松爷爷"],
- "Tia Seriema": ["セリエーマおばさん","叫鹤姑姑"],
- "Drª Aroeirinha": ["アロエイリーニャ博士","小阿罗博士"],
- "Drª Quiróptera": ["コウモリ博士","蝙蝠博士"],
- "Drª Cagaiteira": ["カガイテイラ博士","卡盖塔博士"],
- "Drª Samambaia": ["サマンバイア博士","蕨叶博士"],
- "Drª Megafauna": ["メガファウナ博士","巨兽博士"],
- "Drª Bromélia": ["ブロメリア博士","凤梨花博士"],
- "Drª Carnaúba": ["カルナウーバ博士","巴西棕博士"],
- "Drª Rizófora": ["ヒゾフォラ博士","红树博士"],
- "Drª Cecília": ["セシリア博士","塞西莉博士"],
- "Drª Imbaúba": ["インバウーバ博士","号角树博士"],
- "Drª Gotinha": ["ゴチーニャ博士","小水滴博士"],
- "Drª Solveig": ["ソルヴェイグ博士","索尔薇格博士"],
- "Drª Buriti": ["ブリチ博士","布里蒂博士"],
- "Drª Desova": ["デゾーバ博士","产卵博士"],
- "Drª Lontra": ["ロントラ博士","水獭博士"],
- "Drª Urtiga": ["ウルチガ博士","刺草博士"],
- "Drª Taiamã": ["タイアマン博士","泰亚曼博士"],
- "Drª Iracy": ["イラシ博士","伊拉茜博士"],
- "Drª Flora": ["フローラ博士","芙罗拉博士"],
- "Drª Turfa": ["トゥルファ博士","泥炭博士"],
- "Drª Bruma": ["ブルーマ博士","薄雾博士"],
- "Drª Louva": ["ローバ博士","螳螂博士"],
- "Drª Junco": ["ジュンコ博士","灯芯草博士"],
- "Drª Íris": ["イリス博士","鸢尾博士"],
- "Drª Maré": ["マレー博士","潮汐博士"],
- "Drª Vega": ["ベガ博士","织女博士"],
- "Doutora Altitude": ["アルチトゥージ博士","高岭博士"],
- "Doutora Zinabre": ["ジナーブリ博士","铜绿博士"],
- "Mestre Rabo-de-Arraia": ["エイの尾師匠","魟尾师傅"],
- "Mestre Pedra-Lascada": ["打ち石師匠","石片师傅"],
- "Mestre Cerrado-Alto": ["高草原師匠","高草原师傅"],
- "Mestre Bigorna-Pai": ["親ビゴルナ師匠","老铁砧师傅"],
- "Mestre Corredeira": ["コヘデイラ師匠","急流师傅"],
- "Mestre Cavaquinho": ["カバキーニョ師匠","小吉他师傅"],
- "Mestre Cachoeira": ["カショエイラ師匠","瀑布师傅"],
- "Mestre Cabaceiro": ["カバセイロ師匠","葫芦匠师傅"],
- "Mestre Ventania": ["ベンタニア師匠","狂风师傅"],
- "Mestre Meia-Lua": ["半月師匠","半月师傅"],
- "Mestre Zé Malho": ["大槌のゼ師匠","大锤泽师傅"],
- "Mestre Jararaca": ["ジャララカ師匠","矛头蝮师傅"],
- "Mestre Cobrinha": ["コブリーニャ師匠","小蛇师傅"],
- "Mestre Pezinho": ["ペジーニョ師匠","小脚丫师傅"],
- "Mestre Remendo": ["ヘメンド師匠","补丁师傅"],
- "Mestre Dourado": ["ドウラード師匠","黄金鱼师傅"],
- "Mestre Arapuã": ["アラプアン師匠","阿拉蜂师傅"],
- "Mestre Agouro": ["アゴウロ師匠","乌鸦嘴师傅"],
- "Mestre Imbuia": ["インブイア師匠","香核桃师傅"],
- "Mestre Tucano": ["トゥカーノ師匠","巨嘴鸟师傅"],
- "Mestre Brasão": ["ブラザン師匠","纹章师傅"],
- "Mestre Cabaça": ["カバッサ師匠","大葫芦师傅"],
- "Mestre Torno": ["トルノ師匠","车床师傅"],
- "Mestre Timão": ["チモン師匠","船舵师傅"],
- "Mestre Fole": ["フォーリ師匠","风箱师傅"],
- "Mestre Cume": ["クーメ師匠","山顶师傅"],
- "Mestre Raiz": ["ハイース師匠","树根师傅"],
- "Mestre Zé": ["ゼ師匠","泽师傅"],
- "Mestra Mandinga": ["マンジンガ師匠","曼丁加师傅"],
- "Mestra Maré": ["マレー師匠","潮汐师傅"],
- "Mestra Dadá": ["ダダ師匠","达达师傅"],
- "Contramestre Arame-Liso": ["すべ針金師範代","滑铁丝教头"],
- "Contramestre Rasteira": ["ハステイラ師範代","扫堂教头"],
- "Contramestre Gavião": ["ガビアン師範代","老鹰教头"],
- "Contramestre Zumbi": ["ズンビ師範代","尊比教头"],
- "Contramestre Cipó": ["シポー師範代","藤蔓教头"],
- "Contramestra Mandacaru": ["マンダカルー師範代","仙人掌教头"],
- "Contramestra Jurema": ["ジュレマ師範代","茹蕾玛教头"],
- "Contramestra Maré": ["マレー師範代","潮汐教头"],
- "Contramestra Iúna": ["イウーナ師範代","伊乌娜教头"],
- "Capoeirista Canjiquinha": ["カポエイラ使いカンジキーニャ","战舞者玉米碎"],
- "Capoeirista Ventania": ["カポエイラ使いベンタニア","战舞者狂风"],
- "Capoeirista Siriema": ["カポエイラ使いシリエーマ","战舞者叫鹤"],
- "Capoeirista Besouro": ["カポエイラ使いベゾウロ","战舞者甲虫"],
- "Pescador Jundiá-Velho": ["釣り人老なまず","渔夫老鲶"],
- "Pescador Zé Tarrafa": ["釣り人投網のゼ","渔夫撒网泽"],
- "Pescador Raimundo": ["釣り人ハイムンド","渔夫雷蒙多"],
- "Pescador Lambari": ["釣り人ランバリ","渔夫小银鱼"],
- "Pescador Traíra": ["釣り人トライーラ","渔夫虎鱼"],
- "Pescador Faísca": ["釣り人ファイスカ","渔夫火花"],
- "Pescador Tainha": ["釣り人タイーニャ","渔夫乌鱼"],
- "Pescador Jundiá": ["釣り人ジュンジア","渔夫丛林鲶"],
- "Pescador Muçum": ["釣り人ムスン","渔夫黄鳝"],
- "Pescador Tonho": ["釣り人トーニョ","渔夫托尼奥"],
- "Pescador Seixo": ["釣り人セイショ","渔夫鹅卵石"],
- "Pescador Mandi": ["釣り人マンジ","渔夫小鲶"],
- "Pescador Dito": ["釣り人ジット","渔夫迪托"],
- "Pescador Pacu": ["釣り人パクー","渔夫银板鱼"],
- "Pescador Nilo": ["釣り人ニーロ","渔夫尼洛"],
- "Pescador Joca": ["釣り人ジョカ","渔夫若卡"],
- "Pescador Zé": ["釣り人ゼ","渔夫泽"],
- "Pescadora Dona Piraputanga": ["釣り人ピラプタンガさん","渔妇红尾鱼阿姨"],
- "Pescadora Lambari": ["釣り人ランバリ","渔妇小银鱼"],
- "Escoteira Pitanga-Roxa": ["スカウト紫ピタンガ","童子军紫果"],
- "Escoteira Turmalina": ["スカウトトゥルマリーナ","童子军碧石"],
- "Escoteira Macaúba": ["スカウトマカウーバ","童子军刺椰"],
- "Escoteira Gralha": ["スカウトグラーリャ","童子军蓝鸦"],
- "Escoteira Catolé": ["スカウトカトレ","童子军卡托莱"],
- "Escoteira Luzia": ["スカウトルジーア","童子军露西娅"],
- "Escoteira Lúcia": ["スカウトルシア","童子军露西亚"],
- "Escoteira Lume": ["スカウトルーメ","童子军微光"],
- "Escoteira Lili": ["スカウトリリ","童子军莉莉"],
- "Escoteira Nina": ["スカウトニーナ","童子军妮娜"],
- "Escoteira Roda": ["スカウトホーダ","童子军轮子"],
- "Escoteira Bia": ["スカウトビア","童子军比娅"],
- "Pipeiro Chico": ["凧あげシコ","风筝手奇科"],
- "Pipeiro Zeca": ["凧あげゼカ","风筝手泽卡"],
- "Pipeira Rosa": ["凧あげホーザ","风筝手罗莎"],
- "Mateira Pinheira": ["森歩きピニェイラ","林中客松树"],
- "Mateira Jurema": ["森歩きジュレマ","林中客茹蕾玛"],
- "Mateira Urtiga": ["森歩きウルチガ","林中客刺草"],
- "Mateira Ceci": ["森歩きセシ","林中客塞茜"],
- "Mateira Iná": ["森歩きイナ","林中客伊娜"],
- "Bióloga Araucária": ["生物学者アラウカリア","生物学家南洋杉"],
- "Bióloga Cagaita": ["生物学者カガイタ","生物学家卡盖塔"],
- "Bióloga Marta": ["生物学者マルタ","生物学家玛尔塔"],
- "Bióloga Ingá": ["生物学者インガ","生物学家因加"],
- "Bióloga Sapé": ["生物学者サペー","生物学家茅草"],
- "Observadora Plêiade": ["観察者プレイアデ","观察员昴星"],
- "Observadora Lia": ["観察者リア","观察员莉亚"],
- "Surfista Kiko": ["サーファーキコ","冲浪手基科"],
- "Surfista Lua": ["サーファールア","冲浪手月月"],
- "Montanhista Sem-Fôlego": ["登山家息切れ","登山客喘吁吁"],
- "Montanhista Ana Baru": ["登山家アナ・バルー","登山客安娜巴鲁"],
- "Montanhista Neblina": ["登山家ネブリーナ","登山客雾娜"],
- "Montanhista Serrote": ["登山家セホッチ","登山客锯齿岭"],
- "Montanhista Brumado": ["登山家ブルマード","登山客雾山"],
- "Montanhista Opala": ["登山家オパーラ","登山客蛋白石"],
- "Alpinista Pirambeira": ["登山家ピランベイラ","登山客陡坡"],
- "Alpinista Cume-Raso": ["登山家低山","登山客矮山头"],
- "Alpinista Cumeeira": ["登山家クメエイラ","登山客屋脊"],
- "Alpinista Taquara": ["登山家タクアラ","登山客竹子"],
- "Alpinista Geada": ["登山家ジェアーダ","登山客霜霜"],
- "Escaladora Jandaíra": ["クライマージャンダイーラ","攀岩手无刺蜂"],
- "Escaladora Bauxita": ["クライマーバウシータ","攀岩手铝土"],
- "Escalador Vento-Norte": ["クライマー北風","攀岩手北风"],
- "Escalador Arenito": ["クライマーアレニート","攀岩手砂岩"],
- "Garimpeiro Estalagmite": ["金掘り石筍","淘金客石笋"],
- "Garimpeiro Zé Faísca": ["金掘り火花のゼ","淘金客火花泽"],
- "Garimpeiro Cascalho": ["金掘りカスカーリョ","淘金客碎石"],
- "Garimpeiro Ametista": ["金掘りアメチスタ","淘金客紫晶"],
- "Garimpeiro Basalto": ["金掘りバザウト","淘金客玄武"],
- "Garimpeiro Tóxico": ["金掘りトシコ","淘金客毒毒"],
- "Garimpeiro Pirita": ["金掘りピリータ","淘金客黄铁"],
- "Garimpeiro Verde": ["金掘りベルデ","淘金客绿绿"],
- "Garimpeiro Zé": ["金掘りゼ","淘金客泽"],
- "Garimpeira Faísca": ["金掘りファイスカ","淘金客火花"],
- "Mineiro Galena": ["鉱夫ガレナ","矿工方铅"],
- "Mineira Jaspe": ["鉱夫ジャスピ","矿工碧玉"],
- "Vaqueiro Juvêncio": ["牛飼いジュベンシオ","牛仔儒文西"],
- "Vaqueiro Aboio": ["牛飼いアボイオ","牛仔牧歌"],
- "Vaqueira Inhuma": ["牛飼いイニューマ","牛仔角叫鸭"],
- "Peão Zé Berrante": ["牧童角笛のゼ","牧工牛角泽"],
- "Peão Laço-Firme": ["牧童締め縄","牧工紧套索"],
- "Peão Charqueada": ["牧童シャルケアーダ","牧工肉干场"],
- "Peão Galponeiro": ["牧童ガウポネイロ","牧工棚屋"],
- "Peão Tabuleiro": ["牧童タブレイロ","牧工台地"],
- "Peão Tibúrcio": ["牧童チブルシオ","牧工蒂布乔"],
- "Peão Bastião": ["牧童バスチアン","牧工巴斯蒂昂"],
- "Peão Lamaçal": ["牧童ラマサウ","牧工泥塘"],
- "Peão Laçador": ["牧童ラサドール","牧工套索手"],
- "Peão Arapuá": ["牧童アラプアー","牧工黑蜂"],
- "Peão Dito": ["牧童ジット","牧工迪托"],
- "Peão Brás": ["牧童ブラス","牧工布拉斯"],
- "Peão Zé": ["牧童ゼ","牧工泽"],
- "Tropeiro Bentinho": ["荷馬ひきベンチーニョ","马帮小本托"],
- "Tropeiro Zé Bruma": ["荷馬ひき霧のゼ","马帮雾气泽"],
- "Tropeiro Juvêncio": ["荷馬ひきジュベンシオ","马帮儒文西"],
- "Tropeiro Coxilha": ["荷馬ひきコシーリャ","马帮丘陵"],
- "Tropeiro Calcita": ["荷馬ひきカウシータ","马帮方解石"],
- "Tropeiro Cerrito": ["荷馬ひきセヒート","马帮小丘"],
- "Tropeiro Bento": ["荷馬ひきベント","马帮本托"],
- "Tropeiro Garoa": ["荷馬ひきガロア","马帮细雨"],
- "Tropeiro Zeca": ["荷馬ひきゼカ","马帮泽卡"],
- "Tropeiro Bené": ["荷馬ひきベネ","马帮贝内"],
- "Tropeiro Zé": ["荷馬ひきゼ","马帮泽"],
- "Tropeira Neve-Mansa": ["荷馬ひきささめ雪","马帮细雪"],
- "Tropeira Graúna": ["荷馬ひきグラウーナ","马帮黑莺"],
- "Ferreiro Brasa-Viva": ["鍛冶屋赤おき","铁匠红炭"],
- "Ferreiro Bigorninha": ["鍛冶屋ビゴルニーニャ","铁匠小铁砧"],
- "Ferreiro Brasinha": ["鍛冶屋ブラジーニャ","铁匠小炭火"],
- "Ferreiro Malho": ["鍛冶屋マーリョ","铁匠大锤"],
- "Ferreira Tição-Vivo": ["鍛冶屋燃えさし","铁匠烈炭"],
- "Rendeira Marocas": ["レース編みマロッカス","织花娘玛罗卡丝"],
- "Rendeira Biluca": ["レース編みビルーカ","织花娘比露卡"],
- "Mergulhador Fumarola": ["ダイバーフマローラ","潜水员喷气孔"],
- "Mergulhador Neblina": ["ダイバーネブリーナ","潜水员雾娜"],
- "Mergulhador Baiacu": ["ダイバーバイアクー","潜水员河豚"],
- "Mergulhador Bagre": ["ダイバーバグレ","潜水员鲶鱼"],
- "Mergulhador Cação": ["ダイバーカサン","潜水员小鲨"],
- "Mergulhadora Anêmona": ["ダイバーアネモナ","潜水员海葵"],
- "Mergulhadora Arraia": ["ダイバーアハイア","潜水员魟鱼"],
- "Mergulhadora Raia": ["ダイバーハイア","潜水员小魟"],
- "Marinheiro Caolho": ["船乗りカオーリョ","水手独眼"],
- "Marinheiro Iguatu": ["船乗りイグアトゥ","水手伊瓜图"],
- "Marinheiro Bartô": ["船乗りバルトー","水手巴尔托"],
- "Marujo Tibúrcio": ["船乗りチブルシオ","水手蒂布乔"],
- "Aprendiz Estrela-d'Alva": ["見習い明けの明星","学徒启明星"],
- "Aprendiz Jurema-Preta": ["見習い黒ジュレマ","学徒黑茹蕾玛"],
- "Aprendiz Quartzinho": ["見習いクアルチーニョ","学徒小石英"],
- "Aprendiz Jurubeba": ["見習いジュルベーバ","学徒茄果"],
- "Aprendiz Centelha": ["見習いセンテーリャ","学徒火苗"],
- "Aprendiz Fagulha": ["見習いファグーリャ","学徒火星"],
- "Aprendiz Ofídio": ["見習いオフィージオ","学徒蛇蛇"],
- "Aprendiz Poti": ["見習いポチ","学徒波蒂"],
- "Ajudante Fagulha": ["助手ファグーリャ","帮手火星"],
- "Ajudante Caraíba": ["助手カライーバ","帮手黄铃木"],
- "Assistente Babaçu": ["助手ババス","助手巴巴苏"],
- "Assistente Juca": ["助手ジュカ","助手茹卡"],
- "Estagiária Mangaba": ["実習生マンガバ","实习生曼加巴"],
- "Estagiário Tico": ["実習生チコ","实习生蒂科"],
- "Aluno Pastinha": ["門下生パスチーニャ","弟子帕斯蒂"],
- "Aluno Bimba": ["門下生ビンバ","弟子宾巴"],
- "Aluna Dandara": ["門下生ダンダーラ","弟子丹达拉"],
- "Aluna Sereia": ["門下生セレイア","弟子人鱼"],
- "Viajante Querência": ["旅人ケレンシア","旅人故乡"],
- "Viajante Lucinha": ["旅人ルシーニャ","旅人小露西"],
- "Viajante Otília": ["旅人オチーリア","旅人奥蒂莉"],
- "Viajante Dália": ["旅人ダリア","旅人大丽花"],
- "Turista Evaristo": ["観光客エバリスト","游客埃瓦里"],
- "Turista Marta": ["観光客マルタ","游客玛尔塔"],
- "Capanga Ferrolho": ["子分フェホーリョ","喽啰铁闩"],
- "Desafiante Ginga-Mole": ["挑戦者ゆるジンガ","挑战者软脚"],
- "Desafiante Cascalho": ["挑戦者カスカーリョ","挑战者碎石"],
- "Desafiante Alvorada": ["挑戦者アウボラーダ","挑战者黎明"],
- "Guardião Tibiriçá": ["守り人チビリサ","守护者蒂比里萨"],
- "Guardião Moacir": ["守り人モアシール","守护者莫阿西"],
- "Guardião Cauã": ["守り人カウアン","守护者考昂"],
- "Guardiã Iara Costa": ["守り人イアラ・コスタ","守护者亚拉海岸"],
- "Guardiã Sucupira": ["守り人スクピーラ","守护者苏库皮"],
- "Guardiã Jandaia": ["守り人ジャンダイア","守护者詹黛"],
- "Guia Cerração": ["案内人セハサン","向导浓雾"],
- "Guia Jaci": ["案内人ジャシ","向导雅茜"],
- "Guia Ingá": ["案内人インガ","向导因加"],
- "Benzedeira Dona Arnica": ["おはらい師アルニカさん","祈福婆山金车阿姨"],
- "Benzedeira Dona Fiota": ["おはらい師フィオッタさん","祈福婆菲奥塔阿姨"],
- "Raizeira Mandrágora": ["薬草師マンドラゴラ","草药师曼德拉"],
- "Raizeira Potira": ["薬草師ポチーラ","草药师波蒂拉"],
- "Cantador Neblinado": ["歌い手もやがかり","歌手雾蒙蒙"],
- "Sanfoneira Rosinha": ["アコーディオン弾きホジーニャ","手风琴手小罗莎"],
- "Sanfoneiro Zé Fole": ["アコーディオン弾きふいごのゼ","手风琴手风箱泽"],
- "Sanfoneiro Zé": ["アコーディオン弾きゼ","手风琴手泽"],
- "Gaiteiro Tibúrcio": ["アコーディオン弾きチブルシオ","手风琴手蒂布乔"],
- "Gaiteiro Minuano": ["アコーディオン弾きミヌアーノ","手风琴手寒风"],
- "Gaiteiro Chiru": ["アコーディオン弾きシルー","手风琴手奇鲁"],
- "Gaiteira Rosa-dos-Ventos": ["アコーディオン弾き風配図","手风琴手风玫瑰"],
- "Espeleóloga Estalactite": ["洞窟学者つらら石","洞穴学家钟乳石"],
- "Espeleóloga Dalva": ["洞窟学者ダウバ","洞穴学家晨星"],
- "Herpetóloga Surucucu": ["爬虫類学者スルクク","爬虫学家巨蝮"],
- "Herpetóloga Jiboia": ["爬虫類学者ジボイア","爬虫学家蟒蛇"],
- "Vulcanóloga Brasilina": ["火山学者ブラジリーナ","火山学家巴西丽"],
- "Botânica Jurema": ["植物学者ジュレマ","植物学家茹蕾玛"],
- "Guardador Tibiriçá": ["語り部チビリサ","守忆人蒂比里萨"],
- "Canoeiro Tuiú": ["舟こぎトゥイウ","船夫图优"],
- "Canoeiro Piau": ["舟こぎピアウ","船夫皮奥"],
- "Canoeira Itaipava": ["舟こぎイタイパーバ","船夫伊泰帕"],
- "Remadora Jaci": ["舟こぎジャシ","船娘雅茜"],
- "Soldador Estanho": ["溶接工エスターニョ","焊工锡锡"],
- "Soldadora Brasa": ["溶接工ブラーザ","焊工炭火"],
- "Casuleira Zizi": ["まゆ作りジジ","养茧娘吉吉"],
- "Casuleira Filó": ["まゆ作りフィロ","养茧娘菲洛"],
- "Piá Tonico": ["ちびっ子トニコ","小子托尼科"],
- "Piá Tchico": ["ちびっ子チコ坊","小子小奇科"],
- "Piá Juca": ["ちびっ子ジュカ","小子茹卡"],
- "Guria Neve": ["娘っ子ネーベ","丫头小雪"],
- "Prenda Lurdinha": ["晴れ着のルルジーニャ","花裙小露德"],
- "Prenda Dorinha": ["晴れ着のドリーニャ","花裙小朵拉"],
- "Prenda Aurora": ["晴れ着のアウローラ","花裙曙光"],
- "Payador Juvenal": ["即興詩人ジュベナウ","弹唱人儒韦纳"],
- "Payador Minuano": ["即興詩人ミヌアーノ","弹唱人寒风"],
- "Patrão Ernesto": ["会長エルネスト","会长埃内斯托"],
- "Carteiro Sapé": ["郵便屋サペー","邮差茅草"],
- "Zelador Urtigão": ["管理人ウルチガン","管理员大刺草"],
- "Zelador Eclipse": ["管理人エクリプス","管理员日食"],
- "Cozinheiro Pinhão": ["料理人ピニャン","厨师松子"],
- "Cozinheiro Dendê": ["料理人デンデ","厨师棕油"],
- "Carpinteiro Itaúba": ["大工イタウーバ","木匠铁木"],
- "Boticário Jurubeba": ["薬屋ジュルベーバ","药剂师茄果"],
- "Pesquisador Baru": ["研究員バルー","研究员巴鲁"],
- "Estudante Antares": ["学生アンタレス","学生心宿"],
- "Camarada Corisco": ["仲間電光","好友电光"],
- "Camarada Sabiá": ["仲間サビア","好友画眉"],
- "Domadora Pampa": ["調教師パンパ","驯兽师潘帕"],
- "Veterana Cumeeira": ["ベテランクメエイラ","老将屋脊"],
- "Torcedor Pequi": ["応援団ペキ","粉丝佩基"],
- "Caçador Aimberê": ["狩人アインベレ","猎人艾贝雷"],
- "Caminhoneiro Lua-Nova": ["トラック乗りしんげつ","卡车司机新月"],
- "Carregador Tonho": ["荷物運びトーニョ","搬运工托尼奥"],
- "Carreiro Tião": ["牛車引きチアン","赶车人蒂昂"],
- "Maquinista Firmino": ["機関士フィルミーノ","火车司机菲尔米诺"],
- "Violeiro Tião": ["ギター弾きチアン","琴手蒂昂"],
- "Romeira Nhá Fia": ["巡礼者フィア姉さん","朝圣者菲娅大姐"],
- "Carvoeiro Tição": ["炭焼きチサン","烧炭工炭头"],
- "Bolicheiro Valdir": ["売店主バウジール","店主瓦迪尔"],
- "Eremita Bolha": ["隠者ボーリャ","隐士泡泡"],
- "Jardineiro Timbó": ["庭師チンボ","园丁鱼藤"],
- "Viveirista Carnaúba": ["苗木屋カルナウーバ","苗圃工巴西棕"],
- "Feirante Deodato": ["露天商デオダート","摊贩德奥达"],
- "Andarilha Cerração": ["さすらい人セハサン","流浪者浓雾"],
- "Estivadora Cida": ["荷役シーダ","码头工西达"],
- "Artesã Cabacinha": ["職人カバシーニャ","手艺人小葫芦"],
- "Tocador Caxixi": ["奏者カシシ","乐手沙铃"],
- "Tratadora Nhá Joana": ["飼育係ジョアナ姉さん","饲养员若娜大姐"],
- "Tesoureira Pataca": ["会計係パタッカ","会计帕塔卡"],
- "Presidente Robalo": ["会長ホバーロ","会长鲈鱼"],
- "Sócio Baiacu": ["会員バイアクー","会员河豚"],
- "Locutora Sabiá": ["アナウンサーサビア","播音员画眉"],
- "Juíza Bia Corrida": ["審判かけっこビア","裁判飞跑比娅"],
- "Juíza Bia": ["審判ビア","裁判比娅"]
+ "Pingo": [
+  "ピンゴ",
+  "平戈"
+ ],
+ "Pingorama": [
+  "ピンゴラマ",
+  "平戈拉玛"
+ ],
+ "Faroleiro Volta": [
+  "灯台守ボルタ",
+  "守塔人沃塔"
+ ],
+ "Garimpeiro Topázio": [
+  "金掘りトパージオ",
+  "淘金客黄玉"
+ ],
+ "Doutor Peçonha": [
+  "ペソーニャ博士",
+  "毒牙博士"
+ ],
+ "Peçonha": [
+  "ペソーニャ",
+  "毒牙"
+ ],
+ "Coronel Garrote": [
+  "ガホッチ大佐",
+  "加罗特上校"
+ ],
+ "Guardião-Mor Arandu": [
+  "守り人頭アランドゥ",
+  "总守护者阿兰杜"
+ ],
+ "Mestre Gaivota": [
+  "カモメ師匠",
+  "海鸥师傅"
+ ],
+ "Marujo Netuno Silva": [
+  "船乗りネトゥーノ",
+  "水手内图诺"
+ ],
+ "Engenheira Bigorna": [
+  "技師ビゴルナ",
+  "工程师铁砧"
+ ],
+ "Boiadeira Zefa": [
+  "牛追いゼファ",
+  "牧牛娘泽法"
+ ],
+ "Ferreira Labareda": [
+  "鍛冶屋ラバレーダ",
+  "铁匠烈焰"
+ ],
+ "Mestre Gingado": [
+  "ジンガード師匠",
+  "金加多师傅"
+ ],
+ "Gaúcha Pinhão": [
+  "高原娘ピニャン",
+  "高乔女松子"
+ ],
+ "Astrônoma Jaci": [
+  "天文学者ジャシ",
+  "天文学家雅茜"
+ ],
+ "Pajé Trovão-Velho": [
+  "祈祷師いかずち翁",
+  "萨满老雷"
+ ],
+ "Pajé Neblina": [
+  "祈祷師ネブリーナ",
+  "萨满雾娜"
+ ],
+ "Cacique Aracê": [
+  "族長アラセ",
+  "酋长阿拉塞"
+ ],
+ "Profª Ipê": [
+  "イペー先生",
+  "伊佩教授"
+ ],
+ "Profª Ipê Amarelo": [
+  "イペー・アマレロ先生",
+  "伊佩·阿玛雷洛教授"
+ ],
+ "Tenente Lata": [
+  "ラタ中尉",
+  "铁皮中尉"
+ ],
+ "Tenente Rebite": [
+  "ヘビッチ中尉",
+  "铆钉中尉"
+ ],
+ "Tenente Arame": [
+  "アラーメ中尉",
+  "铁丝中尉"
+ ],
+ "Professora Mica": [
+  "ミーカ先生",
+  "云母老师"
+ ],
+ "Capitão": [
+  "船長",
+  "船长"
+ ],
+ "Costa do Sol": [
+  "太陽海岸",
+  "太阳海岸"
+ ],
+ "Sertão das Névoas": [
+  "霧の荒野",
+  "迷雾荒原"
+ ],
+ "Vila Jacarandá": [
+  "ジャカランダ村",
+  "蓝花楹村"
+ ],
+ "Vila Caiçara": [
+  "カイサラ村",
+  "凯萨拉村"
+ ],
+ "Bosque Alto": [
+  "こずえの森",
+  "高林镇"
+ ],
+ "Porto Sereia": [
+  "人魚港",
+  "人鱼港"
+ ],
+ "Cidade Coral": [
+  "珊瑚の町",
+  "珊瑚城"
+ ],
+ "Ilha do Farol": [
+  "灯台島",
+  "灯塔岛"
+ ],
+ "Serra Fumaça": [
+  "煙山",
+  "烟岭"
+ ],
+ "Vila Ferrugem": [
+  "さび村",
+  "铁锈村"
+ ],
+ "Vila Buriti": [
+  "ブリチ村",
+  "布里蒂村"
+ ],
+ "Aldeia Tupã": [
+  "トゥパンの里",
+  "图潘村"
+ ],
+ "Vila Cascavel": [
+  "カスカベル村",
+  "响尾村"
+ ],
+ "Pantanal Grande": [
+  "大湿原",
+  "大湿地"
+ ],
+ "Chapada Rubra": [
+  "赤の台地",
+  "红岩台地"
+ ],
+ "Arraial Brasa": [
+  "おき火の里",
+  "炭火镇"
+ ],
+ "Cidade Ginga": [
+  "ジンガの町",
+  "战舞城"
+ ],
+ "Brejo Roxo": [
+  "紫沼",
+  "紫沼"
+ ],
+ "Serra da Geada": [
+  "霜の山",
+  "霜岭"
+ ],
+ "Planalto Lume": [
+  "ほのか高原",
+  "微光高原"
+ ],
+ "Porto Pantaneiro": [
+  "湿原港",
+  "湿地港"
+ ],
+ "Pico Pingorama": [
+  "ピンゴラマ峰",
+  "平戈拉玛峰"
+ ],
+ "Platô da Liga": [
+  "リーグ台地",
+  "联盟高地"
+ ],
+ "Trilha do Ipê": [
+  "イペーの小道",
+  "伊佩小径"
+ ],
+ "Campos de Restinga": [
+  "海辺の草原",
+  "海滨沙原"
+ ],
+ "Trilha dos Cipós": [
+  "つるの小道",
+  "藤蔓小径"
+ ],
+ "Estrada da Usina": [
+  "発電所街道",
+  "电厂路"
+ ],
+ "Encosta da Fumaça": [
+  "煙の斜面",
+  "烟岭山坡"
+ ],
+ "Rio Cachoeira-Véu": [
+  "ベール滝の川",
+  "纱瀑河"
+ ],
+ "Estrada do Buriti": [
+  "ブリチ街道",
+  "布里蒂路"
+ ],
+ "Baía Azul": [
+  "青の湾",
+  "蓝湾"
+ ],
+ "Mata dos Sabiás": [
+  "サビアの森",
+  "画眉林"
+ ],
+ "Manguezal": [
+  "マングローブ",
+  "红树林"
+ ],
+ "Praia das Tartarugas": [
+  "ウミガメ浜",
+  "海龟滩"
+ ],
+ "Recife Submerso": [
+  "海底サンゴ礁",
+  "海底珊瑚礁"
+ ],
+ "Monte Tupã": [
+  "トゥパン山",
+  "图潘山"
+ ],
+ "Gruta do Monte Tupã": [
+  "トゥパン山の洞窟",
+  "图潘山洞窟"
+ ],
+ "Gruta do Eco": [
+  "こだま洞",
+  "回声洞"
+ ],
+ "Gruta Breu": [
+  "まっくら洞",
+  "漆黑洞"
+ ],
+ "Gruta do Fôlego": [
+  "息つぎ洞",
+  "换气洞"
+ ],
+ "Gruta do Pico": [
+  "峰の洞窟",
+  "山峰洞窟"
+ ],
+ "Usina Velha": [
+  "旧発電所",
+  "旧电厂"
+ ],
+ "Mina Velha": [
+  "旧鉱山",
+  "旧矿山"
+ ],
+ "Campos de Altitude": [
+  "高地の原",
+  "高山草原"
+ ],
+ "Caminho das Névoas": [
+  "霧の道",
+  "迷雾路"
+ ],
+ "Subida da Serra": [
+  "山の登り道",
+  "上山路"
+ ],
+ "Trilha da Roda": [
+  "輪の小道",
+  "圆舞小径"
+ ],
+ "Estrada Vermelha": [
+  "赤土街道",
+  "红土路"
+ ],
+ "Túnel Alagado": [
+  "水没トンネル",
+  "水淹隧道"
+ ],
+ "Vale do Veneno": [
+  "毒の谷",
+  "毒之谷"
+ ],
+ "Cerrado Aberto": [
+  "セラード草原",
+  "塞拉多草原"
+ ],
+ "Chapada dos Paredões": [
+  "絶壁台地",
+  "峭壁台地"
+ ],
+ "Caverna Vulcânica": [
+  "火山洞窟",
+  "火山洞"
+ ],
+ "Floresta Ancestral": [
+  "太古の森",
+  "远古森林"
+ ],
+ "Lagoa Gelada": [
+  "氷の湖",
+  "冰湖"
+ ],
+ "Pantanal Alagado": [
+  "水没湿原",
+  "水漫湿地"
+ ],
+ "Vereda dos Buritis": [
+  "ブリチの水辺",
+  "布里蒂水畔"
+ ],
+ "Vale do Buriti-Alto": [
+  "高ブリチの谷",
+  "高布里蒂谷"
+ ],
+ "Vale Verde": [
+  "みどりの谷",
+  "绿谷"
+ ],
+ "Encontro das Águas": [
+  "川の出会い",
+  "双河汇流处"
+ ],
+ "Ilhota do Encontro das Águas": [
+  "川の出会いの小島",
+  "双河汇流处小岛"
+ ],
+ "Poço do Breu": [
+  "まっくら淵",
+  "漆黑潭"
+ ],
+ "Serra Gelada": [
+  "氷の山",
+  "冰岭"
+ ],
+ "Pantanal das Araras": [
+  "アララの湿原",
+  "金刚鹦湿地"
+ ],
+ "Parque Safári": [
+  "サファリパーク",
+  "探险公园"
+ ],
+ "Lagoa das Garças": [
+  "サギの湖",
+  "白鹤湖"
+ ],
+ "Mata Ciliar": [
+  "川べりの森",
+  "河岸林"
+ ],
+ "Toca dos Troncos Ocos": [
+  "うろ穴の巣",
+  "空心木窝"
+ ],
+ "Lagoa do Berimbau": [
+  "ビリンバウ湖",
+  "弓琴湖"
+ ],
+ "Lagoa Roxa": [
+  "紫の湖",
+  "紫湖"
+ ],
+ "Ginásio de Treino": [
+  "練習道場",
+  "练习馆"
+ ],
+ "Salão do Conselho": [
+  "評議会の間",
+  "议会大厅"
+ ],
+ "Salão da Raizeira": [
+  "薬草師の館",
+  "草药师之屋"
+ ],
+ "Estação de Pesquisa": [
+  "研究ステーション",
+  "研究站"
+ ],
+ "Venda do Galho": [
+  "小枝のよろず屋",
+  "树枝杂货铺"
+ ],
+ "Laboratório do Cartel": [
+  "赤さび団の研究所",
+  "铁锈帮实验室"
+ ],
+ "Oficina do Volta": [
+  "ボルタの工房",
+  "沃塔工坊"
+ ],
+ "Forja Grande": [
+  "大鍛冶場",
+  "大铁匠铺"
+ ],
+ "Cais do Saveiro": [
+  "帆船の船着き場",
+  "帆船码头"
+ ],
+ "Observatório do Lume": [
+  "ほのか天文台",
+  "微光天文台"
+ ],
+ "Casa das Casuleiras": [
+  "まゆ作りの家",
+  "养茧娘之家"
+ ],
+ "Casa dos Pipeiros": [
+  "凧あげの家",
+  "风筝手之家"
+ ],
+ "Centro de Reabilitação de Fauna": [
+  "動物リハビリ所",
+  "野生动物康复中心"
+ ],
+ "Horto": [
+  "薬草園",
+  "药草园"
+ ],
+ "Vila de Pingorama": [
+  "ピンゴラマの村",
+  "平戈拉玛村"
+ ],
+ "Rádio Cipó": [
+  "つるラジオ",
+  "藤蔓电台"
+ ],
+ "Cartel Ferrugem": [
+  "赤さび団",
+  "铁锈帮"
+ ],
+ "Posto Guardião": [
+  "守り人の家",
+  "守护驿站"
+ ],
+ "Liga dos Guardiões": [
+  "守り人リーグ",
+  "守护者联盟"
+ ],
+ "Conselho dos Guardiões": [
+  "守り人評議会",
+  "守护者议会"
+ ],
+ "Viveiro de Cuias": [
+  "ひさご棚",
+  "葫芦园"
+ ],
+ "Trem Serra-Sol": [
+  "山と太陽号",
+  "山阳列车"
+ ],
+ "Saveiro do Rio Grande": [
+  "大河の帆船",
+  "大河帆船"
+ ],
+ "Maria-Fumaça": [
+  "蒸気機関車",
+  "蒸汽火车"
+ ],
+ "Capoeirista": [
+  "カポエイラ使い",
+  "战舞者"
+ ],
+ "Contramestra": [
+  "師範代",
+  "教头"
+ ],
+ "Cego Aderaldo Neto": [
+  "盲目のアデラルド二世",
+  "盲歌手小阿德"
+ ],
+ "Zé Banco-de-Areia": [
+  "砂州のゼ",
+  "沙洲泽"
+ ],
+ "Tonho da Porteira": [
+  "牧門のトーニョ",
+  "栅门托尼"
+ ],
+ "Jurema do Cerrado": [
+  "草原のジュレマ",
+  "草原茹蕾玛"
+ ],
+ "Severina Bigorna": [
+  "金床のセベリーナ",
+  "铁砧赛维"
+ ],
+ "Zabé do Pandeiro": [
+  "パンデイロのザベー",
+  "铃鼓扎贝"
+ ],
+ "Toninho Busca-Pé": [
+  "ねずみ花火のトニーニョ",
+  "窜天猴小托尼"
+ ],
+ "Chico Rima-Rica": [
+  "名韻のシコ",
+  "金韵奇科"
+ ],
+ "Jogo-de-Dentro": [
+  "内技",
+  "内圈"
+ ],
+ "Rabo-de-Arraia": [
+  "エイの尾",
+  "魟尾"
+ ],
+ "Tonho Cascalho": [
+  "砂利のトーニョ",
+  "碎石托尼"
+ ],
+ "Clarinha Pisca": [
+  "ぱちぱちクラリーニャ",
+  "眨眼小克拉"
+ ],
+ "Tonho Aboiador": [
+  "牛追いトーニョ",
+  "牧歌托尼"
+ ],
+ "Tonho Berrante": [
+  "角笛のトーニョ",
+  "牛角托尼"
+ ],
+ "Bigode de Fogo": [
+  "火のひげ",
+  "火胡子"
+ ],
+ "Pedrinho Bagre": [
+  "なまずのペドリーニョ",
+  "鲶鱼小佩"
+ ],
+ "Pedra-Lascada": [
+  "打ち石",
+  "石片"
+ ],
+ "Zé da Tarrafa": [
+  "投網のゼ",
+  "撒网泽"
+ ],
+ "Zé do Cercado": [
+  "柵のゼ",
+  "栅栏泽"
+ ],
+ "Juca Cascalho": [
+  "砂利のジュカ",
+  "碎石茹卡"
+ ],
+ "Tiago Minuano": [
+  "寒風のチアゴ",
+  "寒风蒂亚"
+ ],
+ "Zeca Saltador": [
+  "跳ね上手ゼカ",
+  "跳跳泽卡"
+ ],
+ "Trovão-Velho": [
+  "いかずち翁",
+  "老雷"
+ ],
+ "Tatu-Bolinha": [
+  "ダンゴムシ",
+  "圆滚滚"
+ ],
+ "Flor-de-Maio": [
+  "さつき",
+  "五月花"
+ ],
+ "Chico Faísca": [
+  "火花のシコ",
+  "火花奇科"
+ ],
+ "Yara-do-Alto": [
+  "高みのヤーラ",
+  "高处亚拉"
+ ],
+ "Curumim Raio": [
+  "いなずま小僧",
+  "闪电娃"
+ ],
+ "Bia Joaninha": [
+  "てんとう虫のビア",
+  "瓢虫比娅"
+ ],
+ "Zeca Medroso": [
+  "こわがりゼカ",
+  "胆小泽卡"
+ ],
+ "Tchê Barbosa": [
+  "チェ・バルボーザ",
+  "切巴博萨"
+ ],
+ "Coruja-Mirim": [
+  "豆ふくろう",
+  "小猫头鹰"
+ ],
+ "Rosa Paredão": [
+  "絶壁のホーザ",
+  "峭壁罗莎"
+ ],
+ "Mandingueira": [
+  "マンジンゲイラ",
+  "巫舞娘"
+ ],
+ "Lina Ligeira": [
+  "俊足リーナ",
+  "飞毛腿丽娜"
+ ],
+ "Iracema Lua": [
+  "イラセマ・ルア",
+  "伊拉月"
+ ],
+ "Lanterninha": [
+  "ちびカンテラ",
+  "小灯笼"
+ ],
+ "Chico Aboio": [
+  "牛追い歌のシコ",
+  "牧歌奇科"
+ ],
+ "Kiki Espuma": [
+  "泡のキキ",
+  "泡沫琪琪"
+ ],
+ "Porca-Solta": [
+  "ゆるナット",
+  "松螺帽"
+ ],
+ "Cipó-d'Água": [
+  "水づる",
+  "水藤"
+ ],
+ "Juju Trilha": [
+  "小道のジュジュ",
+  "小径茹茹"
+ ],
+ "Nico Girino": [
+  "おたまのニコ",
+  "蝌蚪尼科"
+ ],
+ "Tonho Solda": [
+  "溶接のトーニョ",
+  "焊花托尼"
+ ],
+ "Chico Viola": [
+  "ギターのシコ",
+  "琴弦奇科"
+ ],
+ "Nonô Sucata": [
+  "くず鉄のノノ",
+  "废铁诺诺"
+ ],
+ "Tonha Malho": [
+  "大槌トーニャ",
+  "大锤托娘"
+ ],
+ "Buritizinho": [
+  "ブリチジーニョ",
+  "小布里蒂"
+ ],
+ "Jaguatirica": [
+  "ジャグァチリカ",
+  "豹猫"
+ ],
+ "Juca Bateia": [
+  "砂金ざらのジュカ",
+  "淘盘茹卡"
+ ],
+ "Tião Pepita": [
+  "金塊のチアン",
+  "金块蒂昂"
+ ],
+ "Lia Quartzo": [
+  "石英のリア",
+  "石英莉亚"
+ ],
+ "Zé Cascavel": [
+  "ガラガラのゼ",
+  "响尾泽"
+ ],
+ "Juca Cometa": [
+  "ほうき星のジュカ",
+  "彗星茹卡"
+ ],
+ "Bandeirinha": [
+  "こばた",
+  "小彩旗"
+ ],
+ "Aroeirinha": [
+  "アロエイリーニャ",
+  "小阿罗"
+ ],
+ "Maré-Mansa": [
+  "なぎさ",
+  "静潮"
+ ],
+ "Sabiazinha": [
+  "サビアジーニャ",
+  "小画眉"
+ ],
+ "Trepadeira": [
+  "トレパデイラ",
+  "爬藤"
+ ],
+ "Zé do Laço": [
+  "投げ縄のゼ",
+  "套索泽"
+ ],
+ "Marola Jr.": [
+  "マローラJr.",
+  "小浪二世"
+ ],
+ "Escafandro": [
+  "潜水服",
+  "潜水盔"
+ ],
+ "Glub glub…": [
+  "ごぼごぼ…",
+  "咕噜咕噜…"
+ ],
+ "Juca Coral": [
+  "珊瑚のジュカ",
+  "珊瑚茹卡"
+ ],
+ "Breno Breu": [
+  "闇のブレーノ",
+  "漆黑布雷诺"
+ ],
+ "Bagre-Cego": [
+  "めくらまし",
+  "洞鲶"
+ ],
+ "Zé Marreta": [
+  "大槌のゼ",
+  "大锤泽"
+ ],
+ "Rio-Abaixo": [
+  "川くだり",
+  "顺流"
+ ],
+ "Cristalino": [
+  "クリスタリーノ",
+  "晶晶"
+ ],
+ "Iara Funda": [
+  "深みのイアラ",
+  "深水亚拉"
+ ],
+ "Guto Polia": [
+  "滑車のグト",
+  "滑轮古托"
+ ],
+ "Faísquinha": [
+  "ファイスキーニャ",
+  "小火花"
+ ],
+ "Buritirana": [
+  "ブリチラーナ",
+  "布里蒂娜"
+ ],
+ "Beija-Flor": [
+  "ハチドリ",
+  "蜂鸟"
+ ],
+ "Iara Costa": [
+  "イアラ・コスタ",
+  "亚拉海岸"
+ ],
+ "Chico Rima": [
+  "韻ふみのシコ",
+  "押韵奇科"
+ ],
+ "Brasa-Viva": [
+  "赤おき",
+  "红炭"
+ ],
+ "Iara Mirim": [
+  "ちびイアラ",
+  "小亚拉"
+ ],
+ "Zé do Fole": [
+  "ふいごのゼ",
+  "风箱泽"
+ ],
+ "Ubirajara": [
+  "ウビラジャラ",
+  "乌比拉"
+ ],
+ "Margarida": [
+  "マルガリーダ",
+  "雏菊"
+ ],
+ "Vaga-Lume": [
+  "ホタル",
+  "萤火"
+ ],
+ "Zé Bateia": [
+  "砂金ざらのゼ",
+  "淘盘泽"
+ ],
+ "Zé do Eco": [
+  "こだまのゼ",
+  "回声泽"
+ ],
+ "Samambaia": [
+  "サマンバイア",
+  "蕨叶"
+ ],
+ "Lama-Fina": [
+  "こまか泥",
+  "细泥"
+ ],
+ "Glub-Glub": [
+  "ごぼごぼ",
+  "咕噜咕噜"
+ ],
+ "Pico-Fino": [
+  "とがり峰",
+  "尖峰"
+ ],
+ "Tico Pipa": [
+  "凧のチコ",
+  "风筝蒂科"
+ ],
+ "Duda Maré": [
+  "潮のドゥーダ",
+  "潮汐杜达"
+ ],
+ "Estelinha": [
+  "エステリーニャ",
+  "小星星"
+ ],
+ "Zé Rebite": [
+  "リベットのゼ",
+  "铆钉泽"
+ ],
+ "Marezinha": [
+  "マレジーニャ",
+  "小潮"
+ ],
+ "Porquinha": [
+  "ポルキーニャ",
+  "小螺帽"
+ ],
+ "Relâmpago": [
+  "いなびかり",
+  "闪电"
+ ],
+ "Lã-Grossa": [
+  "厚毛",
+  "厚羊毛"
+ ],
+ "Araucária": [
+  "アラウカリア",
+  "南洋杉"
+ ],
+ "Maré-Fria": [
+  "寒しお",
+  "寒潮"
+ ],
+ "Zé Cordel": [
+  "語り絵のゼ",
+  "唱本泽"
+ ],
+ "Zé Trilho": [
+  "レールのゼ",
+  "铁轨泽"
+ ],
+ "Davizinho": [
+  "ダビジーニョ",
+  "小达维"
+ ],
+ "Cachoeira": [
+  "カショエイラ",
+  "瀑布"
+ ],
+ "Neto Dudu": [
+  "孫のドゥドゥ",
+  "孙子杜杜"
+ ],
+ "Lia Teia": [
+  "リア・テイア",
+  "莉亚蛛丝"
+ ],
+ "Ferrolho": [
+  "フェホーリョ",
+  "铁闩"
+ ],
+ "Ferrolha": [
+  "フェホーリャ",
+  "小铁闩"
+ ],
+ "Juquinha": [
+  "ジュキーニャ",
+  "小茹卡"
+ ],
+ "Bromélia": [
+  "ブロメリア",
+  "凤梨花"
+ ],
+ "Tico Fio": [
+  "糸のチコ",
+  "线头蒂科"
+ ],
+ "Bilrinha": [
+  "ビウリーニャ",
+  "小纺锤"
+ ],
+ "Rasteira": [
+  "ハステイラ",
+  "扫堂"
+ ],
+ "Coralina": [
+  "コラリーナ",
+  "珊瑚"
+ ],
+ "Sardinha": [
+  "サルジーニャ",
+  "沙丁"
+ ],
+ "Clarinha": [
+  "クラリーニャ",
+  "小克拉"
+ ],
+ "Bentinho": [
+  "ベンチーニョ",
+  "小本托"
+ ],
+ "Geadinha": [
+  "ジェアジーニャ",
+  "小霜"
+ ],
+ "Ventania": [
+  "ベンタニア",
+  "狂风"
+ ],
+ "Benedita": [
+  "ベネジータ",
+  "贝妮塔"
+ ],
+ "Saracura": [
+  "サラクーラ",
+  "秧鸡"
+ ],
+ "Alvorada": [
+  "アウボラーダ",
+  "黎明"
+ ],
+ "Tiquinho": [
+  "チキーニョ",
+  "一丁点"
+ ],
+ "Malhinho": [
+  "マリーニョ",
+  "小锤"
+ ],
+ "Tibiriçá": [
+  "チビリサ",
+  "蒂比里萨"
+ ],
+ "Meia-Lua": [
+  "半月",
+  "半月"
+ ],
+ "Jandira": [
+  "ジャンジーラ",
+  "冉吉拉"
+ ],
+ "Violeta": [
+  "ビオレッタ",
+  "紫罗兰"
+ ],
+ "Sumaúma": [
+  "スマウマ",
+  "木棉"
+ ],
+ "Zé Rima": [
+  "韻ふみのゼ",
+  "押韵泽"
+ ],
+ "Eco-Eco": [
+  "こだまっこ",
+  "回声声"
+ ],
+ "Bigorna": [
+  "ビゴルナ",
+  "铁砧"
+ ],
+ "Neblino": [
+  "ネブリーノ",
+  "雾生"
+ ],
+ "Serrano": [
+  "セハーノ",
+  "山生"
+ ],
+ "Rebarba": [
+  "ヘバルバ",
+  "毛刺"
+ ],
+ "Pepitão": [
+  "ペピタン",
+  "大金块"
+ ],
+ "Abissal": [
+  "しんかい",
+  "深海"
+ ],
+ "Caetano": [
+  "カエターノ",
+  "卡埃塔诺"
+ ],
+ "Celeste": [
+  "セレステ",
+  "天蓝"
+ ],
+ "Tavinho": [
+  "タビーニョ",
+  "小塔维"
+ ],
+ "Cecília": [
+  "セシリア",
+  "塞西莉"
+ ],
+ "Jaciara": [
+  "ジャシアーラ",
+  "雅西娅"
+ ],
+ "Azulina": [
+  "アズリーナ",
+  "蓝蓝"
+ ],
+ "Garrote": [
+  "ガホッチ",
+  "加罗特"
+ ],
+ "Jandaia": [
+  "ジャンダイア",
+  "詹黛"
+ ],
+ "Zé Laço": [
+  "投げ縄のゼ",
+  "套索泽"
+ ],
+ "Calango": [
+  "カランゴ",
+  "蜥蜴"
+ ],
+ "Neblina": [
+  "ネブリーナ",
+  "雾娜"
+ ],
+ "Halvard": [
+  "ハルヴァル",
+  "哈尔瓦"
+ ],
+ "Zezinho": [
+  "ゼジーニョ",
+  "小泽"
+ ],
+ "Ritinha": [
+  "ヒチーニャ",
+  "小丽塔"
+ ],
+ "Luzinha": [
+  "ルジーニャ",
+  "小光"
+ ],
+ "Fagulha": [
+  "ファグーリャ",
+  "火星"
+ ],
+ "Corisco": [
+  "電光",
+  "电光"
+ ],
+ "Buriti": [
+  "ブリチ",
+  "布里蒂"
+ ],
+ "Jurema": [
+  "ジュレマ",
+  "茹蕾玛"
+ ],
+ "Jacira": [
+  "ジャシーラ",
+  "雅西拉"
+ ],
+ "Embira": [
+  "エンビーラ",
+  "树皮绳"
+ ],
+ "Faísca": [
+  "ファイスカ",
+  "火花"
+ ],
+ "Rebite": [
+  "ヘビッチ",
+  "铆钉"
+ ],
+ "Trilha": [
+  "トリーリャ",
+  "小径"
+ ],
+ "Marina": [
+  "マリーナ",
+  "玛丽娜"
+ ],
+ "Aurora": [
+  "アウローラ",
+  "曙光"
+ ],
+ "Juçara": [
+  "ジュサーラ",
+  "茹萨拉"
+ ],
+ "Vereda": [
+  "ベレーダ",
+  "小溪"
+ ],
+ "Paçoca": [
+  "パソカ",
+  "花生糖"
+ ],
+ "Maiara": [
+  "マイアラ",
+  "麦娅拉"
+ ],
+ "Gralha": [
+  "グラーリャ",
+  "蓝鸦"
+ ],
+ "Moacir": [
+  "モアシール",
+  "莫阿西"
+ ],
+ "Arandu": [
+  "アランドゥ",
+  "阿兰杜"
+ ],
+ "Tonico": [
+  "トニコ",
+  "托尼科"
+ ],
+ "Ingrid": [
+  "イングリッド",
+  "英格丽"
+ ],
+ "Sigrid": [
+  "シグリッド",
+  "西格丽"
+ ],
+ "Safira": [
+  "サフィーラ",
+  "蓝宝石"
+ ],
+ "Girino": [
+  "ジリーノ",
+  "蝌蚪"
+ ],
+ "Raquel": [
+  "ハケウ",
+  "拉克尔"
+ ],
+ "Potira": [
+  "ポチーラ",
+  "波蒂拉"
+ ],
+ "Pipoca": [
+  "ポップ",
+  "爆米花"
+ ],
+ "Bigode": [
+  "ひげちゃん",
+  "小胡子"
+ ],
+ "Marola": [
+  "さざなみ",
+  "小浪"
+ ],
+ "Pinhão": [
+  "ピニャン",
+  "松子"
+ ],
+ "Tainá": [
+  "タイナ",
+  "泰娜"
+ ],
+ "Bento": [
+  "ベント",
+  "本托"
+ ],
+ "Araci": [
+  "アラシ",
+  "阿拉茜"
+ ],
+ "Grilo": [
+  "グリロ",
+  "蟋蟀"
+ ],
+ "Dalva": [
+  "ダウバ",
+  "晨星"
+ ],
+ "Garoa": [
+  "ガロア",
+  "细雨"
+ ],
+ "Moema": [
+  "モエマ",
+  "莫埃玛"
+ ],
+ "Arame": [
+  "アラーメ",
+  "铁丝"
+ ],
+ "Luzia": [
+  "ルジーア",
+  "露西娅"
+ ],
+ "Iracy": [
+  "イラシ",
+  "伊拉茜"
+ ],
+ "Tição": [
+  "チサン",
+  "炭头"
+ ],
+ "Vulto": [
+  "ブウト",
+  "魅影"
+ ],
+ "Pampa": [
+  "パンパ",
+  "潘帕"
+ ],
+ "Eirik": [
+  "エイリク",
+  "埃里克"
+ ],
+ "Ágata": [
+  "アガタ",
+  "玛瑙"
+ ],
+ "Iberê": [
+  "イベレ",
+  "伊贝雷"
+ ],
+ "Caetê": [
+  "カエテ",
+  "卡埃特"
+ ],
+ "Brasa": [
+  "ブラーザ",
+  "炭火"
+ ],
+ "Geada": [
+  "ジェアーダ",
+  "霜霜"
+ ],
+ "Pequi": [
+  "ペキ",
+  "佩基"
+ ],
+ "Kauê": [
+  "カウエ",
+  "卡乌"
+ ],
+ "Ayra": [
+  "アイラ",
+  "艾拉"
+ ],
+ "Naná": [
+  "ナナ",
+  "娜娜"
+ ],
+ "Tubo": [
+  "トゥーボ",
+  "水管"
+ ],
+ "Lata": [
+  "ラタ",
+  "铁皮"
+ ],
+ "Mola": [
+  "モラ",
+  "弹簧"
+ ],
+ "Nico": [
+  "ニコ",
+  "尼科"
+ ],
+ "Tico": [
+  "チコ",
+  "蒂科"
+ ],
+ "Lili": [
+  "リリ",
+  "莉莉"
+ ],
+ "Maré": [
+  "マレー",
+  "潮汐"
+ ],
+ "Bela": [
+  "ベラ",
+  "贝拉"
+ ],
+ "Nina": [
+  "ニーナ",
+  "妮娜"
+ ],
+ "Duda": [
+  "ドゥーダ",
+  "杜达"
+ ],
+ "Cauã": [
+  "カウアン",
+  "考昂"
+ ],
+ "Neve": [
+  "ネーベ",
+  "小雪"
+ ],
+ "Cuca": [
+  "クーカ",
+  "库卡"
+ ],
+ "Lodo": [
+  "ロード",
+  "烂泥"
+ ],
+ "Laço": [
+  "ラッソ",
+  "套索"
+ ],
+ "Jaci": [
+  "ジャシ",
+  "雅茜"
+ ],
+ "Kai": [
+  "カイ",
+  "凯"
+ ],
+ "Biu": [
+  "ビウ",
+  "比乌"
+ ],
+ "Lua": [
+  "ルア",
+  "月月"
+ ],
+ "Seu Quarto-Crescente": [
+  "みかづきさん",
+  "弯月大叔"
+ ],
+ "Seu Pé-de-Moleque": [
+  "豆板あめさん",
+  "花生脆大叔"
+ ],
+ "Seu Ondas-Curtas": [
+  "短波さん",
+  "短波大叔"
+ ],
+ "Seu Tchê Barbosa": [
+  "チェ・バルボーザさん",
+  "切巴博萨大叔"
+ ],
+ "Seu Pinhão-Manso": [
+  "ピニャンマンソさん",
+  "小松子大叔"
+ ],
+ "Seu Floco-Velho": [
+  "古雪さん",
+  "老雪花大叔"
+ ],
+ "Seu Piraputanga": [
+  "ピラプタンガさん",
+  "红尾鱼大叔"
+ ],
+ "Seu Bento Pequi": [
+  "ベント・ペキさん",
+  "佩基本托大叔"
+ ],
+ "Seu Ferro-Velho": [
+  "くず鉄屋さん",
+  "废铁大叔"
+ ],
+ "Seu Aroeirinha": [
+  "アロエイリーニャさん",
+  "小阿罗大叔"
+ ],
+ "Seu Maré-Cheia": [
+  "みちしおさん",
+  "满潮大叔"
+ ],
+ "Seu Cristalino": [
+  "クリスタリーノさん",
+  "晶晶大叔"
+ ],
+ "Seu Maré-Baixa": [
+  "ひきしおさん",
+  "退潮大叔"
+ ],
+ "Seu Lampadário": [
+  "ランパダリオさん",
+  "灯架大叔"
+ ],
+ "Seu Jacaré-Açu": [
+  "大ワニさん",
+  "大黑鳄大叔"
+ ],
+ "Seu Crepúsculo": [
+  "たそがれさん",
+  "黄昏大叔"
+ ],
+ "Seu Robalinho": [
+  "ロバリーニョさん",
+  "小鲈鱼大叔"
+ ],
+ "Seu Relâmpago": [
+  "いなびかりさん",
+  "闪电大叔"
+ ],
+ "Seu Lã-Grossa": [
+  "厚毛さん",
+  "厚羊毛大叔"
+ ],
+ "Seu Obsidiana": [
+  "オブシディアナさん",
+  "黑曜大叔"
+ ],
+ "Seu Pacu-Frio": [
+  "ひえパクーさん",
+  "冷水鱼大叔"
+ ],
+ "Seu Dito Pacu": [
+  "ジット・パクーさん",
+  "银板迪托大叔"
+ ],
+ "Seu Jequitibá": [
+  "ジェキチバさん",
+  "巨木大叔"
+ ],
+ "Seu Feldspato": [
+  "フェウズパトさん",
+  "长石大叔"
+ ],
+ "Seu Valdomiro": [
+  "バウドミーロさん",
+  "瓦多米大叔"
+ ],
+ "Seu Capim-Açu": [
+  "大草さん",
+  "大草大叔"
+ ],
+ "Seu Penhasco": [
+  "ペニャスコさん",
+  "悬崖大叔"
+ ],
+ "Seu Lamparão": [
+  "ランパランさん",
+  "大油灯大叔"
+ ],
+ "Seu Cascalho": [
+  "カスカーリョさん",
+  "碎石大叔"
+ ],
+ "Seu Graviola": [
+  "グラビオラさん",
+  "刺果大叔"
+ ],
+ "Seu Parafuso": [
+  "パラフーゾさん",
+  "螺丝大叔"
+ ],
+ "Seu Tucunaré": [
+  "トゥクナレさん",
+  "孔雀鲈大叔"
+ ],
+ "Seu Ametista": [
+  "アメチスタさん",
+  "紫晶大叔"
+ ],
+ "Seu Altitude": [
+  "アルチトゥージさん",
+  "高岭大叔"
+ ],
+ "Seu Juazeiro": [
+  "ジュアゼイロさん",
+  "枣树大叔"
+ ],
+ "Seu Agasalho": [
+  "アガザーリョさん",
+  "棉袄大叔"
+ ],
+ "Seu Aroeira": [
+  "アロエイラさん",
+  "阿罗大叔"
+ ],
+ "Seu Lambari": [
+  "ランバリさん",
+  "小银鱼大叔"
+ ],
+ "Seu Neblino": [
+  "ネブリーノさん",
+  "雾生大叔"
+ ],
+ "Seu Tarrafa": [
+  "タハーファさん",
+  "撒网大叔"
+ ],
+ "Seu Cambará": [
+  "カンバラさん",
+  "坎巴拉大叔"
+ ],
+ "Seu Orvalho": [
+  "オルバーリョさん",
+  "露珠大叔"
+ ],
+ "Seu Pintado": [
+  "ピンタードさん",
+  "斑鲶大叔"
+ ],
+ "Seu Lunário": [
+  "ルナーリオさん",
+  "月历大叔"
+ ],
+ "Seu Ubiratã": [
+  "ウビラタンさん",
+  "乌比拉坦大叔"
+ ],
+ "Seu Jiboião": [
+  "ジボイアンさん",
+  "大蟒大叔"
+ ],
+ "Seu Gravatá": [
+  "グラバタさん",
+  "凤梨大叔"
+ ],
+ "Seu Granito": [
+  "グラニートさん",
+  "花岗大叔"
+ ],
+ "Seu Anarriê": [
+  "アナヒエさん",
+  "阿纳列大叔"
+ ],
+ "Seu Basalto": [
+  "バザウトさん",
+  "玄武大叔"
+ ],
+ "Seu Gonçalo": [
+  "ゴンサロさん",
+  "贡萨洛大叔"
+ ],
+ "Seu Traíra": [
+  "トライーラさん",
+  "虎鱼大叔"
+ ],
+ "Seu Lajedo": [
+  "ラジェードさん",
+  "石板大叔"
+ ],
+ "Seu Caniço": [
+  "カニッソさん",
+  "鱼竿大叔"
+ ],
+ "Seu Arraia": [
+  "アハイアさん",
+  "魟鱼大叔"
+ ],
+ "Seu Jatobá": [
+  "ジャトバさん",
+  "雅托巴大叔"
+ ],
+ "Seu Babaçu": [
+  "ババスさん",
+  "巴巴苏大叔"
+ ],
+ "Seu Angico": [
+  "アンジコさん",
+  "安吉科大叔"
+ ],
+ "Seu Tarumã": [
+  "タルマンさん",
+  "塔鲁芒大叔"
+ ],
+ "Seu Galena": [
+  "ガレナさん",
+  "方铅大叔"
+ ],
+ "Seu Arapuã": [
+  "アラプアンさん",
+  "阿拉蜂大叔"
+ ],
+ "Seu Zabelê": [
+  "ザベレさん",
+  "扎贝雷大叔"
+ ],
+ "Seu Gaspar": [
+  "ガスパルさん",
+  "加斯帕大叔"
+ ],
+ "Seu Quiabo": [
+  "キアーボさん",
+  "秋葵大叔"
+ ],
+ "Seu Luneta": [
+  "ルネッタさん",
+  "望远镜大叔"
+ ],
+ "Seu Bento": [
+  "ベントさん",
+  "本托大叔"
+ ],
+ "Seu Bagre": [
+  "バグレさん",
+  "鲶鱼大叔"
+ ],
+ "Seu Tucum": [
+  "トゥクンさん",
+  "图昆大叔"
+ ],
+ "Seu Pavio": [
+  "パビオさん",
+  "灯芯大叔"
+ ],
+ "Seu Turno": [
+  "トゥルノさん",
+  "轮班大叔"
+ ],
+ "Seu Aboio": [
+  "アボイオさん",
+  "牧歌大叔"
+ ],
+ "Seu Muçum": [
+  "ムスンさん",
+  "黄鳝大叔"
+ ],
+ "Seu Lauro": [
+  "ラウロさん",
+  "劳罗大叔"
+ ],
+ "Seu Puçá": [
+  "プサーさん",
+  "抄网大叔"
+ ],
+ "Seu Dito": [
+  "ジットさん",
+  "迪托大叔"
+ ],
+ "Seu Lume": [
+  "ルーメさん",
+  "微光大叔"
+ ],
+ "Seu Nico": [
+  "ニコさん",
+  "尼科大叔"
+ ],
+ "Seu Tião": [
+  "チアンさん",
+  "蒂昂大叔"
+ ],
+ "Seu Nonô": [
+  "ノノさん",
+  "诺诺大叔"
+ ],
+ "Seu Cajá": [
+  "カジャさん",
+  "黄酸枣大叔"
+ ],
+ "Seu Dedé": [
+  "デデさん",
+  "德德大叔"
+ ],
+ "Seu Pacu": [
+  "パクーさん",
+  "银板鱼大叔"
+ ],
+ "Seu Lua": [
+  "ルアさん",
+  "月月大叔"
+ ],
+ "Dona Benta Sombra": [
+  "影のベンタさん",
+  "影子本塔阿姨"
+ ],
+ "Dona Estalactite": [
+  "つらら石さん",
+  "钟乳石阿姨"
+ ],
+ "Dona Piraputanga": [
+  "ピラプタンガさん",
+  "红尾鱼阿姨"
+ ],
+ "Dona Gavião-Real": [
+  "オオワシさん",
+  "大角雕阿姨"
+ ],
+ "Dona Pixinguinha": [
+  "ピシンギーニャさん",
+  "皮辛吉阿姨"
+ ],
+ "Dona Maré-Cheia": [
+  "みちしおさん",
+  "满潮阿姨"
+ ],
+ "Dona Colhereira": [
+  "コリェレイラさん",
+  "粉羽阿姨"
+ ],
+ "Dona Beija-Flor": [
+  "ハチドリさん",
+  "蜂鸟阿姨"
+ ],
+ "Dona Brasa-Fria": [
+  "冷えおきさん",
+  "冷炭阿姨"
+ ],
+ "Dona Lembrança": [
+  "レンブランサさん",
+  "回忆阿姨"
+ ],
+ "Dona Urubu-Rei": [
+  "ウルブヘイさん",
+  "王鹫阿姨"
+ ],
+ "Dona Quartzita": [
+  "クアルチータさん",
+  "石英阿姨"
+ ],
+ "Dona Plumária": [
+  "プルマリアさん",
+  "羽毛阿姨"
+ ],
+ "Dona Araponga": [
+  "アラポンガさん",
+  "钟雀阿姨"
+ ],
+ "Dona Sucupira": [
+  "スクピーラさん",
+  "苏库皮阿姨"
+ ],
+ "Dona Quitéria": [
+  "キテリアさん",
+  "基黛阿姨"
+ ],
+ "Dona Brejeira": [
+  "ブレジェイラさん",
+  "沼娘阿姨"
+ ],
+ "Dona Hematita": [
+  "エマチータさん",
+  "赤铁阿姨"
+ ],
+ "Dona Clarinda": [
+  "クラリンダさん",
+  "克拉琳阿姨"
+ ],
+ "Dona Jandira": [
+  "ジャンジーラさん",
+  "冉吉拉阿姨"
+ ],
+ "Dona Arrepio": [
+  "アヘピオさん",
+  "寒毛阿姨"
+ ],
+ "Dona Macaúba": [
+  "マカウーバさん",
+  "刺椰阿姨"
+ ],
+ "Dona Carandá": [
+  "カランダさん",
+  "蜡棕阿姨"
+ ],
+ "Dona Cotinha": [
+  "コチーニャさん",
+  "科蒂阿姨"
+ ],
+ "Dona Cambará": [
+  "カンバラさん",
+  "坎巴拉阿姨"
+ ],
+ "Dona Enseada": [
+  "エンセアーダさん",
+  "海湾阿姨"
+ ],
+ "Dona Candeia": [
+  "カンデイアさん",
+  "灯盏阿姨"
+ ],
+ "Dona Catraca": [
+  "カトラカさん",
+  "棘轮阿姨"
+ ],
+ "Dona Limalha": [
+  "リマーリャさん",
+  "铁屑阿姨"
+ ],
+ "Dona Carcará": [
+  "カルカラさん",
+  "卡拉鹰阿姨"
+ ],
+ "Dona Cumbuca": [
+  "クンブーカさん",
+  "小陶罐阿姨"
+ ],
+ "Dona Zefinha": [
+  "ゼフィーニャさん",
+  "小泽法阿姨"
+ ],
+ "Dona Mangaba": [
+  "マンガバさん",
+  "曼加巴阿姨"
+ ],
+ "Dona Pamonha": [
+  "パモーニャさん",
+  "玉米粽阿姨"
+ ],
+ "Dona Nazinha": [
+  "ナジーニャさん",
+  "娜吉阿姨"
+ ],
+ "Dona Marocas": [
+  "マロッカスさん",
+  "玛罗卡丝阿姨"
+ ],
+ "Dona Açucena": [
+  "アスセーナさん",
+  "百合阿姨"
+ ],
+ "Dona Marreta": [
+  "マヘッタさん",
+  "大锤阿姨"
+ ],
+ "Dona Quentão": [
+  "ケンタンさん",
+  "热甜酒阿姨"
+ ],
+ "Dona Buriti": [
+  "ブリチさん",
+  "布里蒂阿姨"
+ ],
+ "Dona Jurema": [
+  "ジュレマさん",
+  "茹蕾玛阿姨"
+ ],
+ "Dona Juriti": [
+  "ジュリチさん",
+  "鸽子阿姨"
+ ],
+ "Dona Coruja": [
+  "コルージャさん",
+  "猫头鹰阿姨"
+ ],
+ "Dona Tucana": [
+  "トゥカーナさん",
+  "巨嘴鸟阿姨"
+ ],
+ "Dona Harpia": [
+  "アルピーアさん",
+  "角雕阿姨"
+ ],
+ "Dona Aurora": [
+  "アウローラさん",
+  "曙光阿姨"
+ ],
+ "Dona Arruda": [
+  "アフーダさん",
+  "芸香阿姨"
+ ],
+ "Dona Graúna": [
+  "グラウーナさん",
+  "黑莺阿姨"
+ ],
+ "Dona Tainha": [
+  "タイーニャさん",
+  "乌鱼阿姨"
+ ],
+ "Dona Âncora": [
+  "アンコラさん",
+  "船锚阿姨"
+ ],
+ "Dona Maroca": [
+  "マロッカさん",
+  "玛罗卡阿姨"
+ ],
+ "Dona Sereno": [
+  "セレーノさん",
+  "夜露阿姨"
+ ],
+ "Dona Aguapé": [
+  "アグアペさん",
+  "水葫芦阿姨"
+ ],
+ "Dona Gralha": [
+  "グラーリャさん",
+  "蓝鸦阿姨"
+ ],
+ "Dona Tuiuiú": [
+  "トゥイウイウさん",
+  "裸颈鹳阿姨"
+ ],
+ "Dona Urutau": [
+  "ウルタウさん",
+  "林鸱阿姨"
+ ],
+ "Dona Babosa": [
+  "バボーザさん",
+  "芦荟阿姨"
+ ],
+ "Dona Laguna": [
+  "ラグーナさん",
+  "潟湖阿姨"
+ ],
+ "Dona Cocada": [
+  "コカーダさん",
+  "椰子糖阿姨"
+ ],
+ "Dona Arnica": [
+  "アルニカさん",
+  "山金车阿姨"
+ ],
+ "Dona Benta": [
+  "ベンタさん",
+  "本塔阿姨"
+ ],
+ "Dona Bilro": [
+  "ビウロさん",
+  "纺锤阿姨"
+ ],
+ "Dona Garça": [
+  "ガルサさん",
+  "白鹤阿姨"
+ ],
+ "Dona Saíra": [
+  "サイーラさん",
+  "彩雀阿姨"
+ ],
+ "Dona Solda": [
+  "ソウダさん",
+  "焊花阿姨"
+ ],
+ "Dona Garoa": [
+  "ガロアさん",
+  "细雨阿姨"
+ ],
+ "Dona Arara": [
+  "アララさん",
+  "金刚鹦阿姨"
+ ],
+ "Dona Piúva": [
+  "ピウーバさん",
+  "紫铃木阿姨"
+ ],
+ "Dona Taboa": [
+  "タボアさん",
+  "香蒲阿姨"
+ ],
+ "Dona Ágata": [
+  "アガタさん",
+  "玛瑙阿姨"
+ ],
+ "Dona Linha": [
+  "リーニャさん",
+  "线线阿姨"
+ ],
+ "Dona Dendê": [
+  "デンデさん",
+  "棕油阿姨"
+ ],
+ "Dona Fiota": [
+  "フィオッタさん",
+  "菲奥塔阿姨"
+ ],
+ "Dona Íris": [
+  "イリスさん",
+  "鸢尾阿姨"
+ ],
+ "Dona Socó": [
+  "ソコーさん",
+  "苇鸟阿姨"
+ ],
+ "Dona Nair": [
+  "ナイールさん",
+  "奈尔阿姨"
+ ],
+ "Dona Zizi": [
+  "ジジさん",
+  "吉吉阿姨"
+ ],
+ "Dona Bilu": [
+  "ビルさん",
+  "比露阿姨"
+ ],
+ "Dona Flor": [
+  "フロールさん",
+  "花花阿姨"
+ ],
+ "Dona Maré": [
+  "マレーさん",
+  "潮汐阿姨"
+ ],
+ "Dona Alga": [
+  "アウガさん",
+  "海藻阿姨"
+ ],
+ "Dona Laje": [
+  "ラージェさん",
+  "石板阿姨"
+ ],
+ "Dona Cuca": [
+  "クーカさん",
+  "库卡阿姨"
+ ],
+ "Dona Laia": [
+  "ライアさん",
+  "莱娅阿姨"
+ ],
+ "Dona Ingá": [
+  "インガさん",
+  "因加阿姨"
+ ],
+ "Dona Seda": [
+  "セーダさん",
+  "丝绸阿姨"
+ ],
+ "Dona Uçá": [
+  "ウサーさん",
+  "泥蟹阿姨"
+ ],
+ "Dona Lia": [
+  "リアさん",
+  "莉亚阿姨"
+ ],
+ "Dona Rã": [
+  "ハンさん",
+  "青蛙阿姨"
+ ],
+ "Comadre Restinga": [
+  "ヘスチンガさん",
+  "海滨大姐"
+ ],
+ "Comadre Vereda": [
+  "ベレーダさん",
+  "小溪大姐"
+ ],
+ "Vó Sapateado": [
+  "サパテアードばあちゃん",
+  "踢踏奶奶"
+ ],
+ "Vó Querência": [
+  "ケレンシアばあちゃん",
+  "故乡奶奶"
+ ],
+ "Vó Candinha": [
+  "カンジーニャばあちゃん",
+  "坎迪奶奶"
+ ],
+ "Vó Jaciara": [
+  "ジャシアーラばあちゃん",
+  "雅西娅奶奶"
+ ],
+ "Vó Serrana": [
+  "セハーナばあちゃん",
+  "山婆奶奶"
+ ],
+ "Vó Arruda": [
+  "アフーダばあちゃん",
+  "芸香奶奶"
+ ],
+ "Vó Zica": [
+  "ジカばあちゃん",
+  "吉卡奶奶"
+ ],
+ "Vô Jangadeiro": [
+  "ジャンガデイロじいちゃん",
+  "木筏爷爷"
+ ],
+ "Vô Cedro": [
+  "セドロじいちゃん",
+  "雪松爷爷"
+ ],
+ "Tia Seriema": [
+  "セリエーマおばさん",
+  "叫鹤姑姑"
+ ],
+ "Drª Aroeirinha": [
+  "アロエイリーニャ博士",
+  "小阿罗博士"
+ ],
+ "Drª Quiróptera": [
+  "コウモリ博士",
+  "蝙蝠博士"
+ ],
+ "Drª Cagaiteira": [
+  "カガイテイラ博士",
+  "卡盖塔博士"
+ ],
+ "Drª Samambaia": [
+  "サマンバイア博士",
+  "蕨叶博士"
+ ],
+ "Drª Megafauna": [
+  "メガファウナ博士",
+  "巨兽博士"
+ ],
+ "Drª Bromélia": [
+  "ブロメリア博士",
+  "凤梨花博士"
+ ],
+ "Drª Carnaúba": [
+  "カルナウーバ博士",
+  "巴西棕博士"
+ ],
+ "Drª Rizófora": [
+  "ヒゾフォラ博士",
+  "红树博士"
+ ],
+ "Drª Cecília": [
+  "セシリア博士",
+  "塞西莉博士"
+ ],
+ "Drª Imbaúba": [
+  "インバウーバ博士",
+  "号角树博士"
+ ],
+ "Drª Gotinha": [
+  "ゴチーニャ博士",
+  "小水滴博士"
+ ],
+ "Drª Solveig": [
+  "ソルヴェイグ博士",
+  "索尔薇格博士"
+ ],
+ "Drª Buriti": [
+  "ブリチ博士",
+  "布里蒂博士"
+ ],
+ "Drª Desova": [
+  "デゾーバ博士",
+  "产卵博士"
+ ],
+ "Drª Lontra": [
+  "ロントラ博士",
+  "水獭博士"
+ ],
+ "Drª Urtiga": [
+  "ウルチガ博士",
+  "刺草博士"
+ ],
+ "Drª Taiamã": [
+  "タイアマン博士",
+  "泰亚曼博士"
+ ],
+ "Drª Iracy": [
+  "イラシ博士",
+  "伊拉茜博士"
+ ],
+ "Drª Flora": [
+  "フローラ博士",
+  "芙罗拉博士"
+ ],
+ "Drª Turfa": [
+  "トゥルファ博士",
+  "泥炭博士"
+ ],
+ "Drª Bruma": [
+  "ブルーマ博士",
+  "薄雾博士"
+ ],
+ "Drª Louva": [
+  "ローバ博士",
+  "螳螂博士"
+ ],
+ "Drª Junco": [
+  "ジュンコ博士",
+  "灯芯草博士"
+ ],
+ "Drª Íris": [
+  "イリス博士",
+  "鸢尾博士"
+ ],
+ "Drª Maré": [
+  "マレー博士",
+  "潮汐博士"
+ ],
+ "Drª Vega": [
+  "ベガ博士",
+  "织女博士"
+ ],
+ "Doutora Altitude": [
+  "アルチトゥージ博士",
+  "高岭博士"
+ ],
+ "Doutora Zinabre": [
+  "ジナーブリ博士",
+  "铜绿博士"
+ ],
+ "Mestre Rabo-de-Arraia": [
+  "エイの尾師匠",
+  "魟尾师傅"
+ ],
+ "Mestre Pedra-Lascada": [
+  "打ち石師匠",
+  "石片师傅"
+ ],
+ "Mestre Cerrado-Alto": [
+  "高草原師匠",
+  "高草原师傅"
+ ],
+ "Mestre Bigorna-Pai": [
+  "親ビゴルナ師匠",
+  "老铁砧师傅"
+ ],
+ "Mestre Corredeira": [
+  "コヘデイラ師匠",
+  "急流师傅"
+ ],
+ "Mestre Cavaquinho": [
+  "カバキーニョ師匠",
+  "小吉他师傅"
+ ],
+ "Mestre Cachoeira": [
+  "カショエイラ師匠",
+  "瀑布师傅"
+ ],
+ "Mestre Cabaceiro": [
+  "カバセイロ師匠",
+  "葫芦匠师傅"
+ ],
+ "Mestre Ventania": [
+  "ベンタニア師匠",
+  "狂风师傅"
+ ],
+ "Mestre Meia-Lua": [
+  "半月師匠",
+  "半月师傅"
+ ],
+ "Mestre Zé Malho": [
+  "大槌のゼ師匠",
+  "大锤泽师傅"
+ ],
+ "Mestre Jararaca": [
+  "ジャララカ師匠",
+  "矛头蝮师傅"
+ ],
+ "Mestre Cobrinha": [
+  "コブリーニャ師匠",
+  "小蛇师傅"
+ ],
+ "Mestre Pezinho": [
+  "ペジーニョ師匠",
+  "小脚丫师傅"
+ ],
+ "Mestre Remendo": [
+  "ヘメンド師匠",
+  "补丁师傅"
+ ],
+ "Mestre Dourado": [
+  "ドウラード師匠",
+  "黄金鱼师傅"
+ ],
+ "Mestre Arapuã": [
+  "アラプアン師匠",
+  "阿拉蜂师傅"
+ ],
+ "Mestre Agouro": [
+  "アゴウロ師匠",
+  "乌鸦嘴师傅"
+ ],
+ "Mestre Imbuia": [
+  "インブイア師匠",
+  "香核桃师傅"
+ ],
+ "Mestre Tucano": [
+  "トゥカーノ師匠",
+  "巨嘴鸟师傅"
+ ],
+ "Mestre Brasão": [
+  "ブラザン師匠",
+  "纹章师傅"
+ ],
+ "Mestre Cabaça": [
+  "カバッサ師匠",
+  "大葫芦师傅"
+ ],
+ "Mestre Torno": [
+  "トルノ師匠",
+  "车床师傅"
+ ],
+ "Mestre Timão": [
+  "チモン師匠",
+  "船舵师傅"
+ ],
+ "Mestre Fole": [
+  "フォーリ師匠",
+  "风箱师傅"
+ ],
+ "Mestre Cume": [
+  "クーメ師匠",
+  "山顶师傅"
+ ],
+ "Mestre Raiz": [
+  "ハイース師匠",
+  "树根师傅"
+ ],
+ "Mestre Zé": [
+  "ゼ師匠",
+  "泽师傅"
+ ],
+ "Mestra Mandinga": [
+  "マンジンガ師匠",
+  "曼丁加师傅"
+ ],
+ "Mestra Maré": [
+  "マレー師匠",
+  "潮汐师傅"
+ ],
+ "Mestra Dadá": [
+  "ダダ師匠",
+  "达达师傅"
+ ],
+ "Contramestre Arame-Liso": [
+  "すべ針金師範代",
+  "滑铁丝教头"
+ ],
+ "Contramestre Rasteira": [
+  "ハステイラ師範代",
+  "扫堂教头"
+ ],
+ "Contramestre Gavião": [
+  "ガビアン師範代",
+  "老鹰教头"
+ ],
+ "Contramestre Zumbi": [
+  "ズンビ師範代",
+  "尊比教头"
+ ],
+ "Contramestre Cipó": [
+  "シポー師範代",
+  "藤蔓教头"
+ ],
+ "Contramestra Mandacaru": [
+  "マンダカルー師範代",
+  "仙人掌教头"
+ ],
+ "Contramestra Jurema": [
+  "ジュレマ師範代",
+  "茹蕾玛教头"
+ ],
+ "Contramestra Maré": [
+  "マレー師範代",
+  "潮汐教头"
+ ],
+ "Contramestra Iúna": [
+  "イウーナ師範代",
+  "伊乌娜教头"
+ ],
+ "Capoeirista Canjiquinha": [
+  "カポエイラ使いカンジキーニャ",
+  "战舞者玉米碎"
+ ],
+ "Capoeirista Ventania": [
+  "カポエイラ使いベンタニア",
+  "战舞者狂风"
+ ],
+ "Capoeirista Siriema": [
+  "カポエイラ使いシリエーマ",
+  "战舞者叫鹤"
+ ],
+ "Capoeirista Besouro": [
+  "カポエイラ使いベゾウロ",
+  "战舞者甲虫"
+ ],
+ "Pescador Jundiá-Velho": [
+  "釣り人老なまず",
+  "渔夫老鲶"
+ ],
+ "Pescador Zé Tarrafa": [
+  "釣り人投網のゼ",
+  "渔夫撒网泽"
+ ],
+ "Pescador Raimundo": [
+  "釣り人ハイムンド",
+  "渔夫雷蒙多"
+ ],
+ "Pescador Lambari": [
+  "釣り人ランバリ",
+  "渔夫小银鱼"
+ ],
+ "Pescador Traíra": [
+  "釣り人トライーラ",
+  "渔夫虎鱼"
+ ],
+ "Pescador Faísca": [
+  "釣り人ファイスカ",
+  "渔夫火花"
+ ],
+ "Pescador Tainha": [
+  "釣り人タイーニャ",
+  "渔夫乌鱼"
+ ],
+ "Pescador Jundiá": [
+  "釣り人ジュンジア",
+  "渔夫丛林鲶"
+ ],
+ "Pescador Muçum": [
+  "釣り人ムスン",
+  "渔夫黄鳝"
+ ],
+ "Pescador Tonho": [
+  "釣り人トーニョ",
+  "渔夫托尼奥"
+ ],
+ "Pescador Seixo": [
+  "釣り人セイショ",
+  "渔夫鹅卵石"
+ ],
+ "Pescador Mandi": [
+  "釣り人マンジ",
+  "渔夫小鲶"
+ ],
+ "Pescador Dito": [
+  "釣り人ジット",
+  "渔夫迪托"
+ ],
+ "Pescador Pacu": [
+  "釣り人パクー",
+  "渔夫银板鱼"
+ ],
+ "Pescador Nilo": [
+  "釣り人ニーロ",
+  "渔夫尼洛"
+ ],
+ "Pescador Joca": [
+  "釣り人ジョカ",
+  "渔夫若卡"
+ ],
+ "Pescador Zé": [
+  "釣り人ゼ",
+  "渔夫泽"
+ ],
+ "Pescadora Dona Piraputanga": [
+  "釣り人ピラプタンガさん",
+  "渔妇红尾鱼阿姨"
+ ],
+ "Pescadora Lambari": [
+  "釣り人ランバリ",
+  "渔妇小银鱼"
+ ],
+ "Escoteira Pitanga-Roxa": [
+  "スカウト紫ピタンガ",
+  "童子军紫果"
+ ],
+ "Escoteira Turmalina": [
+  "スカウトトゥルマリーナ",
+  "童子军碧石"
+ ],
+ "Escoteira Macaúba": [
+  "スカウトマカウーバ",
+  "童子军刺椰"
+ ],
+ "Escoteira Gralha": [
+  "スカウトグラーリャ",
+  "童子军蓝鸦"
+ ],
+ "Escoteira Catolé": [
+  "スカウトカトレ",
+  "童子军卡托莱"
+ ],
+ "Escoteira Luzia": [
+  "スカウトルジーア",
+  "童子军露西娅"
+ ],
+ "Escoteira Lúcia": [
+  "スカウトルシア",
+  "童子军露西亚"
+ ],
+ "Escoteira Lume": [
+  "スカウトルーメ",
+  "童子军微光"
+ ],
+ "Escoteira Lili": [
+  "スカウトリリ",
+  "童子军莉莉"
+ ],
+ "Escoteira Nina": [
+  "スカウトニーナ",
+  "童子军妮娜"
+ ],
+ "Escoteira Roda": [
+  "スカウトホーダ",
+  "童子军轮子"
+ ],
+ "Escoteira Bia": [
+  "スカウトビア",
+  "童子军比娅"
+ ],
+ "Pipeiro Chico": [
+  "凧あげシコ",
+  "风筝手奇科"
+ ],
+ "Pipeiro Zeca": [
+  "凧あげゼカ",
+  "风筝手泽卡"
+ ],
+ "Pipeira Rosa": [
+  "凧あげホーザ",
+  "风筝手罗莎"
+ ],
+ "Mateira Pinheira": [
+  "森歩きピニェイラ",
+  "林中客松树"
+ ],
+ "Mateira Jurema": [
+  "森歩きジュレマ",
+  "林中客茹蕾玛"
+ ],
+ "Mateira Urtiga": [
+  "森歩きウルチガ",
+  "林中客刺草"
+ ],
+ "Mateira Ceci": [
+  "森歩きセシ",
+  "林中客塞茜"
+ ],
+ "Mateira Iná": [
+  "森歩きイナ",
+  "林中客伊娜"
+ ],
+ "Bióloga Araucária": [
+  "生物学者アラウカリア",
+  "生物学家南洋杉"
+ ],
+ "Bióloga Cagaita": [
+  "生物学者カガイタ",
+  "生物学家卡盖塔"
+ ],
+ "Bióloga Marta": [
+  "生物学者マルタ",
+  "生物学家玛尔塔"
+ ],
+ "Bióloga Ingá": [
+  "生物学者インガ",
+  "生物学家因加"
+ ],
+ "Bióloga Sapé": [
+  "生物学者サペー",
+  "生物学家茅草"
+ ],
+ "Observadora Plêiade": [
+  "観察者プレイアデ",
+  "观察员昴星"
+ ],
+ "Observadora Lia": [
+  "観察者リア",
+  "观察员莉亚"
+ ],
+ "Surfista Kiko": [
+  "サーファーキコ",
+  "冲浪手基科"
+ ],
+ "Surfista Lua": [
+  "サーファールア",
+  "冲浪手月月"
+ ],
+ "Montanhista Sem-Fôlego": [
+  "登山家息切れ",
+  "登山客喘吁吁"
+ ],
+ "Montanhista Ana Baru": [
+  "登山家アナ・バルー",
+  "登山客安娜巴鲁"
+ ],
+ "Montanhista Neblina": [
+  "登山家ネブリーナ",
+  "登山客雾娜"
+ ],
+ "Montanhista Serrote": [
+  "登山家セホッチ",
+  "登山客锯齿岭"
+ ],
+ "Montanhista Brumado": [
+  "登山家ブルマード",
+  "登山客雾山"
+ ],
+ "Montanhista Opala": [
+  "登山家オパーラ",
+  "登山客蛋白石"
+ ],
+ "Alpinista Pirambeira": [
+  "登山家ピランベイラ",
+  "登山客陡坡"
+ ],
+ "Alpinista Cume-Raso": [
+  "登山家低山",
+  "登山客矮山头"
+ ],
+ "Alpinista Cumeeira": [
+  "登山家クメエイラ",
+  "登山客屋脊"
+ ],
+ "Alpinista Taquara": [
+  "登山家タクアラ",
+  "登山客竹子"
+ ],
+ "Alpinista Geada": [
+  "登山家ジェアーダ",
+  "登山客霜霜"
+ ],
+ "Escaladora Jandaíra": [
+  "クライマージャンダイーラ",
+  "攀岩手无刺蜂"
+ ],
+ "Escaladora Bauxita": [
+  "クライマーバウシータ",
+  "攀岩手铝土"
+ ],
+ "Escalador Vento-Norte": [
+  "クライマー北風",
+  "攀岩手北风"
+ ],
+ "Escalador Arenito": [
+  "クライマーアレニート",
+  "攀岩手砂岩"
+ ],
+ "Garimpeiro Estalagmite": [
+  "金掘り石筍",
+  "淘金客石笋"
+ ],
+ "Garimpeiro Zé Faísca": [
+  "金掘り火花のゼ",
+  "淘金客火花泽"
+ ],
+ "Garimpeiro Cascalho": [
+  "金掘りカスカーリョ",
+  "淘金客碎石"
+ ],
+ "Garimpeiro Ametista": [
+  "金掘りアメチスタ",
+  "淘金客紫晶"
+ ],
+ "Garimpeiro Basalto": [
+  "金掘りバザウト",
+  "淘金客玄武"
+ ],
+ "Garimpeiro Tóxico": [
+  "金掘りトシコ",
+  "淘金客毒毒"
+ ],
+ "Garimpeiro Pirita": [
+  "金掘りピリータ",
+  "淘金客黄铁"
+ ],
+ "Garimpeiro Verde": [
+  "金掘りベルデ",
+  "淘金客绿绿"
+ ],
+ "Garimpeiro Zé": [
+  "金掘りゼ",
+  "淘金客泽"
+ ],
+ "Garimpeira Faísca": [
+  "金掘りファイスカ",
+  "淘金客火花"
+ ],
+ "Mineiro Galena": [
+  "鉱夫ガレナ",
+  "矿工方铅"
+ ],
+ "Mineira Jaspe": [
+  "鉱夫ジャスピ",
+  "矿工碧玉"
+ ],
+ "Vaqueiro Juvêncio": [
+  "牛飼いジュベンシオ",
+  "牛仔儒文西"
+ ],
+ "Vaqueiro Aboio": [
+  "牛飼いアボイオ",
+  "牛仔牧歌"
+ ],
+ "Vaqueira Inhuma": [
+  "牛飼いイニューマ",
+  "牛仔角叫鸭"
+ ],
+ "Peão Zé Berrante": [
+  "牧童角笛のゼ",
+  "牧工牛角泽"
+ ],
+ "Peão Laço-Firme": [
+  "牧童締め縄",
+  "牧工紧套索"
+ ],
+ "Peão Charqueada": [
+  "牧童シャルケアーダ",
+  "牧工肉干场"
+ ],
+ "Peão Galponeiro": [
+  "牧童ガウポネイロ",
+  "牧工棚屋"
+ ],
+ "Peão Tabuleiro": [
+  "牧童タブレイロ",
+  "牧工台地"
+ ],
+ "Peão Tibúrcio": [
+  "牧童チブルシオ",
+  "牧工蒂布乔"
+ ],
+ "Peão Bastião": [
+  "牧童バスチアン",
+  "牧工巴斯蒂昂"
+ ],
+ "Peão Lamaçal": [
+  "牧童ラマサウ",
+  "牧工泥塘"
+ ],
+ "Peão Laçador": [
+  "牧童ラサドール",
+  "牧工套索手"
+ ],
+ "Peão Arapuá": [
+  "牧童アラプアー",
+  "牧工黑蜂"
+ ],
+ "Peão Dito": [
+  "牧童ジット",
+  "牧工迪托"
+ ],
+ "Peão Brás": [
+  "牧童ブラス",
+  "牧工布拉斯"
+ ],
+ "Peão Zé": [
+  "牧童ゼ",
+  "牧工泽"
+ ],
+ "Tropeiro Bentinho": [
+  "荷馬ひきベンチーニョ",
+  "马帮小本托"
+ ],
+ "Tropeiro Zé Bruma": [
+  "荷馬ひき霧のゼ",
+  "马帮雾气泽"
+ ],
+ "Tropeiro Juvêncio": [
+  "荷馬ひきジュベンシオ",
+  "马帮儒文西"
+ ],
+ "Tropeiro Coxilha": [
+  "荷馬ひきコシーリャ",
+  "马帮丘陵"
+ ],
+ "Tropeiro Calcita": [
+  "荷馬ひきカウシータ",
+  "马帮方解石"
+ ],
+ "Tropeiro Cerrito": [
+  "荷馬ひきセヒート",
+  "马帮小丘"
+ ],
+ "Tropeiro Bento": [
+  "荷馬ひきベント",
+  "马帮本托"
+ ],
+ "Tropeiro Garoa": [
+  "荷馬ひきガロア",
+  "马帮细雨"
+ ],
+ "Tropeiro Zeca": [
+  "荷馬ひきゼカ",
+  "马帮泽卡"
+ ],
+ "Tropeiro Bené": [
+  "荷馬ひきベネ",
+  "马帮贝内"
+ ],
+ "Tropeiro Zé": [
+  "荷馬ひきゼ",
+  "马帮泽"
+ ],
+ "Tropeira Neve-Mansa": [
+  "荷馬ひきささめ雪",
+  "马帮细雪"
+ ],
+ "Tropeira Graúna": [
+  "荷馬ひきグラウーナ",
+  "马帮黑莺"
+ ],
+ "Ferreiro Brasa-Viva": [
+  "鍛冶屋赤おき",
+  "铁匠红炭"
+ ],
+ "Ferreiro Bigorninha": [
+  "鍛冶屋ビゴルニーニャ",
+  "铁匠小铁砧"
+ ],
+ "Ferreiro Brasinha": [
+  "鍛冶屋ブラジーニャ",
+  "铁匠小炭火"
+ ],
+ "Ferreiro Malho": [
+  "鍛冶屋マーリョ",
+  "铁匠大锤"
+ ],
+ "Ferreira Tição-Vivo": [
+  "鍛冶屋燃えさし",
+  "铁匠烈炭"
+ ],
+ "Rendeira Marocas": [
+  "レース編みマロッカス",
+  "织花娘玛罗卡丝"
+ ],
+ "Rendeira Biluca": [
+  "レース編みビルーカ",
+  "织花娘比露卡"
+ ],
+ "Mergulhador Fumarola": [
+  "ダイバーフマローラ",
+  "潜水员喷气孔"
+ ],
+ "Mergulhador Neblina": [
+  "ダイバーネブリーナ",
+  "潜水员雾娜"
+ ],
+ "Mergulhador Baiacu": [
+  "ダイバーバイアクー",
+  "潜水员河豚"
+ ],
+ "Mergulhador Bagre": [
+  "ダイバーバグレ",
+  "潜水员鲶鱼"
+ ],
+ "Mergulhador Cação": [
+  "ダイバーカサン",
+  "潜水员小鲨"
+ ],
+ "Mergulhadora Anêmona": [
+  "ダイバーアネモナ",
+  "潜水员海葵"
+ ],
+ "Mergulhadora Arraia": [
+  "ダイバーアハイア",
+  "潜水员魟鱼"
+ ],
+ "Mergulhadora Raia": [
+  "ダイバーハイア",
+  "潜水员小魟"
+ ],
+ "Marinheiro Caolho": [
+  "船乗りカオーリョ",
+  "水手独眼"
+ ],
+ "Marinheiro Iguatu": [
+  "船乗りイグアトゥ",
+  "水手伊瓜图"
+ ],
+ "Marinheiro Bartô": [
+  "船乗りバルトー",
+  "水手巴尔托"
+ ],
+ "Marujo Tibúrcio": [
+  "船乗りチブルシオ",
+  "水手蒂布乔"
+ ],
+ "Aprendiz Estrela-d'Alva": [
+  "見習い明けの明星",
+  "学徒启明星"
+ ],
+ "Aprendiz Jurema-Preta": [
+  "見習い黒ジュレマ",
+  "学徒黑茹蕾玛"
+ ],
+ "Aprendiz Quartzinho": [
+  "見習いクアルチーニョ",
+  "学徒小石英"
+ ],
+ "Aprendiz Jurubeba": [
+  "見習いジュルベーバ",
+  "学徒茄果"
+ ],
+ "Aprendiz Centelha": [
+  "見習いセンテーリャ",
+  "学徒火苗"
+ ],
+ "Aprendiz Fagulha": [
+  "見習いファグーリャ",
+  "学徒火星"
+ ],
+ "Aprendiz Ofídio": [
+  "見習いオフィージオ",
+  "学徒蛇蛇"
+ ],
+ "Aprendiz Poti": [
+  "見習いポチ",
+  "学徒波蒂"
+ ],
+ "Ajudante Fagulha": [
+  "助手ファグーリャ",
+  "帮手火星"
+ ],
+ "Ajudante Caraíba": [
+  "助手カライーバ",
+  "帮手黄铃木"
+ ],
+ "Assistente Babaçu": [
+  "助手ババス",
+  "助手巴巴苏"
+ ],
+ "Assistente Juca": [
+  "助手ジュカ",
+  "助手茹卡"
+ ],
+ "Estagiária Mangaba": [
+  "実習生マンガバ",
+  "实习生曼加巴"
+ ],
+ "Estagiário Tico": [
+  "実習生チコ",
+  "实习生蒂科"
+ ],
+ "Aluno Pastinha": [
+  "門下生パスチーニャ",
+  "弟子帕斯蒂"
+ ],
+ "Aluno Bimba": [
+  "門下生ビンバ",
+  "弟子宾巴"
+ ],
+ "Aluna Dandara": [
+  "門下生ダンダーラ",
+  "弟子丹达拉"
+ ],
+ "Aluna Sereia": [
+  "門下生セレイア",
+  "弟子人鱼"
+ ],
+ "Viajante Querência": [
+  "旅人ケレンシア",
+  "旅人故乡"
+ ],
+ "Viajante Lucinha": [
+  "旅人ルシーニャ",
+  "旅人小露西"
+ ],
+ "Viajante Otília": [
+  "旅人オチーリア",
+  "旅人奥蒂莉"
+ ],
+ "Viajante Dália": [
+  "旅人ダリア",
+  "旅人大丽花"
+ ],
+ "Turista Evaristo": [
+  "観光客エバリスト",
+  "游客埃瓦里"
+ ],
+ "Turista Marta": [
+  "観光客マルタ",
+  "游客玛尔塔"
+ ],
+ "Capanga Ferrolho": [
+  "子分フェホーリョ",
+  "喽啰铁闩"
+ ],
+ "Desafiante Ginga-Mole": [
+  "挑戦者ゆるジンガ",
+  "挑战者软脚"
+ ],
+ "Desafiante Cascalho": [
+  "挑戦者カスカーリョ",
+  "挑战者碎石"
+ ],
+ "Desafiante Alvorada": [
+  "挑戦者アウボラーダ",
+  "挑战者黎明"
+ ],
+ "Guardião Tibiriçá": [
+  "守り人チビリサ",
+  "守护者蒂比里萨"
+ ],
+ "Guardião Moacir": [
+  "守り人モアシール",
+  "守护者莫阿西"
+ ],
+ "Guardião Cauã": [
+  "守り人カウアン",
+  "守护者考昂"
+ ],
+ "Guardiã Iara Costa": [
+  "守り人イアラ・コスタ",
+  "守护者亚拉海岸"
+ ],
+ "Guardiã Sucupira": [
+  "守り人スクピーラ",
+  "守护者苏库皮"
+ ],
+ "Guardiã Jandaia": [
+  "守り人ジャンダイア",
+  "守护者詹黛"
+ ],
+ "Guia Cerração": [
+  "案内人セハサン",
+  "向导浓雾"
+ ],
+ "Guia Jaci": [
+  "案内人ジャシ",
+  "向导雅茜"
+ ],
+ "Guia Ingá": [
+  "案内人インガ",
+  "向导因加"
+ ],
+ "Benzedeira Dona Arnica": [
+  "おはらい師アルニカさん",
+  "祈福婆山金车阿姨"
+ ],
+ "Benzedeira Dona Fiota": [
+  "おはらい師フィオッタさん",
+  "祈福婆菲奥塔阿姨"
+ ],
+ "Raizeira Mandrágora": [
+  "薬草師マンドラゴラ",
+  "草药师曼德拉"
+ ],
+ "Raizeira Potira": [
+  "薬草師ポチーラ",
+  "草药师波蒂拉"
+ ],
+ "Cantador Neblinado": [
+  "歌い手もやがかり",
+  "歌手雾蒙蒙"
+ ],
+ "Sanfoneira Rosinha": [
+  "アコーディオン弾きホジーニャ",
+  "手风琴手小罗莎"
+ ],
+ "Sanfoneiro Zé Fole": [
+  "アコーディオン弾きふいごのゼ",
+  "手风琴手风箱泽"
+ ],
+ "Sanfoneiro Zé": [
+  "アコーディオン弾きゼ",
+  "手风琴手泽"
+ ],
+ "Gaiteiro Tibúrcio": [
+  "アコーディオン弾きチブルシオ",
+  "手风琴手蒂布乔"
+ ],
+ "Gaiteiro Minuano": [
+  "アコーディオン弾きミヌアーノ",
+  "手风琴手寒风"
+ ],
+ "Gaiteiro Chiru": [
+  "アコーディオン弾きシルー",
+  "手风琴手奇鲁"
+ ],
+ "Gaiteira Rosa-dos-Ventos": [
+  "アコーディオン弾き風配図",
+  "手风琴手风玫瑰"
+ ],
+ "Espeleóloga Estalactite": [
+  "洞窟学者つらら石",
+  "洞穴学家钟乳石"
+ ],
+ "Espeleóloga Dalva": [
+  "洞窟学者ダウバ",
+  "洞穴学家晨星"
+ ],
+ "Herpetóloga Surucucu": [
+  "爬虫類学者スルクク",
+  "爬虫学家巨蝮"
+ ],
+ "Herpetóloga Jiboia": [
+  "爬虫類学者ジボイア",
+  "爬虫学家蟒蛇"
+ ],
+ "Vulcanóloga Brasilina": [
+  "火山学者ブラジリーナ",
+  "火山学家巴西丽"
+ ],
+ "Botânica Jurema": [
+  "植物学者ジュレマ",
+  "植物学家茹蕾玛"
+ ],
+ "Guardador Tibiriçá": [
+  "語り部チビリサ",
+  "守忆人蒂比里萨"
+ ],
+ "Canoeiro Tuiú": [
+  "舟こぎトゥイウ",
+  "船夫图优"
+ ],
+ "Canoeiro Piau": [
+  "舟こぎピアウ",
+  "船夫皮奥"
+ ],
+ "Canoeira Itaipava": [
+  "舟こぎイタイパーバ",
+  "船夫伊泰帕"
+ ],
+ "Remadora Jaci": [
+  "舟こぎジャシ",
+  "船娘雅茜"
+ ],
+ "Soldador Estanho": [
+  "溶接工エスターニョ",
+  "焊工锡锡"
+ ],
+ "Soldadora Brasa": [
+  "溶接工ブラーザ",
+  "焊工炭火"
+ ],
+ "Casuleira Zizi": [
+  "まゆ作りジジ",
+  "养茧娘吉吉"
+ ],
+ "Casuleira Filó": [
+  "まゆ作りフィロ",
+  "养茧娘菲洛"
+ ],
+ "Piá Tonico": [
+  "ちびっ子トニコ",
+  "小子托尼科"
+ ],
+ "Piá Tchico": [
+  "ちびっ子チコ坊",
+  "小子小奇科"
+ ],
+ "Piá Juca": [
+  "ちびっ子ジュカ",
+  "小子茹卡"
+ ],
+ "Guria Neve": [
+  "娘っ子ネーベ",
+  "丫头小雪"
+ ],
+ "Prenda Lurdinha": [
+  "晴れ着のルルジーニャ",
+  "花裙小露德"
+ ],
+ "Prenda Dorinha": [
+  "晴れ着のドリーニャ",
+  "花裙小朵拉"
+ ],
+ "Prenda Aurora": [
+  "晴れ着のアウローラ",
+  "花裙曙光"
+ ],
+ "Payador Juvenal": [
+  "即興詩人ジュベナウ",
+  "弹唱人儒韦纳"
+ ],
+ "Payador Minuano": [
+  "即興詩人ミヌアーノ",
+  "弹唱人寒风"
+ ],
+ "Patrão Ernesto": [
+  "会長エルネスト",
+  "会长埃内斯托"
+ ],
+ "Carteiro Sapé": [
+  "郵便屋サペー",
+  "邮差茅草"
+ ],
+ "Zelador Urtigão": [
+  "管理人ウルチガン",
+  "管理员大刺草"
+ ],
+ "Zelador Eclipse": [
+  "管理人エクリプス",
+  "管理员日食"
+ ],
+ "Cozinheiro Pinhão": [
+  "料理人ピニャン",
+  "厨师松子"
+ ],
+ "Cozinheiro Dendê": [
+  "料理人デンデ",
+  "厨师棕油"
+ ],
+ "Carpinteiro Itaúba": [
+  "大工イタウーバ",
+  "木匠铁木"
+ ],
+ "Boticário Jurubeba": [
+  "薬屋ジュルベーバ",
+  "药剂师茄果"
+ ],
+ "Pesquisador Baru": [
+  "研究員バルー",
+  "研究员巴鲁"
+ ],
+ "Estudante Antares": [
+  "学生アンタレス",
+  "学生心宿"
+ ],
+ "Camarada Corisco": [
+  "仲間電光",
+  "好友电光"
+ ],
+ "Camarada Sabiá": [
+  "仲間サビア",
+  "好友画眉"
+ ],
+ "Domadora Pampa": [
+  "調教師パンパ",
+  "驯兽师潘帕"
+ ],
+ "Veterana Cumeeira": [
+  "ベテランクメエイラ",
+  "老将屋脊"
+ ],
+ "Torcedor Pequi": [
+  "応援団ペキ",
+  "粉丝佩基"
+ ],
+ "Caçador Aimberê": [
+  "狩人アインベレ",
+  "猎人艾贝雷"
+ ],
+ "Caminhoneiro Lua-Nova": [
+  "トラック乗りしんげつ",
+  "卡车司机新月"
+ ],
+ "Carregador Tonho": [
+  "荷物運びトーニョ",
+  "搬运工托尼奥"
+ ],
+ "Carreiro Tião": [
+  "牛車引きチアン",
+  "赶车人蒂昂"
+ ],
+ "Maquinista Firmino": [
+  "機関士フィルミーノ",
+  "火车司机菲尔米诺"
+ ],
+ "Violeiro Tião": [
+  "ギター弾きチアン",
+  "琴手蒂昂"
+ ],
+ "Romeira Nhá Fia": [
+  "巡礼者フィア姉さん",
+  "朝圣者菲娅大姐"
+ ],
+ "Carvoeiro Tição": [
+  "炭焼きチサン",
+  "烧炭工炭头"
+ ],
+ "Bolicheiro Valdir": [
+  "売店主バウジール",
+  "店主瓦迪尔"
+ ],
+ "Eremita Bolha": [
+  "隠者ボーリャ",
+  "隐士泡泡"
+ ],
+ "Jardineiro Timbó": [
+  "庭師チンボ",
+  "园丁鱼藤"
+ ],
+ "Viveirista Carnaúba": [
+  "苗木屋カルナウーバ",
+  "苗圃工巴西棕"
+ ],
+ "Feirante Deodato": [
+  "露天商デオダート",
+  "摊贩德奥达"
+ ],
+ "Andarilha Cerração": [
+  "さすらい人セハサン",
+  "流浪者浓雾"
+ ],
+ "Estivadora Cida": [
+  "荷役シーダ",
+  "码头工西达"
+ ],
+ "Artesã Cabacinha": [
+  "職人カバシーニャ",
+  "手艺人小葫芦"
+ ],
+ "Tocador Caxixi": [
+  "奏者カシシ",
+  "乐手沙铃"
+ ],
+ "Tratadora Nhá Joana": [
+  "飼育係ジョアナ姉さん",
+  "饲养员若娜大姐"
+ ],
+ "Tesoureira Pataca": [
+  "会計係パタッカ",
+  "会计帕塔卡"
+ ],
+ "Presidente Robalo": [
+  "会長ホバーロ",
+  "会长鲈鱼"
+ ],
+ "Sócio Baiacu": [
+  "会員バイアクー",
+  "会员河豚"
+ ],
+ "Locutora Sabiá": [
+  "アナウンサーサビア",
+  "播音员画眉"
+ ],
+ "Juíza Bia Corrida": [
+  "審判かけっこビア",
+  "裁判飞跑比娅"
+ ],
+ "Juíza Bia": [
+  "審判ビア",
+  "裁判比娅"
+ ],
+ "Morro do Urucum": [
+  "ウルクンの丘",
+  "红木丘"
+ ],
+ "Trapiche Comprido": [
+  "長桟橋",
+  "长栈桥"
+ ],
+ "Roda Grande": [
+  "大輪",
+  "大圆舞"
+ ],
+ "Andarilho do Cume": [
+  "頂の旅人",
+  "山顶流浪者"
+ ],
+ "Portão dos Guardiões": [
+  "守り人の門",
+  "守护者之门"
+ ],
+ "Hall da Fama": [
+  "殿堂",
+  "名人堂"
+ ],
+ "Marco da Memória": [
+  "記憶の石碑",
+  "记忆之碑"
+ ],
+ "Constelação da Mata Noturna": [
+  "夜の森座",
+  "夜林座"
+ ],
+ "Festa de São João": [
+  "サン・ジョアン祭り",
+  "圣若昂节"
+ ],
+ "Polícia Ambiental": [
+  "環境警察",
+  "环保警察"
+ ],
+ "Lagoa do Chapéu Perdido": [
+  "なくした帽子の湖",
+  "丢帽湖"
+ ],
+ "Guardiã da Sala de Espera": [
+  "控えの間の守り人",
+  "等候厅守护者"
+ ],
+ "Mata do Sussurro": [
+  "ささやきの森",
+  "低语林"
+ ],
+ "Lago Tapuia": [
+  "タプイア湖",
+  "塔普亚湖"
+ ],
+ "Rádio Farol": [
+  "灯台ラジオ",
+  "灯塔电台"
+ ],
+ "Gruta do Recife": [
+  "サンゴ礁の洞窟",
+  "珊瑚礁洞窟"
+ ],
+ "Torre de Desafios": [
+  "挑戦の塔",
+  "挑战之塔"
+ ],
+ "Moça Sargaço": [
+  "サルガッソ",
+  "海藻姑娘"
+ ],
+ "Zé Dial": [
+  "ダイヤルのゼ",
+  "旋钮泽"
+ ],
+ "Abaeté": [
+  "アバエテ",
+  "阿巴埃特"
+ ],
+ "Riacho da Piaba": [
+  "ピアーバ川",
+  "小鱼溪"
+ ],
+ "Lago Parado": [
+  "どんより湖",
+  "静水湖"
+ ],
+ "Ilhota do Meio": [
+  "真ん中の小島",
+  "中央小岛"
+ ],
+ "Clube do Anzol": [
+  "釣り針クラブ",
+  "鱼钩俱乐部"
+ ],
+ "Velho Lambari": [
+  "ランバリじいさん",
+  "小银鱼老爷爷"
+ ],
+ "Chefe-Escoteira Geada": [
+  "スカウト隊長ジェアーダ",
+  "童子军队长霜霜"
+ ],
+ "Anciã Sumaúma": [
+  "長老スマウマ",
+  "长老木棉"
+ ],
+ "Mesa do Gavião": [
+  "タカのテーブル岩",
+  "鹰台"
+ ],
+ "Covil das Cobras": [
+  "ヘビの巣穴",
+  "蛇窟"
+ ],
+ "Trilha Velha": [
+  "古道",
+  "古道"
+ ],
+ "Casa do Criador": [
+  "育て親の家",
+  "育兽人之家"
+ ]
 }

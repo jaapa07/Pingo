@@ -7,7 +7,7 @@
  *   npx tsx tools/i18n/cjk.ts checar [--lista]          → resumo, erros e avisos (npm run check usa checarCjk)
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import kit from '../../src/ui/gerado/kit.json';
 import { AREAS, RAIZ, coresDe, fechaCores, largura, lerArea, type Area } from './comum';
@@ -88,6 +88,9 @@ if (process.argv[1]?.endsWith('cjk.ts')) {
     const l = readFileSync(args[0], 'utf8').split('\n').filter((x) => x[0] === '@' && LINGUAS.some((g) => !feito[g].has(x.slice(1, 9))));
     console.log(l.join('\n')); console.log(`# faltam ${l.length}`);
   } else if (cmd === 'aplicar') {
+    // um de cada vez: duas gravações na mesma área perderiam textos
+    const trava = join(RAIZ, 'tools/.cache/i18n/trava'); for (let i = 0; ; i++) { try { mkdirSync(trava); break; } catch { if (i > 120) throw new Error(`apague ${trava} (gravação interrompida)`); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); } }
+    process.on('exit', () => rmdirSync(trava));
     const onde = new Map<string, [Area, string, string]>(); for (const a of AREAS) for (const [pt, v] of Object.entries(lerArea(a))) onde.set(idDe(pt), [a, pt, v.en]);
     const planos = new Map<string, Plano>(); let ok = 0, ruins = 0; const av: string[] = [];
     for (const f of args) {

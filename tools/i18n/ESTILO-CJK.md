@@ -115,3 +115,9 @@ Um nome fora do glossário: monte com o título acima + transliteração curta (
 ## Largura
 Cada caractere CJK tem 10 px (letra latina ~6). `cjk.ts aplicar` avisa "largo": encurte rótulos de uma linha; frases que quebram sozinhas podem passar.
 Rótulos de tela em 2 a 4 caracteres. Teste de bolso: se o PT tem 9 letras, cabem 5 caracteres.
+
+## Termos fixados durante a tradução da história
+Mirante 見晴らし台/观景台 · Cume 頂/山顶 · CTG ガウーショ会館/高乔会馆 · quadrilha カドリーユ/方块舞 · marcador (da quadrilha) 音頭取り/领舞 · quentão 熱いしょうが湯/热姜茶 ·
+pé-de-moleque ピーナッツあめ/花生糖 · chimarrão マテ茶/马黛茶 · payada 掛け合い歌/对歌 · ninhal 営巣地/筑巢地 · capoeira カポエイラ/战舞 · Pajé Neblina é homem (他).
+Caipora e Queixada, mesmo sozinhos, ficam em letras latinas (criaturas).
+Capitania 港湾局/港务局 · viveiro do Seu Aroeira (criação de ovos, não as caixas) アロエイラさんの飼育小屋/阿罗大叔的养育屋 · Xarope de Algas 海藻シロップ/海藻糖浆 · Eco (o Morceguim perdido) コダマ/小回声.
