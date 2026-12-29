@@ -50,7 +50,7 @@ const zona: ZonaDef = {
     { o: 'fogueira', ...g.p('F') },
     { o: 'totem', x: 18, y: 6 }, { o: 'totem', x: 21, y: 6 }, { o: 'totem', x: 3, y: 14 }, { o: 'totem', x: 3, y: 16 },
     { o: 'placa', x: 8, y: 14, texto: 'ALDEIA TUPÃ\n"O lugar mais perto do céu."\nNorte: a Pedra do Trovão · Ginásio: Pajé Trovão-Velho.' },
-    { o: 'placa', x: 28, y: 12, texto: 'GINÁSIO DA ALDEIA TUPÃ\nLíder: Pajé Trovão-Velho.\nQuatro provas: mata, fogo, água e vento. Quem chegou até aqui já conhece as quatro.' },
+    { o: 'placa', x: 28, y: 12, texto: 'GINÁSIO DA ALDEIA TUPÃ\nLíder: Pajé Trovão-Velho.\nQuatro provas: terra, fogo, água e vento. Quem chegou até aqui já conhece as quatro.' },
     { o: 'araucaria', x: 9, y: 24 }, { o: 'araucaria', x: 33, y: 26 }, { o: 'bromelia', x: 12, y: 27 },
   ],
   warps: [

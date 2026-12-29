@@ -18,7 +18,7 @@ import { fxUi, temFx } from './cena';
 import { div, type Ator } from './palco';
 import { painel } from './hud';
 import { botaoVoltar, larguraVoltar } from '../../ui/componentes/voltar';
-import { t, tr } from '../../i18n';
+import { emCjk, t, tr } from '../../i18n';
 
 /** "◀ Voltar" da batalha (classe `bt-voltar`): saída visível por toque de cada submenu, além do B */
 function voltar(pai: HTMLElement, x: number, y: number, aoTocar: () => void, folga: [number, number, number, number] = [4, 4, 4, 4]): HTMLElement {
@@ -36,9 +36,11 @@ let ultimaAcao = 0;
 export function menuAcao(o: { fugir: string; voltar: boolean; aoEscolher(a: OpcaoAcao | 'voltar'): void }): Modal {
   const el = div('bt-menu');
   const cartao = div('bt-lutar', el); const arte = fxUi('ui-lutar', 0); cartao.append(em(arte.el, 7, 1));
-  cartao.append(em(texto('LUTAR', { sombra: true, tamanho: 12 }), Math.floor((58 - medir('LUTAR', 12)) / 2), 30));
+  // ideogramas são cheios demais para ficar soltos sobre a arte: ganham uma faixa escura atrás
+  if (emCjk()) div('bt-faixa-lutar', cartao);
+  cartao.append(em(texto('LUTAR', { sombra: !emCjk(), tamanho: 12 }), Math.floor((58 - medir('LUTAR', 12)) / 2), 30));
   const rot: [OpcaoAcao, string, string][] = [['mochila', 'MOCHILA', 'ui-mochila'], ['equipe', 'EQUIPE', 'ui-equipe'], ['fugir', o.fugir, 'ui-fugir']];
-  const botoes = rot.map(([, r, ic], i) => { const b = moldura('botao', 76, 14, 62, i * 15); b.classList.add('bt-botao'); b.append(em(fxUi(ic).el, 4, 0), em(texto(r, { cor: 'tinta' }), 22, 3)); el.append(b); return b; });
+  const botoes = rot.map(([, r, ic], i) => { const b = moldura('botao', 76, 14, 62, i * 15); b.classList.add('bt-botao'); b.append(em(fxUi(ic).el, 4, 0), em(texto(r, { cor: 'tinta' }), 22, emCjk() ? 2 : 3)); el.append(b); return b; });
   const cursor = cursorMao(); el.append(cursor);
   let i = ultimaAcao, t = 0;
   const pintar = () => {

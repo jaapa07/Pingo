@@ -42,6 +42,7 @@
 .bt-menu { position: absolute; width: 138px; height: 44px; }
 .bt-lutar { position: absolute; left: 0; top: 0; width: 58px; height: 44px; background: #a32638; box-shadow: inset 0 0 0 1px #2c1a14, inset 0 0 0 2px #e0483c, inset 0 -5px 0 1px #7a1c28; }
 .bt-lutar::before { content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 2px; background: #1a1423; box-shadow: 56px 0 0 #1a1423, 0 42px 0 #1a1423, 56px 42px 0 #1a1423; }
+.bt-faixa-lutar { position: absolute; left: 2px; top: 27px; width: 54px; height: 15px; background: #7a1c28; }
 .bt-lutar.foco { background: #e0483c; box-shadow: inset 0 0 0 1px #2c1a14, inset 0 0 0 2px #fff07a, inset 0 -5px 0 1px #a32638; }
 .bt-botao { position: absolute; }
 

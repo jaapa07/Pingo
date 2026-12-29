@@ -451,7 +451,7 @@ export const EVENTOS_A2: EventoDef[] = [
     id: 'a2-a9-paje-fora',
     passos: [
       se('insignia:16', [f('a9-anciao', 'A Escama está com você. O céu sobre a Aldeia mudou: escute.\fNa pedra mais alta, ao norte, o Gavião-Tupã pousa para ver de perto quem o trovão escolheu.')],
-        [f('a9-anciao', 'Bem-vindo à Aldeia Tupã, o lugar mais perto do céu em toda Pingorama.\fO Pajé Trovão-Velho guarda a insígnia da Escama. As quatro provas do ginásio pedem o que você aprendeu nos dois mapas: mata, fogo, água e vento.')]),
+        [f('a9-anciao', 'Bem-vindo à Aldeia Tupã, o lugar mais perto do céu em toda Pingorama.\fO Pajé Trovão-Velho guarda a insígnia da Escama. As quatro provas do ginásio pedem o que você aprendeu nos dois mapas: terra, fogo, água e vento.')]),
     ],
   },
   {

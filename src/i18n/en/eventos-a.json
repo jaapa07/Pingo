@@ -1135,8 +1135,8 @@
   "en": "The Scale is yours. The sky over the Aldeia has changed: listen.\fOn the highest rock, to the north, Gavião-Tupã has landed to get a close look at the one the thunder chose.",
   "ctx": "src/data/eventos/a2.ts:453 · f()"
  },
- "Bem-vindo à Aldeia Tupã, o lugar mais perto do céu em toda Pingorama.\fO Pajé Trovão-Velho guarda a insígnia da Escama. As quatro provas do ginásio pedem o que você aprendeu nos dois mapas: mata, fogo, água e vento.": {
-  "en": "Welcome to Aldeia Tupã, the place closest to the sky in all of Pingorama.\fShaman Trovão-Velho guards the Scale badge. The gym's four trials ask for everything you learned on both maps: forest, fire, water and wind.",
+ "Bem-vindo à Aldeia Tupã, o lugar mais perto do céu em toda Pingorama.\fO Pajé Trovão-Velho guarda a insígnia da Escama. As quatro provas do ginásio pedem o que você aprendeu nos dois mapas: terra, fogo, água e vento.": {
+  "en": "Welcome to Aldeia Tupã, the place closest to the sky in all of Pingorama.\fShaman Trovão-Velho guards the Scale badge. The gym's four trials ask for everything you learned on both maps: earth, fire, water and wind.",
   "ctx": "src/data/eventos/a2.ts:454 · f()"
  },
  "A pedra mais alta do Monte Tupã. Ficou uma pena comprida, que estala quando se toca.": {
@@ -2179,8 +2179,8 @@
   "en": "You got past. With room to spare.",
   "ctx": "src/data/treinadores/a1.ts:56 · t()"
  },
- "Bosque Alto é subindo por aqui. A líder de lá, Dona Seda, tece armadilha com criatura do tipo Inseto.": {
-  "en": "Bosque Alto is up this way. The leader there, Dona Seda, weaves traps with Bug-type creatures.",
+ "Bosque Alto é subindo por aqui. A líder de lá, Lia Teia, tece armadilha com criatura do tipo Inseto.": {
+  "en": "Bosque Alto is up this way. The leader there, Lia Teia, weaves traps with Bug-type creatures.",
   "ctx": "src/data/treinadores/a1.ts:56 · t()"
  },
  "Flor-de-Maio": {
@@ -2311,8 +2311,8 @@
   "en": "I fell. But I fell on solid ground.",
   "ctx": "src/data/treinadores/a1.ts:76 · t()"
  },
- "Golpe de Ginga não funciona bem em Inseto. Contra a Dona Seda, eu só apanho.": {
-  "en": "Brawl moves don't work well on Bug. Against Dona Seda, I just get squashed.",
+ "Golpe de Ginga não funciona bem em Inseto. Contra a Lia Teia, eu só apanho.": {
+  "en": "Brawl moves don't work well on Bug. Against Lia Teia, I just get squashed.",
   "ctx": "src/data/treinadores/a1.ts:76 · t()"
  },
  "Grilo": {
@@ -6207,8 +6207,8 @@
   "en": "Cocoon Keeper Filó",
   "ctx": "src/data/zonas/A3-casa-3.ts:10 · campo nome"
  },
- "No ginásio da Dona Seda as pontes de teia arrebentam se você pisar fora da ordem.": {
-  "en": "In Dona Seda's gym, the web bridges snap if you step on them out of order.",
+ "No ginásio da Lia Teia as pontes de teia arrebentam se você pisar fora da ordem.": {
+  "en": "In Lia Teia's gym, the web bridges snap if you step on them out of order.",
   "ctx": "src/data/zonas/A3-casa-3.ts:10 · campo fala"
  },
  "Olhe os nós antes de pisar: um nó, dois nós, três nós. Teia é matemática.": {
@@ -6291,8 +6291,8 @@
   "en": "Master Imbuia is looking for three coils to fix the bridge. I'm sure not lending him mine.",
   "ctx": "src/data/zonas/A3-venda.ts:7 · campo fala"
  },
- "GINÁSIO DE BOSQUE ALTO\nLíder: Dona Seda — \"a tecelã que nunca perde o fio\".": {
-  "en": "BOSQUE ALTO GYM\nLeader: Dona Seda — \"the weaver who never loses the thread\".",
+ "GINÁSIO DE BOSQUE ALTO\nLíder: Lia Teia — \"a tecelã que nunca perde o fio\".": {
+  "en": "BOSQUE ALTO GYM\nLeader: Lia Teia — \"the weaver who never loses the thread\".",
   "ctx": "src/data/zonas/A3.ts:48 · placa()"
  },
  "Casa da Dona Graúna.\n\"Se o Nico aparecer, digam que o almoço esfriou.\"": {
@@ -6343,8 +6343,8 @@
   "en": "Biologist Marta",
   "ctx": "src/data/zonas/A3.ts:94 · gente()"
  },
- "Inseto não aguenta fogo, nem bicada, nem pedrada. Brasa, Vento e Pedra dão conta da Dona Seda.": {
-  "en": "Bugs can't handle fire, pecking or rocks. Ember, Wind and Stone take care of Dona Seda.",
+ "Inseto não aguenta fogo, nem bicada, nem pedrada. Brasa, Vento e Pedra dão conta da Lia Teia.": {
+  "en": "Bugs can't handle fire, pecking or rocks. Ember, Wind and Stone take care of Lia Teia.",
   "ctx": "src/data/zonas/A3.ts:94 · campo fala"
  },
  "Agora, se a sua parceira for de Mata ou de Mente… leve bastante chá.": {
@@ -6355,8 +6355,8 @@
   "en": "Trilha dos Cipós, to the east, got completely closed off after the rains.",
   "ctx": "src/data/zonas/A3.ts:95 · campo fala"
  },
- "Só passa quem tem o Amuleto do Facão — e a Dona Seda só entrega o dela para quem leva a Insígnia do Casulo.": {
-  "en": "Only those with the Machete Charm can get through — and Dona Seda only hands hers to someone carrying the Cocoon Badge.",
+ "Só passa quem tem o Amuleto do Facão — e a Lia Teia só entrega o dela para quem leva a Insígnia do Casulo.": {
+  "en": "Only those with the Machete Charm can get through — and Lia Teia only hands hers to someone carrying the Cocoon Badge.",
   "ctx": "src/data/zonas/A3.ts:95 · campo fala"
  },
  "Moço do Regador": {
@@ -7847,8 +7847,8 @@
   "en": "ALDEIA TUPÃ\n\"The place closest to the sky.\"\nNorth: the Pedra do Trovão · Gym: Shaman Trovão-Velho.",
   "ctx": "src/data/zonas/A9.ts:52 · campo texto"
  },
- "GINÁSIO DA ALDEIA TUPÃ\nLíder: Pajé Trovão-Velho.\nQuatro provas: mata, fogo, água e vento. Quem chegou até aqui já conhece as quatro.": {
-  "en": "ALDEIA TUPÃ GYM\nLeader: Shaman Trovão-Velho.\nFour trials: forest, fire, water and wind. If you've made it this far, you already know all four.",
+ "GINÁSIO DA ALDEIA TUPÃ\nLíder: Pajé Trovão-Velho.\nQuatro provas: terra, fogo, água e vento. Quem chegou até aqui já conhece as quatro.": {
+  "en": "ALDEIA TUPÃ GYM\nLeader: Shaman Trovão-Velho.\nFour trials: earth, fire, water and wind. If you've made it this far, you already know all four.",
   "ctx": "src/data/zonas/A9.ts:53 · campo texto"
  },
  "Cada insígnia que você traz é um fio. Dezesseis fios fazem a rede que segura Pingorama no lugar.": {

@@ -53,7 +53,7 @@ const CAMPOS_DE_RESTINGA: TreinadorDef[] = [
 /* ------------------------------ A-MS · Mata dos Sabiás ------------------------------ */
 const MATA_DOS_SABIAS: TreinadorDef[] = [
   t('A-MS-1', 'Mateira', 'Sumaúma', 'cl-mateira', [{ e: 95, nv: 12 }, { e: 22, nv: 12 }, { e: 16, nv: 12 }], 480,
-    'Quase na saída, hein? Quase. Antes passa por mim.', 'Passou. E com folga.', 'Bosque Alto é subindo por aqui. A líder de lá, Dona Seda, tece armadilha com criatura do tipo Inseto.'),
+    'Quase na saída, hein? Quase. Antes passa por mim.', 'Passou. E com folga.', 'Bosque Alto é subindo por aqui. A líder de lá, Lia Teia, tece armadilha com criatura do tipo Inseto.'),
   t('A-MS-2', 'Pipeira', 'Flor-de-Maio', 'cl-crianca-f', [{ e: 13, nv: 10 }, { e: 15, nv: 10 }], 200,
     'Me perdi faz duas horas, mas não conta para ninguém. Batalha comigo?', 'Perdida e derrotada. Que tarde.', 'Se pular a saliência do capinzal lá de cima, cai bem aqui. É atalho só de vinda.'),
   t('A-MS-3', 'Escoteira', 'Bromélia', 'cl-escoteira', [{ e: 95, nv: 11 }, { e: 59, nv: 11 }], 396,
@@ -73,7 +73,7 @@ const MATA_DOS_SABIAS: TreinadorDef[] = [
 /* ------------------------------ A3 · Bosque Alto ------------------------------ */
 const BOSQUE_ALTO: TreinadorDef[] = [
   t('A3-1', 'Capoeirista', 'Jogo-de-Dentro', 'cl-capoeirista', [{ e: 63, nv: 12 }, { e: 157, nv: 12 }], 520,
-    'Treino aqui no cantinho para não cair da passarela. Quer treinar junto?', 'Caí. Mas caí no chão firme.', 'Golpe de Ginga não funciona bem em Inseto. Contra a Dona Seda, eu só apanho.'),
+    'Treino aqui no cantinho para não cair da passarela. Quer treinar junto?', 'Caí. Mas caí no chão firme.', 'Golpe de Ginga não funciona bem em Inseto. Contra a Lia Teia, eu só apanho.'),
   t('A3-2', 'Pipeiro', 'Grilo', 'cl-crianca-m', [{ e: 15, nv: 10 }, { e: 16, nv: 11 }, { e: 153, nv: 11 }], 264,
     'Vou ser líder de ginásio de Inseto quando crescer! Começo por você!', 'Vou crescer mais um pouco.', 'Cigarrim canta tão alto que atordoa. Já o meu só canta de madrugada, na minha janela.'),
 ];

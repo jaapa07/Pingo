@@ -38,7 +38,7 @@ export class CaixaTexto {
     this.el = moldura('texto', w, h, x, y); this.el.classList.add('caixa-texto');
     this.janela = document.createElement('div');
     this.janela.style.cssText = `position:absolute;left:12px;top:${Math.floor((h - (LINHAS * ENTRE + 2)) / 2)}px;width:${w - 24}px;height:${LINHAS * ENTRE + 2}px;overflow:hidden`;
-    this.txt = em(texto('', { tamanho: 12, cor, largura: w - 24, entrelinha: ENTRE }), 0, 2);
+    this.txt = em(texto('', { tamanho: 12, cor, largura: w - (emCjk() ? 32 : 24), entrelinha: ENTRE }), 0, 2);
     this.janela.append(this.txt);
     this.seta = em(spr('continuar', 'quica'), w - 18, h - 11); this.seta.style.display = 'none';
     this.el.append(this.janela, this.seta);

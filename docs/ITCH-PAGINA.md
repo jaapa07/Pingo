@@ -10,7 +10,7 @@
 - **Genre:** Role Playing · **Tags:** pixel-art, monster-taming, creature-collector, turn-based, rpg, 2d, retro, brazil, offline, singleplayer
 - **Pricing:** demo grátis no navegador; jogo completo de PC pago (ou "No payments" enquanto só houver a demo)
 - **Embed options:** Viewport 960 × 540 · ✔ Mobile friendly (orientação: Automatic) · ✔ Fullscreen button · ✔ Automatically start on page load
-- **Languages:** English, Portuguese (Brazil) · **Inputs:** Keyboard, Gamepad, Touchscreen, Mouse
+- **Languages:** English, Portuguese (Brazil), Japanese, Chinese (Simplified) · **Inputs:** Keyboard, Gamepad, Touchscreen, Mouse
 - **Accessibility:** não coleta dados · funciona offline (versão PC)
 
 ## Descrição (português)
@@ -25,6 +25,7 @@ Você sai de casa com seu primeiro parceiro — **Mata**, **Brasa** ou **Rio** �
 - **16 insígnias**, uma Liga dos Guardiões e um segundo mapa inteiro depois dela
 - **Lendários** que aparecem uma única vez — derrote sem capturar e eles somem para sempre
 - Relógio de dia e noite, pesca, Gincana, revanches e muito pós-jogo
+- Em **português, inglês, japonês e chinês simplificado**
 - Joga no navegador, no celular (toque) e no PC — e o save vai de um para o outro com um código
 
 **Sobre a demo**
@@ -47,12 +48,28 @@ Leave home with your first partner — **Mata**, **Brasa** or **Rio** — and tr
 - Day/night clock, fishing, races, rematches and plenty of post-game
 - Play in the browser, on mobile (touch) or on PC — your save moves between them with a code
 
-The demo goes up to the **2nd badge**, and your save carries over to the full game. *Playable in English and Brazilian Portuguese.*
+The demo goes up to the **2nd badge**, and your save carries over to the full game. *Playable in English, Brazilian Portuguese, Japanese and Simplified Chinese.*
 
 ## Imagens para a página
 - Capa: 630 × 500 (PNG)
 - Capturas: 5 a 8 imagens, idealmente 1280 × 720 (título, mapa, batalha, Diário, cidade, mapa B)
 - Fundo e cores da página: verde-mata escuro com texto creme combinam com a arte do jogo
+
+## Novidades da versão 1.5.0 (devlog do itch.io)
+
+**Título (PT):** Atualização 1.5.0 — Agora em japonês e chinês
+- O jogo inteiro em **japonês** e **chinês simplificado**: história, batalhas, itens, Diário e menus, com letras em pixel feitas para combinar com a arte
+- Quatro idiomas para escolher: Português, English, 日本語 e 简体中文. Dá para trocar na tela de título
+- A tela de título mostra a versão do jogo
+- Placas e falas corrigidas nos ginásios de Bosque Alto e da Aldeia Tupã
+Os nomes das criaturas são iguais em todos os idiomas. Seu jogo salvo continua funcionando.
+
+**Title (EN):** Update 1.5.0 — Now in Japanese and Simplified Chinese
+- The whole game in **Japanese** and **Simplified Chinese**: story, battles, items, Journal and menus, with pixel lettering that matches the art
+- Four languages to choose from: Português, English, 日本語 and 简体中文. You can switch on the title screen
+- The title screen now shows the game version
+- Fixed signs and lines about the Bosque Alto and Aldeia Tupã gyms
+Creature names are the same in every language. Your saved game keeps working.
 
 ## Novidades da versão 1.4.0 (devlog do itch.io)
 

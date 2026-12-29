@@ -4,7 +4,7 @@ import { grade, obj, entrada, saidas, gente, duelista, item, placa } from './_a1
 
 /**
  * A3 · Bosque Alto — a cidade nas copas: casas sobre estacas, passarelas de tábua e pontes de corda sobre o Igarapé do Casulo.
- * Ginásio do Inseto (Dona Seda). A casa-da-árvore do nordeste só abre quando a ponte de corda for consertada (missão do
+ * Ginásio do Inseto (Lia Teia). A casa-da-árvore do nordeste só abre quando a ponte de corda for consertada (missão do
  * Mestre Imbuia). A prainha além do igarapé, no sudoeste, pede o Remo. A saída leste leva à Trilha dos Cipós.
  */
 const g = grade('A3', [
@@ -45,7 +45,7 @@ const g = grade('A3', [
   e: '.', a: '.', i: '.', j: '.', q: '.', z: '.', s: '.', '1': '.', '2': '.', '3': '.', '4': '.', '5': '.', '6': '.',
 });
 const placas = [
-  placa(g, 'e', 'GINÁSIO DE BOSQUE ALTO\nLíder: Dona Seda — "a tecelã que nunca perde o fio".'),
+  placa(g, 'e', 'GINÁSIO DE BOSQUE ALTO\nLíder: Lia Teia — "a tecelã que nunca perde o fio".'),
   placa(g, 'a', 'Casa da Dona Graúna.\n"Se o Nico aparecer, digam que o almoço esfriou."'),
   placa(g, 'i', 'POSTO GUARDIÃO\nSuba a escada devagar: a criatura machucada agradece.'),
   placa(g, 'j', 'VENDA DO GALHO\nTudo o que cai da árvore, a gente vende. Menos coco, que aqui não dá.'),
@@ -91,8 +91,8 @@ const zona: ZonaDef = {
     { id: 'a3-quiteria', sprite: 'npc-mulher-2', x: 8, y: 17, dir: 's', mov: 'olhar', script: 'troca-a3' }, // troca com morador (src/data/trocas.ts)
     gente(g, 'K', 'a3-imbuia', 'npc-homem-3', 'Mestre Imbuia', { dir: 'o', script: 'm-ponte' }),
     gente(g, '1', 'a3-menina', 'cl-crianca-f', 'Cecília', { mov: 'vagar', fala: ['Aqui ninguém pisa no chão depois que chove: é tudo passarela!', 'Minha vó diz que no tempo dela se ia de cipó. Minha vó conta muita história.'] }),
-    gente(g, '2', 'a3-biologa', 'cl-biologa', 'Bióloga Marta', { mov: 'olhar', fala: ['Inseto não aguenta fogo, nem bicada, nem pedrada. Brasa, Vento e Pedra dão conta da Dona Seda.', 'Agora, se a sua parceira for de Mata ou de Mente… leve bastante chá.'] }),
-    gente(g, '3', 'a3-velho', 'npc-idoso', 'Seu Jatobá', { fala: ['A Trilha dos Cipós, a leste, fechou de vez depois das chuvas.', 'Só passa quem tem o Amuleto do Facão — e a Dona Seda só entrega o dela para quem leva a Insígnia do Casulo.'] }),
+    gente(g, '2', 'a3-biologa', 'cl-biologa', 'Bióloga Marta', { mov: 'olhar', fala: ['Inseto não aguenta fogo, nem bicada, nem pedrada. Brasa, Vento e Pedra dão conta da Lia Teia.', 'Agora, se a sua parceira for de Mata ou de Mente… leve bastante chá.'] }),
+    gente(g, '3', 'a3-velho', 'npc-idoso', 'Seu Jatobá', { fala: ['A Trilha dos Cipós, a leste, fechou de vez depois das chuvas.', 'Só passa quem tem o Amuleto do Facão — e a Lia Teia só entrega o dela para quem leva a Insígnia do Casulo.'] }),
     gente(g, '5', 'a3-moco', 'npc-homem-1', 'Moço do Regador', { mov: 'vagar', fala: ['Canteiro de terra fofa é banco: você deposita um fruto e saca um punhado.', 'Juros de pitanga. Melhor investimento de Pingorama.'] }),
     { id: 'taina', sprite: 'taina', x: 41, y: 15, dir: 'o', se: 'insignia:2&!flag:rival-2', script: 'rival-2' },
     duelista(g, '4', 'A3-1', 'cl-capoeirista', 'o', 4),

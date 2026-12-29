@@ -9,7 +9,7 @@
  * A origem do elemento é o topo da célula da letra; acentos de maiúsculas sobem até 3 px acima.
  */
 import kit from './gerado/kit.json';
-import { tela } from '../i18n';
+import { emCjk, tela } from '../i18n';
 import { cjkDe, eCjk } from './fonte-cjk';
 
 export type Tamanho = 8 | 12;
@@ -36,7 +36,8 @@ function letras(str: string, f: MetaFonte): Letra[] {
   const por = (s: string) => { for (const ch of s) r.push({ ch, cor }); };
   while ((m = re.exec(str))) { por(str.slice(ult, m.index)); cor = m[1] ? f.cores.indexOf(m[1]) : -1; ult = re.lastIndex; }
   por(str.slice(ult));
-  return r;
+  // frases coladas com espaço pelo código: depois da pontuação larga do japonês/chinês ele sobra
+  return emCjk() ? r.filter((l, i) => !(l.ch === ' ' && i && '。！？、，'.includes(r[i - 1].ch))) : r;
 }
 const larguraDe = (f: MetaFonte, ch: string) => (ch === ' ' ? f.espaco : f.glifos[ch]?.[1] ?? cjkDe(ch, f === FONTES['12'] ? 12 : 8)?.w ?? f.glifos['?'][1]);
 

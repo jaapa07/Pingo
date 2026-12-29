@@ -9,7 +9,7 @@ import { camada } from '../kit';
 import { Lista } from '../componentes/lista';
 import { plataforma } from '../../core/plataforma';
 import { DEMO, TEXTOS_DEMO } from '../../core/demo';
-import { idiomaAtual, t } from '../../i18n';
+import { idiomaAtual, t as traduz } from '../../i18n';
 import versao from '../../../plataformas/desktop/VERSAO?raw';
 
 /** a mesma versão dos aplicativos (muda só em plataformas/desktop/VERSAO) */
@@ -47,7 +47,7 @@ export function criarTitulo(args: { aoJogar(): void; aoOpcoes(): void; aoIdioma?
   const menu = new Lista({ itens: acoes.map((a) => a[0]), tamanho: 12, circular: true, aoEscolher: (i) => acoes[i][1]() });
   em(menu.el, Math.floor((320 - menu.largura) / 2), 176 - parseInt(menu.el.style.height) - 2);
   el.append(menu.el);
-  if (DEMO) { const v = texto(`${t(TEXTOS_DEMO.selo)} · ${VERSAO}`, { cor: 'creme', sombra: true }); el.append(em(v, 316 - (parseInt(v.style.width) || 60), 170)); }
+  if (DEMO) { const v = texto(`${traduz(TEXTOS_DEMO.selo)} · ${VERSAO}`, { cor: 'creme', sombra: true }); el.append(em(v, 316 - (parseInt(v.style.width) || 60), 170)); }
   else { const v = texto(VERSAO, { cor: 'creme', sombra: true }); el.append(em(v, 316 - (parseInt(v.style.width) || 30), 170)); }
   let t = 0;
   const BASE_NUVEM = [60, 210, 300];
